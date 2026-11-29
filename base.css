@@ -28,14 +28,69 @@ button{background:none;padding:0;cursor:pointer}
 .ph-actions a:hover{background:#111827;color:#fff}
 .ph-actions a.alt{border-color:#e5e7eb;color:#6b7280}.ph-actions a.alt:hover{background:#f3f4f6;color:#111827}
 /* footer */
-.pf{max-width:64rem;margin:80px auto 0;padding:0 24px}
-.pf-top{text-align:center;padding:8px 0 36px}
-.pf-name{font-family:HBSerif,serif;font-weight:300;font-size:clamp(40px,11vw,128px);line-height:1;letter-spacing:-.035em;color:#000;user-select:none}
-.pf-name i{font-style:italic;font-size:1.2em}
-.pf-role{margin-top:14px;font-size:13px;font-weight:300;color:#9ca3af}
-.pf-mail{display:inline-block;margin-top:8px;font-size:13px;color:#374151;text-decoration:underline;text-decoration-color:#d1d5db;text-underline-offset:4px;transition:text-decoration-color .2s}
-.pf-mail:hover{text-decoration-color:#000}
+.pf{max-width:64rem;margin:72px auto 0;padding:0 24px}
 .pf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:20px 0 28px;border-top:1px solid #f3f4f6;font-size:12px}
 .pf-id{display:flex;align-items:center;gap:12px;color:#9ca3af}.pf-id img{width:21px;height:28px;opacity:.4}
 .pf-bar nav{display:flex;flex-wrap:wrap;gap:8px 24px;color:#6b7280}.pf-bar a{transition:color .2s}.pf-bar a:hover{color:#000}
 @media (max-width:640px){.ph-hero{padding:56px 20px 48px}.pf-bar{justify-content:center;text-align:center}}
+/* ---------- wide layout, every page ----------
+   Sections run the width of the screen with the same side margins (--gut; --gut-l on the left). "html body" lets these win over
+   each page's own styles and over those that work-cards.js and worked-with.js add after the page loads. */
+html{--gut:36px;--gut-l:var(--gut)}
+@media (max-width:1099px){html{--gut:24px}}
+@media (max-width:767px){html{--gut:16px}}
+html body .cs-wrap{padding:0 var(--gut) 0 var(--gut-l)}
+html body .cs-wrap .cs{max-width:none}
+html body .cs-cta,html body .cs-more{max-width:none;margin-left:var(--gut-l);margin-right:var(--gut)}
+html body .pw-head{max-width:none}
+html body .pf{max-width:none;padding-left:var(--gut-l);padding-right:var(--gut)}
+/* homepage: one full-width project card at a time, then the four areas and partner logos */
+html body .wc-track{width:auto;margin-left:0;gap:calc(var(--gut) + 12px);padding-left:var(--gut);padding-right:var(--gut)}
+html body .wc-card{flex-basis:100%;width:100%}
+html body .wc-ctrl{margin-left:var(--gut);margin-right:var(--gut)}
+/* the picture follows the screen's height, so wide screens do not crop it to a thin strip */
+@media (min-width:768px){html body .wc-pic{aspect-ratio:auto;height:clamp(360px,72vh,calc(50vw - var(--gut)))}}
+html body .wi-in{max-width:none;padding:0 var(--gut)}
+html body .ww{max-width:none;padding:0 var(--gut) 0 var(--gut-l)}
+/* project pages: pictures stop at their own size and sit in the middle (smaller ones carry their own limit) */
+html body .cs-img{max-width:1400px;margin-left:auto;margin-right:auto}
+html body .cs-gallery .cs-img{max-width:100%}
+/* the cover shows whole instead of being cut to a thin strip */
+@media (min-width:1100px){html body .cs-hero{height:clamp(460px,38vw,72vh);object-fit:contain}}
+/* videos and 3D viewers fill the width but never grow taller than the screen */
+@media (min-width:768px){
+html body .cs-embed{aspect-ratio:auto;height:min(calc((100vw - var(--gut) - var(--gut-l)) * .5625),78vh)}
+html body .cs-embed.cs-live{height:min(calc((100vw - var(--gut) - var(--gut-l)) * .625),82vh)}
+}
+/* more columns of pictures as the screen widens */
+@media (min-width:1500px){html body .cs-gallery{columns:3}html body .ph-grid{column-count:4}}
+@media (min-width:2100px){html body .cs-gallery{columns:4}html body .ph-grid{column-count:5}}
+html body .ph-gal .ph-grid{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
+/* pages with the section menu on the left keep room for its names, so the page never runs under them.
+   (The longest name ends about 148px in.) The right-hand margin stays as on other pages */
+@media (min-width:1280px){html:has(.cs-side){--gut-l:176px}}
+/* category logos: black and grey parts must stay tellable apart where the main logo is shown faintly */
+html[data-cat] .pf-id img{opacity:.8}
+/* each page's name opens its first section, with the logo large on the right (--mark-h is its height).
+   Where there is not room beside the text, the logo sits level with the name and the text starts below both */
+html{--mark-h:clamp(124px,11.5vw,184px)}
+@media (max-width:767px){html{--mark-h:88px}}
+html body .cs-page-title{display:flex;align-items:center;min-height:var(--mark-h);margin:0 0 22px;padding-right:calc(var(--mark-h) * .76 + 28px);font-family:HBSerif,serif;font-weight:300;font-size:clamp(36px,4.6vw,62px);line-height:1.1;letter-spacing:-.025em;color:#171717}
+html body .cs-page-mark{position:absolute;top:40px;right:48px;z-index:1;width:auto;height:var(--mark-h)}
+/* project pages: the name sits above Field, Tools, Year and Team, in the same section */
+html body .cs-meta>.cs-page-title{grid-column:1/-1;margin:0;padding:24px calc(var(--mark-h) * .76 + 72px) 8px 32px;min-height:calc(var(--mark-h) + 48px)}
+html body .cs-meta>.cs-page-mark{top:40px}
+@media (min-width:768px){html body .about-grid .cs-page-title{min-height:0;padding-right:0}}
+/* About: until the right-hand column can hold both, the photo starts below the logo */
+@media (min-width:768px) and (max-width:1439px){html body .about-grid>div+div{padding-top:calc(var(--mark-h) + 68px)}}
+/* wide enough: the logo stands to the right of everything in the section, centred on its height */
+@media (min-width:1100px){
+html body .cs-brief>.cs-page-title{min-height:0;padding-right:0}
+html body .cs-brief>.cs-page-mark,html body .cs-meta>.cs-page-mark{top:50%;transform:translateY(-50%)}
+html body .cs-meta{padding-right:calc(var(--mark-h) * .76 + 96px)}
+html body .cs-meta>.cs-page-title{padding:38px 32px 28px;min-height:0}
+}
+@media (max-width:767px){
+html body .cs-page-mark,html body .cs-meta>.cs-page-mark{top:28px;right:20px}
+html body .cs-meta>.cs-page-title{padding:28px calc(var(--mark-h) * .76 + 36px) 12px 20px;min-height:calc(var(--mark-h) + 40px)}
+}

@@ -179,8 +179,14 @@
     '.wi-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto 1fr}' +
     '.wi-col{display:grid;grid-template-rows:subgrid;grid-row:span 3;border-right:1px solid var(--line);min-width:0}' +
     '.wi-col:last-child{border-right:0}' +
-    '.wi-n{padding:24px 28px 0;font-family:FunnelDisplay,sans-serif;font-size:14px;color:#bdbdbd}' +
-    '.wi-tx{padding:24px 28px 32px;border-bottom:1px solid var(--line)}' +
+    /* the interactive drawing at the top of each column (work-3d.js) */
+    '.wi-view{position:relative;aspect-ratio:5/4;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}' +
+    '.wi-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}' +
+    '.wi-view canvas.is-drag{cursor:grabbing}' +
+    '.wi-n{position:absolute;left:20px;top:18px;font-family:FunnelDisplay,sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em;color:#111827;transition:color .45s ease;pointer-events:none}' +
+    /* the number is black at rest, like its drawing (which gets its colour in figure-models.js) */
+    '.wi-view.is-colour .wi-n{color:#f97316}' +
+    '.wi-tx{padding:28px 28px 32px;border-bottom:1px solid var(--line)}' +
     '.wi-tx h3{margin:0 0 14px;font-family:HBSerif,serif;font-weight:300;font-size:24px;line-height:1.2;color:#000}' +
     '.wi-tx p{margin:0;font-family:FunnelDisplay,sans-serif;font-size:14px;line-height:1.65;color:#6b7280}' +
     '.wi-rows{display:flex;flex-direction:column}' +
@@ -211,9 +217,9 @@
       '.wi-cols{grid-template-columns:minmax(0,1fr)}' +
       '.wi-col{border-right:0}' +
       '.wi-col:nth-child(n+2){border-top:1px solid var(--line)}' +
-      '.wi-n{padding:20px 20px 0}.wi-tx{padding:18px 20px 24px}.wi-row{padding:14px 20px}' +
+      '.wi-n{left:16px;top:14px}.wi-tx{padding:22px 20px 24px}.wi-row{padding:14px 20px}' +
     '}' +
-    '@media (prefers-reduced-motion:reduce){.wc-pic img,.wc-bar i,.wc-card,.wi-row:after,.wi-row span{transition:none}}';
+    '@media (prefers-reduced-motion:reduce){.wi-n,.wc-pic img,.wc-bar i,.wc-card,.wi-row:after,.wi-row span{transition:none}}';
 
   var st = document.createElement('style');
   st.id = 'wc-style';
@@ -414,7 +420,7 @@
     sec = document.createElement('section');
     sec.className = 'wc';
     sec.setAttribute('aria-roledescription', 'carousel');
-    sec.setAttribute('aria-label', 'Selected works');
+    sec.setAttribute('aria-label', 'Projects');
     sec.innerHTML = markup();
     track = sec.querySelector('.wc-track');
     cards = [].slice.call(sec.querySelectorAll('.wc-card'));
@@ -466,7 +472,8 @@
   }
   function overviewHTML() {
     var cols = FILTERS.filter(function (f) { return f.id !== 'all'; }).map(function (f, n) {
-      return '<div class="wi-col"><span class="wi-n">' + pad(n + 1) + '</span>' +
+      return '<div class="wi-col"><div class="wi-view" data-figure="' + f.id + '" data-href="' + esc(f.href) + '"><canvas></canvas>' +
+          '<span class="wi-n">' + pad(n + 1) + '</span>' + '</div>' +
         '<div class="wi-tx"><h3>' + esc(f.name) + '</h3><p>' + esc(f.intro) + '</p></div>' +
         '<div class="wi-rows"><a class="wi-row wi-go" href="' + esc(f.href) + '"><span>Explore ' + esc(f.name) + '</span>' + ARROW + '</a></div></div>';
     }).join('');
@@ -484,6 +491,9 @@
     overview.innerHTML = overviewHTML();
     /* "view all" goes back up to the carousel, with every project showing */
     overview.querySelector('.wi-top .wi-link').addEventListener('click', function () { setFilter('all'); });
+    if (window.HBFigures) [].forEach.call(overview.querySelectorAll('.wi-view'), function (v) {
+      window.HBFigures.mount(v, v.getAttribute('data-figure'), v.getAttribute('data-href'));
+    });
     [].forEach.call(overview.querySelectorAll('.wi-link,.wi-row'), function (a) {
       a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') scramble(a.querySelector('span')); });
     });
@@ -572,7 +582,7 @@
       riseIn(links[1], Math.max(d, e) + 40);
     });
     q('.wi-col').forEach(function (col) {
-      var h3 = col.querySelector('h3'), p = col.querySelector('.wi-tx p'), n = col.querySelector('.wi-n');
+      var h3 = col.querySelector('h3'), p = col.querySelector('.wi-tx p'), n = col.querySelector('.wi-view');
       var rows = [].slice.call(col.querySelectorAll('.wi-row span'));
       hide([n, h3, p].concat(rows));
       whenSeen(col, function () {

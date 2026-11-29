@@ -17,10 +17,10 @@
     { label: 'About', href: '/about', match: function (p) { return p === '/about'; } }
   ];
   var WORK = [
-    { name: 'Design', short: 'Apps, brands, motion, 3D', items: [['Explore Design', '/design/']] },
-    { name: 'Fine Arts', short: 'Painting, illustration, film', items: [['Explore Fine Arts', '/fine-arts/']] },
-    { name: 'Photography', short: 'Birds, wildlife, astro, street', items: [['Explore Photography', '/photography/']] },
-    { name: 'Research', short: 'Papers and visualization', items: [['Explore Research', '/publications/']] },
+    { name: 'Design', logo: 'design', short: 'Apps, brands, motion, 3D', items: [['Explore Design', '/design/']] },
+    { name: 'Fine Arts', logo: 'fine-arts', short: 'Painting, illustration, film', items: [['Explore Fine Arts', '/fine-arts/']] },
+    { name: 'Photography', logo: 'photography', short: 'Birds, wildlife, astro, street', items: [['Explore Photography', '/photography/']] },
+    { name: 'Research', logo: 'research', short: 'Papers and visualization', items: [['Explore Research', '/publications/']] },
     { name: 'Sandbox', short: 'Apps on Mac, iPhone, Watch, Quest', items: [['Explore Sandbox', '/sandbox/'], ['Mac', '/sandbox/#mac'], ['iPhone', '/sandbox/#iphone'], ['Apple Watch', '/sandbox/#watch'], ['Meta Quest 3', '/sandbox/#quest']] }
   ];
   var TOPICS = ['UI/UX & product', 'Brand identity', 'Research', 'Illustration', 'Motion & film', 'Something else'];
@@ -108,7 +108,8 @@
     '.hn-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;cursor:pointer;font-family:FunnelDisplay,sans-serif;font-size:13px;border:1px solid #111827;color:#111827;transition:background-color .2s,color .2s,opacity .2s}' +
     '@media (hover:hover){.hn-btn:hover{background:#111827;color:#fff}}' +
     '.hn-btn.solid{background:#fff;color:#111827}@media (hover:hover){.hn-btn.solid:hover{background:#111827;color:#fff}}' +
-    '.hn-pitch .hn-btn{margin-top:auto;width:100%}' +
+    '.hn-pitch .hn-btn{width:100%;flex:none}' +
+    '.hn-face .hn-mark{display:block;flex:none;width:auto;height:96px;margin:auto}' +
     '.hn-face ul{list-style:none;margin:0;padding:0}' +
     '.hn-svc{display:flex;align-items:center;gap:8px;padding:3px 0;font-family:FunnelDisplay,sans-serif;font-size:13px;line-height:1.3;color:#374151;text-decoration:none;transition:color .2s,transform .3s var(--ease)}' +
     '@media (hover:hover){.hn-svc:hover{color:#f97316;transform:translateX(3px)}}' +
@@ -153,6 +154,7 @@
     '.hn-card{min-height:0}' +
     '.hn-face{position:static;display:none;opacity:1;visibility:visible;overflow:visible}.hn-face.on{display:flex}' +
     '.hn-pitch{gap:16px;padding-bottom:14px}.hn-pitch h3{font-size:24px;padding-right:20px}' +
+    '.hn-face .hn-mark{height:60px;margin:2px auto}.hn-face:not(.hn-pitch) .hn-mark{margin-top:14px}' +
     '.hn-foot{padding-top:12px}' +
     '.hn-theme{display:flex}' +
     '.hn-talkv{grid-template-columns:1fr;gap:18px;padding:18px 16px}.hn-talkv h2{font-size:27px}.hn-talkv p.lede{margin-bottom:14px;max-width:none}' +
@@ -170,6 +172,14 @@
   function icon(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + '</svg>'; }
   function currentPath() { return location.pathname.replace(/\/+$/, '') || '/'; }
 
+  /* category pages (and their projects) carry that category's version of the logo: <html data-cat="..."> */
+  function logo(cat) {
+    if (cat === undefined) cat = document.documentElement.getAttribute('data-cat');
+    return '/images/mine/hb-' + (cat || 'filled') + '.svg';
+  }
+  /* the logo shown large on the menu card */
+  function cardLogo(cat) { return '<img class="hn-mark" src="' + logo(cat) + '" alt="" width="84" height="110">'; }
+
   function markup() {
     var cur = currentPath();
     var pages = PAGES.map(function (p, i) {
@@ -182,7 +192,7 @@
     var faces = WORK.map(function (w, i) {
       return '<div class="hn-face" id="hn-face-' + i + '" data-face="' + i + '"><p class="hn-eyebrow">' + esc(w.name) + '</p><ul>' + w.items.map(function (it) {
         return '<li><a class="hn-svc" href="' + esc(it[1]) + '">' + esc(it[0]) + (it[2] ? '<span class="hn-tag">' + esc(it[2]) + '</span>' : '') + '</a></li>';
-      }).join('') + '</ul></div>';
+      }).join('') + '</ul>' + cardLogo(w.logo || '') + '</div>';
     }).join('');
     var soc = SOCIAL.map(function (s) { return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + '">' + icon(s.key) + '</a>'; }).join('');
     var chips = TOPICS.map(function (t) { return '<button type="button" class="hn-chip" aria-pressed="false">' + esc(t) + '</button>'; }).join('');
@@ -192,7 +202,7 @@
       '<span class="hn-c hn-tl"></span><span class="hn-c hn-tr"></span><span class="hn-c hn-bl"></span><span class="hn-c hn-br"></span>' +
       '<nav class="hn-bar" aria-label="Site">' +
       '<button type="button" class="hn-toggle" aria-expanded="false" aria-controls="hn-panel" aria-label="Open menu"><span class="hn-bars" aria-hidden="true"><i></i><i></i></span><span class="hn-words" aria-hidden="true"><span>Menu</span><span>Close</span></span></button>' +
-      '<a class="hn-logo" href="/" aria-label="Home"><img src="/images/mine/hb-filled.svg" alt="" width="20" height="26"></a>' +
+      '<a class="hn-logo" href="/" aria-label="Home"><img src="' + logo() + '" alt="" width="20" height="26"></a>' +
       '<button type="button" class="hn-talk" aria-haspopup="dialog">Let’s Connect</button>' +
       '</nav>' +
       '<div class="hn-panel" id="hn-panel" role="dialog" aria-modal="true" aria-label="Menu" inert>' +
@@ -204,7 +214,7 @@
       '<div class="hn-col"><p class="hn-eyebrow hn-reveal" style="--d:1">Work</p><ul class="hn-list hn-cats">' + cats + '</ul>' +
       '<div class="hn-foot hn-reveal" style="--d:6"><a class="hn-all" href="/#work">See all projects →</a></div></div>' +
       '<div class="hn-col card hn-reveal" style="--d:3"><div class="hn-card">' +
-      '<div class="hn-face hn-pitch on" data-face="-1"><span class="plus" aria-hidden="true">+</span><p class="hn-eyebrow">Start a project</p><h3>Have a project in mind?</h3><button type="button" class="hn-btn solid" data-go="contact">Let’s connect <span aria-hidden="true">→</span></button></div>' +
+      '<div class="hn-face hn-pitch on" data-face="-1"><span class="plus" aria-hidden="true">+</span><p class="hn-eyebrow">Start a project</p><h3>Have a project in mind?</h3>' + cardLogo() + '<button type="button" class="hn-btn solid" data-go="contact">Let’s connect <span aria-hidden="true">→</span></button></div>' +
       faces + '</div></div>' +
       '<div class="hn-theme hn-reveal" style="--d:7"><span>Dark mode</span><button type="button" class="tm-switch" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tm-track"><span class="tm-knob"></span></span></button></div>' +
       '</div></div>' +

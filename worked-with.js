@@ -1,20 +1,30 @@
 /* "Worked With" logo carousel.
    Adds itself above the footer (homepage) or above the contact block (About).
    Edit the CLIENTS list to add, remove or reorder places. `logo` is optional: without it
-   the name is shown as a text mark. */
+   the name is shown as a text mark. `dark` is an optional second picture for dark mode, for
+   logos whose dark lettering would not show there. Use pictures with a see-through background. */
 (function () {
   var CLIENTS = [
-    { name: 'Dhirubhai Ambani University', short: 'DAU', logo: '/images/mine/logos/dau-wide.png', wide: true },
-    { name: 'UNICEF', short: 'UNICEF', logo: '/images/mine/logos/unicef.png', wide: true },
-    { name: 'Smart Energy Learning Centre', short: 'SELC', logo: '/images/mine/logos/selc.png', xwide: true },
-    { name: 'IIT Gandhinagar', short: 'IITGN', logo: '/images/mine/logos/iitgn.jpg' },
-    { name: 'Imperial English UK', short: 'Imperial English', logo: '/images/mine/logos/imperial.jpg' },
-    { name: 'Indus University', short: 'Indus University', logo: '/images/mine/logos/indus.jpg' },
-    { name: 'NIFT Jodhpur', short: 'NIFT', logo: '/images/mine/logos/nift.jpg' },
-    { name: 'Zion Shipping Tech', short: 'Zion Shipping', logo: '/images/mine/logos/zion.png', wide: true },
-    { name: 'BSES Rajdhani Power Limited', short: 'BSES', logo: '/images/mine/logos/bses.png', xwide: true },
-    { name: 'Vikartr Technologies', short: 'Vikartr', logo: '/images/mine/logos/vikartr.jpg' },
-    { name: 'Gujarat Technological University', short: 'GTU', logo: '/images/mine/logos/gtu.jpg' },
+    { name: 'Dhirubhai Ambani University', short: 'DAU', logo: '/images/mine/logos/hd/dau.png', dark: '/images/mine/logos/hd/dau-dark.png' },
+    { name: 'UNICEF', short: 'UNICEF', logo: '/images/mine/logos/hd/unicef.svg' },
+    { name: 'Smart Energy Learning Centre', short: 'SELC', logo: '/images/mine/logos/hd/selc.png', dark: '/images/mine/logos/hd/selc-dark.png' },
+    { name: 'IIT Gandhinagar', short: 'IITGN', logo: '/images/mine/logos/hd/iitgn.svg', dark: '/images/mine/logos/hd/iitgn-dark.svg' },
+    { name: 'Imperial English UK', short: 'Imperial English', logo: '/images/mine/logos/hd/imperial.png', dark: '/images/mine/logos/hd/imperial-dark.png' },
+    { name: 'Indus University', short: 'Indus University', logo: '/images/mine/logos/hd/indus.png', dark: '/images/mine/logos/hd/indus-dark.png' },
+    { name: 'NIFT Jodhpur', short: 'NIFT', logo: '/images/mine/logos/hd/nift.png', dark: '/images/mine/logos/hd/nift-dark.png' },
+    { name: 'Zion Shipping Tech', short: 'Zion Shipping', logo: '/images/mine/logos/hd/zion.png', dark: '/images/mine/logos/hd/zion-dark.png' },
+    { name: 'BSES Rajdhani Power Limited', short: 'BSES', logo: '/images/mine/logos/hd/bses.png', dark: '/images/mine/logos/hd/bses-dark.png' },
+    { name: 'Vikartr Technologies', short: 'Vikartr', logo: '/images/mine/logos/hd/vikartr.svg' },
+    { name: 'Gujarat Technological University', short: 'GTU', logo: '/images/mine/logos/hd/gtu.png' },
+    { name: 'Ministry of Youth Affairs and Sports', short: 'Youth Affairs and Sports', logo: '/images/mine/logos/hd/youth-affairs.svg', dark: '/images/mine/logos/hd/youth-affairs-dark.svg' },
+    { name: 'Nehru Yuva Kendra Sangathan', short: 'Nehru Yuva Kendra', logo: '/images/mine/logos/hd/nyks.png', dark: '/images/mine/logos/hd/nyks-dark.png' },
+    { name: 'Ministry of Skill Development and Entrepreneurship', short: 'Skill Development', logo: '/images/mine/logos/hd/skill-ministry.svg', dark: '/images/mine/logos/hd/skill-ministry-dark.svg' },
+    { name: 'Skill India', short: 'Skill India', logo: '/images/mine/logos/hd/skill-india.png', dark: '/images/mine/logos/hd/skill-india-dark.png' },
+    { name: 'Hemchandracharya North Gujarat University, Patan', short: 'HNGU Patan', logo: '/images/mine/logos/hd/hngu.png', dark: '/images/mine/logos/hd/hngu-dark.png' },
+    { name: 'Shantilal Shah Engineering College', short: 'SSEC', logo: '/images/mine/logos/hd/ssec.png', dark: '/images/mine/logos/hd/ssec-dark.png' },
+    { name: 'Government Engineering College, Bhavnagar', short: 'GEC Bhavnagar', logo: '/images/mine/logos/hd/gec-bhavnagar.png', dark: '/images/mine/logos/hd/gec-bhavnagar-dark.png' },
+    { name: 'L.D. College of Engineering', short: 'LD Engineering', logo: '/images/mine/logos/hd/ldce.png' },
+    { name: 'Persistence Offshore Solutions', short: 'Persistence', logo: '/images/mine/logos/hd/persistence.png', dark: '/images/mine/logos/hd/persistence-dark.png' },
     { name: 'OOI studio', short: 'OOI studio' }
   ];
 
@@ -27,7 +37,7 @@
     '.ww-head h2>span{position:relative;background:#fff;white-space:nowrap}' +
     '.ww-head h2>span:first-child{padding-right:12px}.ww-head h2>span:last-child{padding-left:12px}' +
     '.ww-cap{margin:-8px 0 26px;text-align:center;font-family:FunnelDisplay,sans-serif;font-size:12px;color:#9ca3af}' +
-    '.ww-box{position:relative;border:1px solid #e5e7eb;overflow:hidden;background:#fff}' +
+    '.ww-box{position:relative;border:1px solid #e5e7eb;overflow:hidden;background:transparent}' +
     '.ww-plus{position:absolute;z-index:5;font-family:monospace;font-size:13px;line-height:1;color:#9ca3af;pointer-events:none;user-select:none}' +
     '.ww-mask{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}' +
     '.ww-mask::-webkit-scrollbar{display:none}' +
@@ -35,14 +45,18 @@
     '.ww-mask:focus-visible{outline:2px solid #3b82f6;outline-offset:-2px}' +
     '.ww-track{display:flex;width:max-content}' +
     '.ww-item{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:240px;height:156px;border-right:1px solid #f0f1f3;text-decoration:none;color:inherit}' +
-    '.ww-item img{display:block;height:72px;width:auto;object-fit:contain;mix-blend-mode:multiply;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}' +
+    '.ww-item img{display:block;height:72px;width:auto;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}' +
     '.ww-item .mark{height:84px;display:flex;align-items:center;justify-content:center;max-width:190px;text-align:center;font-family:HBSerif,serif;font-size:28px;line-height:1.1;color:#374151;transition:color .45s,transform .45s cubic-bezier(.2,.7,.2,1)}' +
     '.ww-item small{font-family:FunnelDisplay,sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6b7280;transition:color .45s;text-align:center;padding:0 10px}' +
     '.ww-item:hover img{transform:scale(1.08)}' +
     '.ww-item:hover .mark{color:#111827;transform:scale(1.06)}' +
     '.ww-item:hover small{color:#111827}' +
-    /* dark mode inverts the whole page, so each logo is turned back and sits on a small white tile to keep its true colours */
-    '[data-theme="dark"] .ww-item img{mix-blend-mode:normal;background:#fff;box-shadow:0 0 0 6px #fff;border-radius:3px;filter:invert(1) hue-rotate(180deg);opacity:1}' +
+    /* dark mode inverts the whole page, so each logo is turned back to its true colours. There is no tile behind it:
+       logos with dark lettering have a second picture made for dark backgrounds */
+    '.ww-item img.ww-dk{display:none}' +
+    'html[data-theme="dark"] .ww-item img{filter:invert(1) contrast(1.13636)!important}' +
+    'html[data-theme="dark"] .ww-item img.ww-lt{display:none}' +
+    'html[data-theme="dark"] .ww-item img.ww-dk{display:block}' +
     '@media (max-width:767px){.ww{margin-top:72px}.ww-item{width:176px;height:122px}.ww-item .mark{height:64px;max-width:150px;font-size:21px}}';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -73,10 +87,13 @@
     resizing = setTimeout(function () { var el = document.getElementById('worked-with'); if (el) fitAll(el); }, 150);
   });
 
+  function picture(c, src, cls) {
+    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(src) + '" alt="' + esc(c.name) + ' logo" loading="eager" decoding="async" draggable="false">';
+  }
   function cell(c) {
-    var top = c.logo
-      ? '<img' + (c.xwide ? ' class="xwide"' : c.wide ? ' class="wide"' : '') + ' src="' + esc(c.logo) + '" alt="' + esc(c.name) + ' logo" loading="eager" decoding="async" draggable="false">'
-      : '<span class="mark">' + esc(c.name) + '</span>';
+    var top = !c.logo ? '<span class="mark">' + esc(c.name) + '</span>'
+      : c.dark ? picture(c, c.logo, 'ww-lt') + picture(c, c.dark, 'ww-dk')
+      : picture(c, c.logo);
     return '<div class="ww-item" title="' + esc(c.name) + '">' + top + '<small>' + esc(c.short || c.name) + '</small></div>';
   }
 
