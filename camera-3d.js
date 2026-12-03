@@ -200,18 +200,21 @@ function start() {
     if ((e.key === 'Enter' || e.key === ' ') && e.target === canvas) { e.preventDefault(); enterPhotos(); }
   });
 
-  /* ---------- into the photos: the camera turns round to show its back, the view closes in on its screen until the
-     screen fills the window, and the photo sections come up behind it one after another ---------- */
+  /* ---------- into the photos: one continuous move in three beats. The camera turns round to show its back while the
+     view moves in close; its screen lights up with the first photograph of the page; then the view plunges into the
+     screen until the photograph fills the window, and the photograph settles into its own place in the grid while the
+     other photos come up around it. ---------- */
   let entering = false;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const easeIn = (t) => t * t * t;
+  const smooth = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+  const lerp = (a, b, k) => a + (b - a) * k;
   function tween(ms, step) {
     return new Promise((done) => {
       const t0 = performance.now();
       (function tick(now) {
         const t = Math.min(1, (now - t0) / ms);
-        step(t);
+        step(t, t * ms);
         if (t < 1) requestAnimationFrame(tick); else done();
       })(t0);
     });
@@ -253,6 +256,20 @@ function start() {
     const h = first.querySelector('h2');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
+  /* the screen's middle and size in the canvas, for the camera's pose at this moment, seen in the plain view */
+  function screenNow() {
+    camera.zoom = BASE; camera.clearViewOffset(); camera.updateProjectionMatrix();
+    const pts = SCREEN.map(([x, y]) => onCanvas(x, y, ZM - 0.05));
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
+  }
+  function place(el, r, radius) {
+    el.style.transform = 'translate3d(' + r.x.toFixed(2) + 'px,' + r.y.toFixed(2) + 'px,0)';
+    el.style.width = r.w.toFixed(2) + 'px';
+    el.style.height = r.h.toFixed(2) + 'px';
+    el.style.borderRadius = radius.toFixed(2) + 'px';
+  }
   async function enterPhotos(auto) {
     if (entering) return;
     if (reduced) { const show = photosIn(); goToPhotos(); show(); return; }
@@ -260,66 +277,124 @@ function start() {
     grid.classList.add('is-entering');
     clearTimeout(closeTimer);
     canvas.classList.remove('is-drag');
+    /* the photograph the screen will show: the first one of the page. It is loaded now, while the camera turns */
+    const first = document.querySelector('.ph-sub:not(#camera) .ph-item img');
+    const pic = document.createElement('img');
+    let picOk = false;
+    if (first) {
+      first.loading = 'eager';
+      pic.alt = '';
+      pic.src = first.currentSrc || first.src;
+      (pic.decode ? pic.decode() : Promise.resolve()).then(() => { picOk = true; }, () => {});
+    }
     /* bring the camera to the middle of the window first */
-    const r = canvas.getBoundingClientRect(), off = r.top + r.height / 2 - window.innerHeight / 2;
-    if (Math.abs(off) > 30) { window.scrollTo({ top: window.scrollY + off, behavior: 'smooth' }); await sleep(450); }
-    /* the details slide away and the camera turns round to face its back */
+    const r0 = canvas.getBoundingClientRect(), off = r0.top + r0.height / 2 - window.innerHeight / 2;
+    if (Math.abs(off) > 30) {
+      const from = window.scrollY;
+      await tween(420, (t) => window.scrollTo({ top: from + off * ease(t), behavior: 'instant' }));
+    }
     grid.classList.remove('is-open');
-    const x0 = model.rotation.x, y0 = model.rotation.y, t0 = tNow;
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    const x0 = model.rotation.x, y0 = model.rotation.y, t0 = tNow, s0 = swirl, f0 = dustMat.uniforms.fade.value;
     let turn = Math.PI - (((y0 % TAU) + TAU) % TAU);
     if (turn > Math.PI) turn -= TAU;
     if (turn < -Math.PI) turn += TAU;
     /* a tap on a camera that is already facing the right way adds a full flourish; arriving by scrolling does not, as the camera has just turned */
     if (!auto && Math.abs(turn) < 1.2) turn += turn < 0 ? -TAU : TAU;
-    await tween(1150, (t) => {
-      const k = ease(t);
-      tNow = t0 * (1 - k); setOffset();
-      dustMat.uniforms.swirl.value = swirl + k * 0.8;
-      model.rotation.set(x0 * (1 - k), y0 + turn * k, 0); draw();
-    });
-    swirl += 0.8;
-    /* close in on the screen, keeping it in the middle. z is how many times closer than the camera's usual size */
-    camera.zoom = BASE; camera.clearViewOffset(); camera.updateProjectionMatrix();
-    const pts = SCREEN.map(([x, y]) => onCanvas(x, y, ZM - 0.05));
-    const cx = pts.reduce((a, p) => a + p[0], 0) / 4, cy = pts.reduce((a, p) => a + p[1], 0) / 4;
-    const sw = Math.max(...pts.map((p) => p[0])) - Math.min(...pts.map((p) => p[0]));
-    const sh = Math.max(...pts.map((p) => p[1])) - Math.min(...pts.map((p) => p[1]));
-    const zEnd = Math.min(0.92 * cw / sw, 0.92 * ch / sh);
-    const view = (z) => {
-      camera.zoom = BASE * z;
-      camera.setViewOffset(cw, ch, (cx - cw / 2) * z, (cy - ch / 2) * z, cw, ch);
-      camera.updateProjectionMatrix(); draw();
-    };
-    await tween(850, (t) => view(1 + (zEnd - 1) * easeIn(t)));
-    /* the screen grows to fill the window, the camera disappears behind it, and the page moves on to the photos */
-    const box = canvas.getBoundingClientRect();
-    const sx0 = box.left + cw / 2 - sw * zEnd / 2, sy0 = box.top + ch / 2 - sh * zEnd / 2;
+    /* how far in to go: until the screen, in its final pose, covers the whole window with room to spare */
+    const box = canvas.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    model.rotation.set(0, y0 + turn, 0);
+    const fin = screenNow();
+    model.rotation.set(x0, y0, 0);
+    const zMax = Math.max(vw / fin.w, vh / fin.h) * 1.18;
+    /* the close-up: the camera's back fills most of the stage, the screen about two fifths of its width (and never
+       more than a third of its height, for tall phone screens) */
+    const zNear = Math.min(zMax * 0.5, Math.max(1, Math.min(Math.min(cw, vw) * 0.44 / fin.w, ch * 0.3 / fin.h)));
+    const mid = { x: box.left + cw / 2, y: box.top + ch / 2 };
+    const full = { x: -2, y: -2, w: vw + 4, h: vh + 4 };
+    /* the glowing screen, laid over the drawn one */
     const veil = document.createElement('div');
     veil.className = 'pc-veil';
+    veil.appendChild(pic);
+    veil.appendChild(document.createElement('b'));
+    veil.style.visibility = 'hidden';
     document.body.appendChild(veil);
-    const vw = window.innerWidth, vh = window.innerHeight, w0 = sw * zEnd, h0 = sh * zEnd;
-    const grow = (t) => {
-      const k = ease(t);
-      veil.style.left = (sx0 * (1 - k) - 2 * k) + 'px';
-      veil.style.top = (sy0 * (1 - k) - 2 * k) + 'px';
-      veil.style.width = (w0 + (vw + 4 - w0) * k) + 'px';
-      veil.style.height = (h0 + (vh + 4 - h0) * k) + 'px';
-      veil.style.borderRadius = (6 * (1 - k)) + 'px';
-    };
-    grow(0);
-    await tween(560, grow);
+    /* the timeline, in milliseconds: the turn 0-1000; moving in close 250-1150; the screen lights 950-1450;
+       the plunge 1450-2200, the last part of which stretches the screen to the window's edges */
+    const TURN = 1000, NEAR0 = 250, NEAR1 = 1150, LIT0 = 950, LIT1 = 1450, DIVE1 = 2200, FILL0 = 1820;
+    let litFrom = -1;
+    /* a camera still drawing itself in finishes its lines during the turn */
+    const lines0 = lineGeo.drawRange.count === Infinity ? totalLines : Math.min(totalLines, lineGeo.drawRange.count), outline0 = outlineNow;   /* when the screen starts to light: on time, or as soon as the photograph has loaded */
+    await tween(DIVE1, (_, ms) => {
+      const kt = ease(Math.min(1, ms / TURN));
+      if (lines0 < totalLines || outline0 < 1) {
+        const kl = smooth(0, 700, ms);
+        lineGeo.setDrawRange(0, Math.floor((lines0 + (totalLines - lines0) * kl) / 2) * 2);
+        outlineNow = outline0 + (1 - outline0) * kl; setOutline();
+      }
+      tNow = t0 * (1 - smooth(0, NEAR0, ms));
+      model.rotation.set(x0 * (1 - kt), y0 + turn * kt, 0);
+      dustMat.uniforms.swirl.value = s0 + kt * 0.8;
+      dustMat.uniforms.fade.value = f0 * (1 - smooth(0, 800, ms));
+      if (ms < NEAR0) { setOffset(); draw(); return; }
+      /* zoom grows on a log scale, so equal times feel like equal steps; the screen is kept in the middle of the canvas */
+      const kn = ease(Math.min(1, (ms - NEAR0) / (NEAR1 - NEAR0)));
+      const u = Math.min(1, Math.max(0, (ms - LIT1) / (DIVE1 - LIT1)));
+      const kp = u * u * (1.6 - 0.6 * u);   /* starts gently, ends fastest: a plunge */
+      const z = Math.exp(Math.log(zNear) * kn + Math.log(zMax / zNear) * kp);
+      const sc = screenNow(), centre = smooth(NEAR0, NEAR1, ms);
+      camera.zoom = BASE * z;
+      camera.setViewOffset(cw, ch, (sc.cx - cw / 2) * z * centre, (sc.cy - ch / 2) * z * centre, cw, ch);
+      camera.updateProjectionMatrix();
+      draw();
+      if (ms < LIT0) return;
+      /* the screen lights up with the photograph, then reaches out to the edges of the window */
+      veil.style.visibility = '';
+      const sw = sc.w * z, sh = sc.h * z;
+      let r = { x: mid.x - sw / 2, y: mid.y - sh / 2, w: sw, h: sh };
+      const x1 = Math.max(r.x, full.x), y1 = Math.max(r.y, full.y);
+      r = { x: x1, y: y1, w: Math.min(r.x + r.w, full.x + full.w) - x1, h: Math.min(r.y + r.h, full.y + full.h) - y1 };
+      const m = smooth(FILL0, DIVE1, ms);
+      place(veil, { x: lerp(r.x, full.x, m), y: lerp(r.y, full.y, m), w: lerp(r.w, full.w, m), h: lerp(r.h, full.h, m) }, 4 * (1 - m));
+      if (picOk && litFrom < 0) litFrom = ms;
+      pic.style.opacity = litFrom < 0 ? '0' : smooth(litFrom, litFrom + Math.max(220, LIT1 - litFrom), ms).toFixed(3);
+      veil.style.setProperty('--glare', (1 - m).toFixed(3));
+    });
+    swirl = s0 + 0.8;
+    await sleep(90);
+    /* the window is all screen now: behind it the page moves on to the photos */
     const show = photosIn();
     goToPhotos();
     canvas.style.visibility = 'hidden';
-    await sleep(80);
-    veil.style.transition = 'opacity .5s ease';
-    veil.style.opacity = '0';
+    const item = first && first.closest('.ph-item');
+    let target = null;
+    if (item && picOk) {
+      /* the first photograph is shown at once, so it is there to land on */
+      item.style.transition = 'none';
+      item.classList.add('in');
+      void item.offsetWidth;
+      const t = first.getBoundingClientRect();
+      if (t.width > 20 && t.bottom > 0 && t.top < vh) target = { x: t.left, y: t.top, w: t.width, h: t.height };
+    }
     show();
-    await sleep(520);
+    if (target) {
+      /* the screen settles into the photograph's place in the grid, and hands over to it */
+      await tween(760, (t) => {
+        const k = ease(t);
+        place(veil, { x: lerp(full.x, target.x, k), y: lerp(full.y, target.y, k), w: lerp(full.w, target.w, k), h: lerp(full.h, target.h, k) }, 0);
+      });
+      item.style.transition = '';
+    } else {
+      /* without the photograph, the screen simply fades away */
+      if (item) item.style.transition = '';
+      veil.style.transition = 'opacity .5s ease';
+      veil.style.opacity = '0';
+      await sleep(520);
+    }
     veil.remove();
     /* put the camera back as it was, ready for when the visitor scrolls back up */
     rotX = 0; rotY = 0; tNow = 0; pNow = progress();
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    started = true; startTime = performance.now() - DRAW_MS;   /* the drawing is complete; it does not draw itself in again */
     grid.classList.remove('is-entering');
     setOffset();
     layoutRings();

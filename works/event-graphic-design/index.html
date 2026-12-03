@@ -88,7 +88,7 @@ a.cs-chip{transition:background .2s,border-color .2s,color .2s}a.cs-chip:hover{b
 .pc-specs dt{font-family:FunnelDisplay,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9ca3af;padding-top:2px}
 .pc-specs dd{margin:0;font-family:FunnelDisplay,sans-serif;font-size:13px;line-height:1.45;color:#111827}
 .ph-sub h2[tabindex="-1"]:focus{outline:none}
-.pc-veil{position:fixed;z-index:200;background:#fff;border:1.5px solid #111827;box-sizing:border-box;pointer-events:none}
+.pc-veil{position:fixed;left:0;top:0;z-index:10006;overflow:hidden;background:transparent;box-shadow:0 0 0 1px #111827;pointer-events:none;will-change:transform,width,height}.pc-veil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.pc-veil b{position:absolute;inset:0;background:linear-gradient(128deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 42%);opacity:var(--glare,1)}.pc-grid.is-entering .pc-toggle{opacity:0;pointer-events:none}
 /* live: the pinned stage */
 /* pinning needs the window itself to be what scrolls, so the body must not be a scroll box of its own */
 html body{overflow-x:clip;overflow-y:visible}
