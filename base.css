@@ -111,3 +111,13 @@ html body .cs-meta>.cs-page-title{padding:28px calc(var(--mark-h) * .76 + 36px) 
 .cs-line{flex-direction:column}
 .cs-line figure{flex:none!important}
 }
+
+/* a painting made of several photographs stacked into one picture, and a grid where every picture carries its own label */
+.cs-line.cs-col{flex-direction:column;gap:0}
+.cs-line.cs-col figure{flex:none!important}
+.cs-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));background:#fff}
+.cs-tile{position:relative;margin:0;min-width:0;background:#fff}
+.cs-tile:after{content:"";position:absolute;inset:0;border-right:1px solid var(--line,#e5e7eb);border-bottom:1px solid var(--line,#e5e7eb);pointer-events:none}
+.cs-tile img{display:block;width:100%;height:auto}
+.cs-tile figcaption{display:flex;align-items:baseline;gap:12px;padding:14px 20px 16px;font-family:HBSerif,serif;font-weight:300;font-size:20px;line-height:1.2;color:#000}
+.cs-tile figcaption span{font-family:FunnelDisplay,sans-serif;font-size:10px;letter-spacing:.1em;color:#9ca3af}
