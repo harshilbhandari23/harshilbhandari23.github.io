@@ -49,6 +49,10 @@
   var CSS = '' +
     reg('--hbr', '<length>', '0px') + reg('--v1', '<length>', '0px') + reg('--v2', '<length>', '0px') + reg('--v3', '<length>', '0px') + reg('--v4', '<length>', '0px') +
     reg('--h1', '<length>', '0px') + reg('--h2', '<length>', '0px') + reg('--hbd', '<length>', '0px') + reg('--hba', '<number>', '0') + reg('--hbp', '<number>', '0') +
+    /* the height of the screen the loader fills. On a phone with its browser bars showing, 100vh is taller than what is
+       visible, so the lines would sit lower than the name (which is centred in the visible screen). begin() measures
+       the real height and sets --hbh in pixels; these are only the starting values */
+    'html{--hbh:100vh}@supports (height:1dvh){html{--hbh:100dvh}}' +
     /* colours. Dark mode inverts the whole page, so these are the inverse of what shows */
     'html{--hbb:#000;--hbf:#f6f6f6;--hbl:255,255,255}' +
     'html[data-theme="dark"]{--hbb:#e8e8ec;--hbf:#111827;--hbl:0,0,0}' +
@@ -61,9 +65,9 @@
     /* the dot, the lines and the name */
     'html[data-hb]::after{content:attr(data-hb-label);position:fixed;inset:0;z-index:100001;pointer-events:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding-left:22px;' +
       'color:var(--hbf);font:400 var(--hbfs,13px)/1 FunnelDisplay,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;background:' + LAYERS + ';' +
-      '--v1:12.5vw;--v2:25vw;--v3:75vw;--v4:87.5vw;--h1:12.5vh;--h2:87.5vh;--hba:0;--hbp:0;--hbd:calc(50vw - 4px);' +
+      '--v1:12.5vw;--v2:25vw;--v3:75vw;--v4:87.5vw;--h1:calc(var(--hbh) * .125);--h2:calc(var(--hbh) * .875);--hba:0;--hbp:0;--hbd:calc(50vw - 4px);' +
       'transition:--v1 .7s ' + EASE_LINES + ' .1s,--v2 .7s ' + EASE_LINES + ',--v3 .7s ' + EASE_LINES + ',--v4 .7s ' + EASE_LINES + ' .1s,--h1 .7s ' + EASE_LINES + ',--h2 .7s ' + EASE_LINES + ',--hba .4s ease,--hbp .4s ease,--hbd .55s cubic-bezier(.2,.7,.2,1)}' +
-    'html[data-hb="label"]::after{--v1:max(8px,calc(50vw - var(--hbw)/2 - 66px));--v2:calc(50vw - var(--hbw)/2);--v3:calc(50vw + var(--hbw)/2);--v4:min(calc(100vw - 8px),calc(50vw + var(--hbw)/2 + 66px));--h1:calc(50vh - 29px);--h2:calc(50vh + 29px);--hba:.16;--hbp:.55;--hbd:calc(50vw - var(--hbw)/2 + 24px)}' +
+    'html[data-hb="label"]::after{--v1:max(8px,calc(50vw - var(--hbw)/2 - 66px));--v2:calc(50vw - var(--hbw)/2);--v3:calc(50vw + var(--hbw)/2);--v4:min(calc(100vw - 8px),calc(50vw + var(--hbw)/2 + 66px));--h1:calc(var(--hbh) / 2 - 29px);--h2:calc(var(--hbh) / 2 + 29px);--hba:.16;--hbp:.55;--hbd:calc(50vw - var(--hbw)/2 + 24px)}' +
     'html[data-hb="start"]::after{opacity:0;transition:none}' +
     'html[data-hb="open"]::after{opacity:0;transition:opacity .2s ease}' +
     /* page content waits for the circle to open */
@@ -90,6 +94,16 @@
     root.removeAttribute('data-hb-wait');
     root.style.removeProperty('--hbw');
     root.style.removeProperty('--hbfs');
+    root.style.removeProperty('--hbh');
+  }
+  /* the exact height of a full-screen fixed box, which is what the name is centred in */
+  function screenHeight() {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none';
+    root.appendChild(probe);
+    var h = probe.getBoundingClientRect().height;
+    root.removeChild(probe);
+    if (h > 0) root.style.setProperty('--hbh', h + 'px');
   }
 
   /* the page's name, from its title */
@@ -157,6 +171,7 @@
     var f = fit(pageName()), name = f.name;
     root.style.setProperty('--hbw', f.width + 'px');
     root.style.setProperty('--hbfs', f.size + 'px');
+    screenHeight();
     state('label');
     scramble(name, TIME.scrambleIn);
     setTimeout(function () {
@@ -203,6 +218,9 @@
     e.preventDefault();
     leave(url.href);
   });
+
+  /* browser bars sliding in or out, or the phone turning, change the visible height while the loader is up */
+  window.addEventListener('resize', function () { if (root.hasAttribute('data-hb')) screenHeight(); });
 
   /* coming back with the browser's Back button can restore this page as it was left, mid-animation */
   window.addEventListener('pageshow', function (e) {
