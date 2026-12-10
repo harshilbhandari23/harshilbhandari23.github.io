@@ -9,7 +9,7 @@
 import {
   Float32BufferAttribute, BufferGeometry, PerspectiveCamera, Points, Scene, ShaderMaterial, Vector3, WebGLRenderer
 } from '/vendor/three.module.min.js';
-import { buildNikon } from '/camera-model.js?v=939a74ede6';
+import { buildNikon } from '/camera-model.js?v=c43b3ccb46';
 
 const canvas = document.getElementById('camera-3d');
 if (canvas) start();
@@ -27,7 +27,7 @@ function start() {
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* ---------- the camera ---------- */
-  const { model, lineGeo, totalLines, hullMat, offsetZ, SQ, ZM, bx, by } = buildNikon();
+  const { model, ink, bandMat, lineGeo, totalLines, hullMat, offsetZ, SQ, ZM, bx, by } = buildNikon();
   const TAU = Math.PI * 2;
   const scene = new Scene();
   scene.add(model);
@@ -76,7 +76,7 @@ function start() {
   /* ---------- size, looking and turning ---------- */
   const OUTLINE = 1.15;   /* css pixels */
   let outlineNow = reduced ? 1 : 0;
-  function setOutline() { hullMat.uniforms.width.value = OUTLINE * renderer.getPixelRatio() * outlineNow; }
+  function setOutline() { hullMat.uniforms.width.value = OUTLINE * renderer.getPixelRatio() * outlineNow; bandMat.opacity = outlineNow; }
   function resize() {
     const box_ = canvas.parentElement.getBoundingClientRect();
     const w = Math.max(1, box_.width), h = Math.max(1, box_.height), dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -108,6 +108,15 @@ function start() {
     draw();
   }
   function draw() { renderer.render(scene, camera); }
+  /* dark mode inverts the whole page, so there the lines and the red band are drawn in the colours that invert to theirs */
+  function paint() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark', line = dark ? [30, 23, 8] : [17, 24, 39];
+    bandMat.color.setHex(dark ? 0x0eebf2 : 0xe3211b);
+    ink.material.color.setHex(line[0] << 16 | line[1] << 8 | line[2]);
+    hullMat.uniforms.ink.value.set(line[0] / 255, line[1] / 255, line[2] / 255);
+    draw();
+  }
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* rotX and rotY are what the visitor has added by dragging. The rest of the pose comes from how far the page has
      scrolled through the section (pNow, 0 to 1): one and a half turns, ending on the camera's back, with a dip to show
@@ -498,7 +507,7 @@ function start() {
     pNow = progress();
     pose(performance.now());
     layoutRings();
-    draw();
+    paint();
     wake();
   })();
 }

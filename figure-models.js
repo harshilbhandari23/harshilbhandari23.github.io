@@ -6,7 +6,7 @@ import { Group } from '/vendor/three.module.min.js';
 import {
   Part, INK, ORANGE, GUIDE, SOFT, WHITE, PI, TAU, rect, rrect, oval, arc, smooth, bez, at, grow, add, sub, mul, mix, norm, frame, textWidth, outline, colourOutlines
 } from '/line-kit.js?v=6e632a4e54';
-import { buildNikon } from '/camera-model.js?v=939a74ede6';
+import { buildNikon } from '/camera-model.js?v=c43b3ccb46';
 
 export { outline };
 
@@ -620,6 +620,7 @@ function photo() {
   guides.line([[cx, fy, cz - 9], [cx, fy, cz + 9]], ORANGE);
   guides.dash([cx - fw, fy, f0], [cx + fw, fy, f0], GUIDE, 2, 2.6);
 
+  S.move((t) => { made.bandMat.opacity = t; });   /* the red band comes in with the rest of the colour */
   const done = S.done();
   done.uniforms = [made.hullMat.uniforms];     /* the camera keeps its own outline settings */
   return done;

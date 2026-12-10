@@ -3,7 +3,8 @@
 
    Modelled by hand in millimetres to the camera's real size (138.5 x 101.5 x 74 mm, plus the eyecup). Control
    positions are measured from Nikon's front, back, top and side product photos: fx/fy and bx/by below turn a
-   position in the front or back photo into model coordinates. It is a drawing of the camera, not a scan of it.
+   position in the front or back photo into model coordinates. The grip, thumb rest, side panels and the sizes of the
+   buttons are measured from Harshil's own photos of the camera. It is a drawing of the camera, not a scan of it.
 
    Three layers make the drawing:
    - an opaque surface the colour of the page, which hides whatever is behind it
@@ -11,9 +12,9 @@
    - a slightly heavier outline around every form (a copy of the surface, pushed outwards and turned inside
      out), which is what gives curved shapes such as the grip and dials a clean contour from any angle */
 import {
-  BackSide, BoxGeometry, BufferGeometry, CylinderGeometry, EdgesGeometry, ExtrudeGeometry, Float32BufferAttribute,
+  BackSide, BoxGeometry, BufferGeometry, CylinderGeometry, DoubleSide, EdgesGeometry, ExtrudeGeometry, Float32BufferAttribute,
   Group, LatheGeometry, LineBasicMaterial, LineSegments, Matrix3, Matrix4, Euler, Mesh, MeshBasicMaterial, Path,
-  Shape, ShapeUtils, ShaderMaterial, TorusGeometry, Vector2, Vector3
+  Shape, ShapeUtils, ShaderMaterial, SplineCurve, TorusGeometry, Vector2, Vector3
 } from '/vendor/three.module.min.js';
 
 export function buildNikon() {
@@ -205,9 +206,11 @@ export function buildNikon() {
   };
   const GLYPH = {
     A: [[[0, 0], [0.3, 1], [0.6, 0]], [[0.12, 0.35], [0.48, 0.35]]],
+    C: [[[0.58, 0.82], [0.45, 0.97], [0.28, 1], [0.1, 0.9], [0.01, 0.65], [0.01, 0.35], [0.1, 0.1], [0.28, 0], [0.45, 0.03], [0.58, 0.18]]],
     D: [[[0, 0], [0, 1], [0.3, 1], [0.5, 0.85], [0.6, 0.5], [0.5, 0.15], [0.3, 0], [0, 0]]],
     E: [[[0.55, 1], [0, 1], [0, 0], [0.55, 0]], [[0, 0.5], [0.4, 0.5]]],
     F: [[[0.55, 1], [0, 1], [0, 0]], [[0, 0.5], [0.4, 0.5]]],
+    H: [[[0, 0], [0, 1]], [[0.6, 0], [0.6, 1]], [[0, 0.5], [0.6, 0.5]]],
     I: [[[0.15, 0], [0.15, 1]]],
     J: [[[0.15, 0], [0.15, 1]], [[0, 1], [0.3, 1]], [[0, 0], [0.3, 0]]],   /* an I with serifs, for the Roman numerals */
     K: [[[0, 0], [0, 1]], [[0.55, 1], [0, 0.4]], [[0.15, 0.55], [0.55, 0]]],
@@ -215,6 +218,7 @@ export function buildNikon() {
     N: [[[0, 0], [0, 1], [0.6, 0], [0.6, 1]]],
     O: [arc(0.3, 0.5, 0.3, 0.5, 0, TAU, 20)],
     P: [[[0, 0], [0, 1], [0.35, 1], [0.55, 0.9], [0.6, 0.72], [0.55, 0.55], [0.35, 0.45], [0, 0.45]]],
+    R: [[[0, 0], [0, 1], [0.35, 1], [0.55, 0.9], [0.6, 0.72], [0.55, 0.55], [0.35, 0.45], [0, 0.45]], [[0.32, 0.45], [0.6, 0]]],
     S: [[[0.58, 0.85], [0.45, 0.98], [0.2, 1], [0.03, 0.88], [0.03, 0.68], [0.2, 0.52], [0.4, 0.45], [0.58, 0.32], [0.58, 0.12], [0.4, 0], [0.15, 0.02], [0.02, 0.15]]],
     U: [[[0, 1], [0, 0.25], [0.12, 0.04], [0.3, 0], [0.48, 0.04], [0.6, 0.25], [0.6, 1]]],
     Z: [[[0, 1], [0.6, 1], [0, 0], [0.6, 0]]],
@@ -224,6 +228,7 @@ export function buildNikon() {
     2: [[[0.02, 0.8], [0.12, 0.95], [0.3, 1], [0.48, 0.95], [0.58, 0.78], [0.5, 0.58], [0, 0], [0.6, 0]]],
     3: [[[0.02, 0.9], [0.2, 1], [0.45, 1], [0.58, 0.85], [0.45, 0.58], [0.25, 0.52], [0.45, 0.48], [0.6, 0.3], [0.5, 0.08], [0.3, 0], [0.08, 0.05], [0, 0.15]]],
     6: [[[0.5, 0.95], [0.3, 1], [0.1, 0.9], [0.02, 0.6], [0.02, 0.3], [0.1, 0.08], [0.3, 0], [0.5, 0.08], [0.58, 0.28], [0.5, 0.48], [0.3, 0.55], [0.1, 0.48], [0.02, 0.35]]],
+    '?': [[[0.03, 0.78], [0.12, 0.95], [0.3, 1], [0.5, 0.93], [0.56, 0.75], [0.46, 0.58], [0.3, 0.46], [0.3, 0.28]], arc(0.3, 0.05, 0.05, 0.05, 0, TAU, 6)],
     '-': [[[0.05, 0.5], [0.45, 0.5]]]
   };
   const NARROW = { I: 0.3, J: 0.3, i: 0.2, 1: 0.5, '-': 0.5, n: 0.45 };
@@ -249,7 +254,13 @@ export function buildNikon() {
     frames: [[[-0.7, -0.5], [-0.7, 0.45], [0.25, 0.45], [0.25, -0.5], [-0.7, -0.5]], [[-0.3, 0.45], [-0.3, 0.8], [0.65, 0.8], [0.65, -0.15], [0.25, -0.15]]],
     play: [[[-0.85, -0.55], [-0.85, 0.55], [0.85, 0.55], [0.85, -0.55], [-0.85, -0.55]], [[-0.25, -0.3], [0.35, 0], [-0.25, 0.3], [-0.25, -0.3]]],
     zoomIn: lens.concat([[[-0.4, 0.2], [0.1, 0.2]], [[-0.15, -0.05], [-0.15, 0.45]]]),
-    zoomOut: lens.concat([[[-0.4, 0.2], [0.1, 0.2]]]),
+    /* the zoom-out button also carries the thumbnail sheet */
+    zoomOut: lens.map((st) => st.map(([x, y]) => [x * 0.8 - 0.45, y * 0.8])).concat([[[-0.77, 0.16], [-0.37, 0.16]], [[0.2, -0.4], [0.2, 0.4], [1, 0.4], [1, -0.4], [0.2, -0.4]], [[0.6, -0.4], [0.6, 0.4]], [[0.2, 0], [1, 0]]]),
+    bulb: [arc(0, 0.08, 0.36, 0.36, -0.9, Math.PI + 0.9, 14), [[-0.2, -0.28], [-0.2, -0.5], [0.2, -0.5], [0.2, -0.28]]].concat([0, 45, 90, 135, 180].map((d) => { const a = d * Math.PI / 180, c = Math.cos(a), n = Math.sin(a); return [[c * 0.6, 0.08 + n * 0.6], [c * 0.88, 0.08 + n * 0.88]]; })),
+    monitor: [[[-0.5, -0.5], [-0.5, 0.5], [0.5, 0.5], [0.5, -0.5], [-0.5, -0.5]], [[-0.85, -0.5], [-0.85, 0.5]], [[0.85, -0.5], [0.85, 0.5]]],
+    phones: [arc(0, 0.05, 0.7, 0.7, 0, Math.PI, 16), [[-0.7, 0.05], [-0.7, -0.6], [-0.35, -0.6], [-0.35, 0], [-0.7, 0]], [[0.7, 0.05], [0.7, -0.6], [0.35, -0.6], [0.35, 0], [0.7, 0]]],
+    usb: [[[0, -0.9], [0, 0.6]], [[-0.18, 0.6], [0, 0.95], [0.18, 0.6], [-0.18, 0.6]], [[0, -0.45], [0.45, -0.1], [0.45, 0.3]], [[0.3, 0.3], [0.6, 0.3], [0.6, 0.55], [0.3, 0.55], [0.3, 0.3]], [[0, -0.25], [-0.45, 0.1], [-0.45, 0.35]], arc(-0.45, 0.48, 0.13, 0.13, 0, TAU, 10), arc(0, -1, 0.14, 0.14, 0, TAU, 10)],
+    remote: [arc(0.25, 0.3, 0.5, 0.38, 0, TAU, 20), [[-0.25, 0.3], [-0.6, 0.3], [-0.8, 0.05], [-0.8, -0.4], [-0.6, -0.65], [0.3, -0.65]]],
     key: [arc(-0.5, 0, 0.3, 0.3, 0, TAU, 14), [[-0.2, 0], [0.85, 0]], [[0.4, 0], [0.4, -0.35]], [[0.7, 0], [0.7, -0.35]]],
     camera: [[[-0.85, -0.5], [-0.85, 0.4], [-0.35, 0.4], [-0.2, 0.7], [0.2, 0.7], [0.35, 0.4], [0.85, 0.4], [0.85, -0.5], [-0.85, -0.5]], arc(0, -0.05, 0.3, 0.3, 0, TAU, 12)],
     video: [[[-0.85, -0.5], [-0.85, 0.5], [0.3, 0.5], [0.3, -0.5], [-0.85, -0.5]], [[0.3, 0.12], [0.85, 0.5], [0.85, -0.5], [0.3, -0.12]]],
@@ -282,64 +293,10 @@ export function buildNikon() {
   const HX = fx(468);                                     /* centre of the viewfinder hump */
 
   /* ---------- body ---------- */
-  /* as on the real camera (Nikon's top and side photos): at the back corner a lower shoulder holds the main dial; in
-     front of it one flat plate carries the top display and the model name right across to the grip's edge; then the
-     plate rises in a gentle slope to the grip's raised head, which carries the shutter and buttons. Only true edges
-     get lines, so no seams show between the parts */
+  /* at the back corner a lower shoulder holds the main dial; in front of it one flat plate carries the top display and
+     the model name right across to the grip's side; the grip's raised head then steps up from that plate. The side
+     leans in towards the base. Only true edges get lines, so no seams show between the parts */
   const DECK = fy(250), HEAD = 33.1, SHOULDER = 23.5, ZSH = -12;
-  function bodyOutline(edge, H = HEAD) {
-    const s = new Shape();
-    s.moveTo(fx(150), fy(563));
-    s.lineTo(fx(250), fy(563)); s.lineTo(fx(262), fy(560));
-    s.lineTo(fx(652), fy(560)); s.quadraticCurveTo(fx(672), fy(558), fx(672), fy(530));
-    s.lineTo(fx(672), fy(280)); s.quadraticCurveTo(fx(672), DECK, fx(642), DECK);
-    s.lineTo(fx(edge), DECK); s.quadraticCurveTo(fx(edge - 6), H, fx(edge - 34), H);
-    s.lineTo(fx(180), H); s.quadraticCurveTo(fx(140), H - 1.5, fx(135), fy(280));
-    s.lineTo(fx(133), fy(535)); s.quadraticCurveTo(fx(133), fy(563), fx(150), fy(563));
-    return s;
-  }
-  function rearOutline() {
-    const s = new Shape();
-    s.moveTo(fx(150), fy(563));
-    s.lineTo(fx(250), fy(563)); s.lineTo(fx(262), fy(560));
-    s.lineTo(fx(652), fy(560)); s.quadraticCurveTo(fx(672), fy(558), fx(672), fy(530));
-    s.lineTo(fx(672), fy(280)); s.quadraticCurveTo(fx(672), DECK, fx(642), DECK);
-    s.lineTo(-44, DECK); s.lineTo(-48, SHOULDER); s.lineTo(-60, SHOULDER); s.quadraticCurveTo(-65.6, SHOULDER - 0.5, -65.6, 14);
-    s.lineTo(fx(133), fy(535)); s.quadraticCurveTo(fx(133), fy(563), fx(150), fy(563));
-    return s;
-  }
-  const outlinePts = (s, z, n = 6) => s.getPoints(n).map((p) => [p.x, p.y, z]);
-  slab(rearOutline(), ZB, ZSH, 0, null);
-  /* the plate and its slope up to the grip's head */
-  loft([[ZSH, DECK + 0.02], [-6.5, DECK + 0.3], [-4.5, DECK + 1.1], [-2.5, DECK + 2.4], [-1, HEAD - 0.5], [0, HEAD]]
-    .map(([z, H]) => ({ z, pts: ordered(bodyOutline(262, H), 6) })), null);
-  const frontPlate = bodyOutline(296);
-  frontPlate.holes.push(new Path().absellipse(MX, MY, 27.5, 27.5 / SQ, 0, Math.PI * 2, true));   /* round once scaled */
-  slab(frontPlate, 0, ZF, 0, null);
-  poly(outlinePts(rearOutline(), ZB));
-  const frontEdge = new Path();
-  frontEdge.moveTo(fx(262), fy(560));
-  frontEdge.lineTo(fx(652), fy(560)); frontEdge.quadraticCurveTo(fx(672), fy(558), fx(672), fy(530));
-  frontEdge.lineTo(fx(672), fy(280)); frontEdge.quadraticCurveTo(fx(672), DECK, fx(642), DECK);
-  frontEdge.lineTo(fx(296), DECK);
-  poly(frontEdge.getPoints(6).map((p) => [p.x, p.y, ZF]), false);
-  /* the dial's shoulder: its edges running front to back, and the step up to the plate in front of it */
-  const shoulder = new Path();
-  shoulder.moveTo(-44, DECK); shoulder.lineTo(-48, SHOULDER); shoulder.lineTo(-60, SHOULDER); shoulder.quadraticCurveTo(-65.6, SHOULDER - 0.5, -65.6, 14);
-  poly(shoulder.getPoints(6).map((p) => [p.x, p.y, ZSH]), false);
-  const plateEdge = new Path();
-  plateEdge.moveTo(-44, DECK); plateEdge.lineTo(fx(180), DECK); plateEdge.quadraticCurveTo(fx(140), DECK - 1.5, fx(135), fy(280));
-  poly(plateEdge.getPoints(6).map((p) => [p.x, p.y, ZSH]), false);
-  seg([-44, DECK, ZB], [-44, DECK, ZSH]); seg([-48, SHOULDER, ZB], [-48, SHOULDER, ZSH]); seg([-60, SHOULDER, ZB], [-60, SHOULDER, ZSH]);
-  const headFront = new Path();
-  headFront.moveTo(fx(296), DECK); headFront.quadraticCurveTo(fx(290), HEAD, fx(262), HEAD);
-  poly(headFront.getPoints(6).map((p) => [p.x, p.y, 0]), false);
-
-  /* the grip, built as horizontal slices stacked from the base to the top. Seen from above (Nikon's top photo) it comes
-     to a point at the front, set towards the lens: the outer side sweeps back in a long curve while the side facing the
-     lens runs almost straight. PLAN is that outline, traced from the photo: [z, x of the side facing the lens, x of the
-     outer side]. Higher up, the head is a dome that falls away to the front and the outer side; lower down, the hand grip
-     is narrower on the side facing the lens, so the head overhangs it with a ledge below the sub-command dial */
   const lerpTable = (table, z) => {
     if (z <= table[0][0]) return table[0][1];
     for (let i = 1; i < table.length; i++) {
@@ -347,44 +304,117 @@ export function buildNikon() {
     }
     return table[table.length - 1][1];
   };
-  const PLAN = [[8, -26.4, -65.5], [10.3, -26.5, -65.4], [14.3, -27.2, -65.1], [18.2, -28.1, -64.5], [22.2, -29.2, -63.1],
-    [26.1, -30.7, -61.1], [28.1, -31.7, -59.6], [30.1, -33, -57.5], [31.6, -34.3, -55.3], [32.6, -35.5, -53.4],
-    [33.6, -36.9, -51], [34.4, -38.6, -48.4], [35, -40.6, -46.4]];
-  const TIP = [35.4, -43.4], GRIP_BACK = 8;
-  /* how far forward the grip reaches at each height: the dome falls away near the top */
-  const REACH = [[-50.75, 32.5], [-50.2, 34], [-49, 34.9], [-47, 35.3], [-45, 35.4], [24, 35.4], [26.6, 33.2], [28.3, 30.4], [29.6, 26.6], [30.6, 23.5], [31.4, 20.5], [32.4, 15], [33.1, 10]];
-  /* how far in from the plan each side is at each height: rounding at the base and over the dome */
-  const IN_OUTER = [[-50.75, 3.5], [-50.2, 2], [-49, 0.8], [-47, 0.2], [-45, 0], [21, 0], [26, 1.3], [29, 3.6], [31, 6.4], [32.3, 9.4], [33.1, 13]];
-  const IN_LENS = [[-50.75, 2.5], [-50.2, 1.4], [-49, 0.5], [-47, 0], [30, 0], [31.5, 1.2], [32.5, 3], [33.1, 5.5]];
-  /* below the head the side facing the lens steps back to here; the head overhangs it */
-  const NECK = [[-60, -35.6], [11.6, -35.6], [13.4, -26]];
+  /* the side of the body behind the grip, at each height */
+  const SIDE = [[-44, -62.6], [10, -64.4], [22, -64.8]], side = (y) => lerpTable(SIDE, y);
+  function outline(top) {
+    const s = new Shape();
+    s.moveTo(-58.5, fy(563));
+    s.lineTo(fx(250), fy(563)); s.lineTo(fx(262), fy(560));
+    s.lineTo(fx(652), fy(560)); s.quadraticCurveTo(fx(672), fy(558), fx(672), fy(530));
+    s.lineTo(fx(672), fy(280)); s.quadraticCurveTo(fx(672), DECK, fx(642), DECK);
+    top(s);
+    s.lineTo(side(10), 10); s.lineTo(side(-44), -44); s.quadraticCurveTo(-62.3, fy(563), -58.5, fy(563));
+    return s;
+  }
+  const bodyTop = (s) => { s.lineTo(-60.5, DECK); s.quadraticCurveTo(-64.8, DECK - 0.6, side(22), 22); };
+  const shoulderTop = (s) => { s.lineTo(-44, DECK); s.lineTo(-48, SHOULDER); s.lineTo(-58.5, SHOULDER); s.quadraticCurveTo(-64.2, SHOULDER - 0.5, side(14), 14); };
+  const bodyOutline = () => outline(bodyTop), rearOutline = () => outline(shoulderTop);
+  const outlinePts = (s, z, n = 6) => s.getPoints(n).map((p) => [p.x, p.y, z]);
+  slab(rearOutline(), ZB, ZSH, 0, null);
+  const frontPlate = bodyOutline();
+  slab(bodyOutline(), ZSH, 0, 0, null);
+  frontPlate.holes.push(new Path().absellipse(MX, MY, 27.5, 27.5 / SQ, 0, Math.PI * 2, true));   /* round once scaled */
+  slab(frontPlate, 0, ZF, 0, null);
+  poly(outlinePts(rearOutline(), ZB));
+  const frontEdge = new Path();
+  frontEdge.moveTo(fx(262), fy(560));
+  frontEdge.lineTo(fx(652), fy(560)); frontEdge.quadraticCurveTo(fx(672), fy(558), fx(672), fy(530));
+  frontEdge.lineTo(fx(672), fy(280)); frontEdge.quadraticCurveTo(fx(672), DECK, fx(642), DECK);
+  frontEdge.lineTo(-24, DECK);
+  poly(frontEdge.getPoints(6).map((p) => [p.x, p.y, ZF]), false);
+  /* the dial's shoulder: its edges running front to back, and the step up to the plate in front of it */
+  const shoulder = new Path();
+  shoulder.moveTo(-44, DECK); shoulderTop(shoulder);
+  poly(shoulder.getPoints(6).map((p) => [p.x, p.y, ZSH]), false);
+  const plateEdge = new Path();
+  plateEdge.moveTo(-44, DECK); bodyTop(plateEdge);
+  poly(plateEdge.getPoints(6).map((p) => [p.x, p.y, ZSH]), false);
+  seg([-44, DECK, ZB], [-44, DECK, ZSH]); seg([-48, SHOULDER, ZB], [-48, SHOULDER, ZSH]); seg([-58.5, SHOULDER, ZB], [-58.5, SHOULDER, ZSH]);
+
+  /* the grip, built as horizontal slices stacked from the base to the top. Each slice blends two outlines seen from
+     above: HAND, the leather-covered part the fingers hold, which runs out of the body in a soft hollow and comes round
+     in a full curve; and TOP, the wider metal head with the dial and shutter, which overhangs the fingers on the side
+     facing the lens. Each row is [z, x of the side facing the lens, x of the outer side] */
+  const HAND = [[0, -28, -64.6], [6, -28, -65.2], [10, -29.5, -65.4], [14, -33, -65.2], [18, -35.2, -64.7], [22, -36.6, -63.8],
+    [26, -38.6, -62.2], [29, -41, -60.2], [31.5, -43.6, -57.8], [33.5, -46, -55.2], [35, -48.6, -52.4]];
+  const TOP = [[0, -24, -65], [6, -23.8, -65.4], [10, -23.8, -65.4], [14, -24.1, -65.1], [18, -24.8, -64.4], [22, -26.2, -63.1],
+    [26, -28.6, -61], [29, -31.3, -58.6], [31.5, -34.6, -55.6], [33.5, -38, -52.2], [35, -41.8, -48.6]];
+  const TIP = 35.4, HAND_TIP = -50.5, TOP_TIP = -45.2;
+  /* how far forward the grip reaches at each height: a full belly low down, a notch for the middle finger just under the
+     head, and a dome on top that falls away to the front */
+  const REACH = [[-50.75, 29.5], [-50.2, 31.4], [-49, 32.8], [-47, 33.9], [-44, 34.7], [-36, 35.3], [-24, 35.6], [-12, 35.3], [-3, 34.3], [4, 33],
+    [8, 32.1], [10.5, 32], [12, 32.8], [13.2, 34.6], [14.4, 35.3], [21, 35.2], [24, 34.4], [26.6, 33], [28.5, 31], [30, 28], [31, 24.5], [32, 19], [33.1, 12]];
+  /* how far in from the outlines each side is at each height: leaning in towards the base, rounded over the dome */
+  const IN_OUTER = [[-50.75, 4.2], [-50.2, 3.1], [-49, 2.5], [-44, 1.9], [-30, 1.2], [-10, 0.5], [6, 0], [21, 0], [26, 1.1], [29, 3], [31, 5.4], [32.3, 8.4], [33.1, 12]];
+  const IN_LENS = [[-50.75, 2], [-50.2, 1], [-49, 0.4], [-47, 0], [30, 0], [31.5, 0.9], [32.5, 2.2], [33.1, 4.2]];
+  /* the head's back edge slopes up from the top plate */
+  const BACK = [[DECK - 0.3, 0], [DECK, 3.5], [HEAD, 7.5]];
   /* height of the grip's top at a point on its centre line, for seating the shutter and buttons */
-  const gripTop = (z) => lerpTable(REACH.slice(5).map(([y, r]) => [r, y]).reverse(), z);
+  const gripTop = (z) => lerpTable(REACH.slice(14).map(([y, r]) => [r, y]).reverse(), z);
   function gripSlice(y) {
-    const reach = lerpTable(REACH, y), k = (reach - GRIP_BACK) / (TIP[0] - GRIP_BACK);
-    const io = lerpTable(IN_OUTER, y), il = lerpTable(IN_LENS, y), neck = lerpTable(NECK, y);
-    const Z = (z) => GRIP_BACK + (z - GRIP_BACK) * k;
-    /* each traced row, moved in where this height is narrower; the two sides never cross */
-    const rows = PLAN.map(([z, xl, xo]) => {
-      let a = xo + io, b = Math.min(xl, neck) - il;
-      if (b - a < 0.8) { const m = (a + b) / 2; a = m - 0.4; b = m + 0.4; }
+    const reach = lerpTable(REACH, y), back = lerpTable(BACK, y), io = lerpTable(IN_OUTER, y), il = lerpTable(IN_LENS, y);
+    const t = Math.min(1, Math.max(0, (y - 2) / 11.2)), w = t * t * (3 - 2 * t);   /* 0 hand, 1 head */
+    const Z = (z) => back + z / TIP * (reach - back);
+    const rows = HAND.map(([z, xl, xo], i) => {
+      let a = xo + (TOP[i][2] - xo) * w + io, b = xl + (TOP[i][1] - xl) * w - il;
+      if (b - a < 0.8) { const m = (a + b) / 2; a = m - 0.4; b = m + 0.4; }   /* the two sides never cross */
       return [Z(z), a, b];
     });
-    const last = rows[rows.length - 1], tipX = Math.min(Math.max(TIP[1] + (io - il) * 0.15, last[1] + 0.2), last[2] - 0.2);
+    const last = rows[rows.length - 1], tipX = Math.min(Math.max(HAND_TIP + (TOP_TIP - HAND_TIP) * w + (io - il) * 0.15, last[1] + 0.2), last[2] - 0.2);
     /* the outer side from the back to the tip, then the side facing the lens from the tip back */
     const pts = rows.map(([z, a]) => new Vector2(a, z));
-    pts.push(new Vector2(tipX, Z(TIP[0])));
+    pts.push(new Vector2(tipX, Z(TIP)));
     for (let i = rows.length - 1; i >= 0; i--) pts.push(new Vector2(rows[i][2], rows[i][0]));
     return { z: y, pts };
   }
-  const gripTris = loft([-50.75, -50.2, -49.4, -48.4, -47, -45, -30, -10, 6, 11.6, 12.5, 13.4, 14.5, 18, 21, 24, 26, 27.6, 29, 30.1,
-    30.9, 31.6, 32.2, 32.7, 33.1].map(gripSlice), null, true);
-  /* lines drawn on the grip's curved surface: where the metal head meets the leatherette, the red stripe, the dial's slot, and the join with the body */
-  contour(gripTris, 0, 1, 0.2, 20.3, (p) => p.z > 10.5);
-  contour(gripTris, 0, 1, 0.2, 21, (p) => p.x < -60 && p.z > 11 && p.z < 30);
-  contour(gripTris, 0, 1, 0, 21.2, (p) => p.z > 28 && Math.abs(p.x + 44.6) < 10.5);
-  contour(gripTris, 0, 1, 0, 14.8, (p) => p.z > 28 && Math.abs(p.x + 44.6) < 10.5);
+  const GRIP_Y = [-50.75, -50.2, -49.4, -48.4, -47, -45, -40, -34, -28, -22, -16, -10, -5, 0, 3, 6, 8, 9.5, 10.5, 11.4, 12.2, 13, 13.8, 14.6, 16, 18, 21, 24, 25.5,
+    27, 28.4, DECK - 0.3, DECK, 30, 30.9, 31.6, 32.2, 32.7, 33.1];
+  const gripTris = loft(GRIP_Y.map(gripSlice), null, true);
+  /* the edge of the leather against the metal head: along the side, down behind the front corner, then straight across
+     under the dial; the dial's slot; the foot of the head on the top plate; and the leather's back edge on the side */
+  contour(gripTris, 0, 1, -0.07, 19.6, (p) => p.x < -57 && p.z < 21.8);
+  contour(gripTris, 0, 1, 0.642, 35.05, (p) => p.x < -52 && p.z > 21.8 && p.y > 13.6);
+  contour(gripTris, 0, 1, 0, 13.6, (p) => p.z > 10.4 && (p.x > -53 || p.z > 33.4));
+  contour(gripTris, 0, 1, 0, 21.4, (p) => p.z > 28 && Math.abs(p.x + 45.2) < 10.5);
+  contour(gripTris, 0, 1, 0, 14.6, (p) => p.z > 28 && Math.abs(p.x + 45.2) < 10.5);
+  contour(gripTris, 0, 1, 0, DECK + 0.15, (p) => p.z < 5 || (p.x > -28 && p.z < 11));
   contour(gripTris, 0, 0, 1, 10.25, (p) => p.x > -45 && p.y < 31);
+  poly(GRIP_Y.filter((y) => y > -50 && y < 19.6).map((y) => [gripSlice(y).pts[0].x - 0.05, y, 0]), false);
+
+  /* the red band on the grip's side: it leaves the metal edge at the back, swoops down, and thins out towards the dial.
+     It is laid on the grip's surface, a hair above it, and is the one coloured part of the drawing */
+  function gripSide(y, z) {   /* the outermost point of the grip at this height and depth */
+    let best = 0;
+    for (let i = 0; i < gripTris.length; i += 9) {
+      const [ax, ay, az, bx_, by_, bz, cx, cy, cz] = gripTris.slice(i, i + 9), d = (by_ - ay) * (cz - az) - (cy - ay) * (bz - az);
+      if (Math.abs(d) < 1e-9) continue;
+      const u = ((y - ay) * (cz - az) - (cy - ay) * (z - az)) / d, v = ((by_ - ay) * (z - az) - (y - ay) * (bz - az)) / d;
+      if (u > -1e-6 && v > -1e-6 && u + v < 1 + 1e-6) best = Math.min(best, ax + (bx_ - ax) * u + (cx - ax) * v);
+    }
+    return best;
+  }
+  const curve = (pts) => new SplineCurve(pts.map(([z, y]) => new Vector2(z, y))).getPoints(40);
+  const bandTop = curve([[6, 19.8], [9.3, 17.1], [14.5, 15.6], [21.7, 16], [29.8, 16.9]]), bandLow = curve([[0.3, 19.5], [5.5, 15.5], [10.9, 13.1], [16.3, 13.6], [23.5, 14.8], [29.9, 16]]);
+  const bandRows = [0, 0.25, 0.5, 0.75, 1].map((k) => bandTop.map((a, i) => {
+    const b = bandLow[i], z = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
+    return [gripSide(y, z) - 0.1, y, z + 0.04];
+  }));
+  const band = [];
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 40; i++) {
+    const A = bandRows[r], B = bandRows[r + 1];
+    [A[i], B[i], B[i + 1], A[i], B[i + 1], A[i + 1]].forEach((q) => { const v = place(new Vector3(...q)); band.push(v.x, v.y, v.z); });
+  }
+  poly(bandRows[0].concat(bandRows[4].slice().reverse()).map(([x, y, z]) => [x - 0.05, y, z]));
 
   /* ---------- viewfinder hump ---------- */
   /* from the front it tapers to the top; from above it widens towards the back. Its lower edge sweeps around the mount */
@@ -419,7 +449,8 @@ export function buildNikon() {
   /* diopter wheel on one side of the hump, monitor-mode button on the other */
   turned(HX - 20.5, 32, -27, [[0, 0], [4.6, 0], [4.6, 4.2], [3.8, 4.8], [0, 4.8]], 'x', true);
   ridges(HX - 20.5 - 4.2, 32, -27, 4.6, 4.2, 26, 'x');
-  turned(HX + 18.2, 41, -25, [[0, 0], [3.4, 0], [3.4, 1], [2.6, 1.4], [0, 1.4]], 'x', false);
+  turned(HX + 18.2, 41, -22, [[0, 0], [3, 0], [3, 1], [2.4, 1.4], [0, 1.4]], 'x', false);
+  rigid(41, -22, () => engrave(ICON.monitor, [HX + 19.66, 41, -22], [0, 0, -1], [0, 1, 0], 1.7));
 
   /* ---------- lens mount ---------- */
   const atMount = (fn) => rigid(MY, ZF, fn);
@@ -459,17 +490,21 @@ export function buildNikon() {
   box(MX, MY, 0.05, 47, 34, 0.5);
   box(MX, MY, 0.4, 40.5, 28.5, 0.4);
   box(MX, MY, 0.75, 35.9, 23.9, 0.3);
+  /* the pin that locks the lens, beside the release */
+  atMount(() => { circle(MX + 29.8, MY, ZF + 3.63, 1.1, 14); circle(MX + 29.8, MY, ZF + 3.64, 0.6, 10); });
   /* index mark on the collar */
   atMount(() => circle(fx(559), fy(284), ZF + 2.23, 0.9, 12));
 
   /* ---------- front of the body ---------- */
   /* the raised strip that carries the two function buttons, hugging the mount */
   const strip = new Shape();
-  strip.absarc(MX, MY, 40.5, Math.PI * 0.76, Math.PI * 1.27, false);
-  strip.absarc(MX, MY, 35, Math.PI * 1.27, Math.PI * 0.76, true);
+  strip.absarc(MX, MY, 40.6, Math.PI * 0.93, Math.PI * 1.25, false);
+  strip.absarc(MX + Math.cos(Math.PI * 1.25) * 37.8, MY + Math.sin(Math.PI * 1.25) * 37.8, 2.8, Math.PI * 1.25, Math.PI * 2.25, false);
+  strip.absarc(MX, MY, 35, Math.PI * 1.25, Math.PI * 0.93, true);
+  strip.absarc(MX + Math.cos(Math.PI * 0.93) * 37.8, MY + Math.sin(Math.PI * 0.93) * 37.8, 2.8, Math.PI * 1.93, Math.PI * 2.93, false);
   atMount(() => slab(strip, ZF, ZF + 1.2));
   /* Fn1 and Fn2: tall rounded keys, following the curve of the mount */
-  function fnKey(u, v, deg, w = 6.4, h = 11.5) {
+  function fnKey(u, v, deg, w = 5.4, h = 10.4) {
     const k = rrect(-w / 2, -h / 2, w / 2, h / 2, 2.4);
     const geo = new ExtrudeGeometry(k, { depth: 1.6, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelOffset: -0.5, bevelSegments: 1, curveSegments: 10 });
     const inner = rrect(-w / 2 + 1.1, -h / 2 + 1.1, w / 2 - 1.1, h / 2 - 1.1, 1.5).getSpacedPoints(30).slice(0, 30);
@@ -504,62 +539,73 @@ export function buildNikon() {
 
   /* ---------- top of the grip ---------- */
   /* shutter release in its power-switch collar, near the front of the grip and tilted to follow its slope */
-  const SX_ = -44.6, SZ_ = 25.5, SY_ = gripTop(SZ_) - 0.9, TILT = 0.26;
+  const SX_ = -43.6, SZ_ = 26, SY_ = gripTop(SZ_) - 1.2, TILT = 0.3, LEVER = 0.59;
   rigid(SY_, SZ_, () => {
-    solid(new LatheGeometry([[0, 0], [8.3, 0], [8.3, 1.8], [7.5, 2.4], [5, 2.4], [0, 2.4]].map(([r, h]) => new Vector2(r, h)), 56), SX_, SY_, SZ_, TILT, 0, 0, 30);
+    solid(new LatheGeometry([[0, -3], [7.4, -3], [8.6, 0], [8.6, 1.8], [7.8, 2.4], [5, 2.4], [0, 2.4]].map(([r, h]) => new Vector2(r, h)), 56), SX_, SY_, SZ_, TILT, 0, 0, 30);
     solid(new LatheGeometry([[0, 0], [4.8, 0], [4.8, 1.2], [4.1, 2.5], [2.2, 2.8], [0, 2.8]].map(([r, h]) => new Vector2(r, h)), 40), SX_, SY_ + 0.9, SZ_ + 0.24, TILT, 0, 0, 30);
-    /* the power switch lever, sticking out at the front of the collar */
-    box(SX_ - 1.2, SY_ + 0.2, SZ_ + 8.6, 4.2, 1.8, 3.6, TILT, 0, 0);
+    /* the power switch lever, on the rim towards the lens */
+    const dz = Math.cos(LEVER) * 8.3;
+    box(SX_ + Math.sin(LEVER) * 8.3, SY_ + 1.6 - Math.tan(TILT) * dz, SZ_ + dz, 3.6, 2, 3, TILT, LEVER, 0);
   });
   /* the sub-command dial, set into the front of the grip: a wide drum that only just breaks the surface */
   const drum = new CylinderGeometry(9.6, 9.6, 5.6, 64);
   drum.scale(1, 1, 0.47);
-  rigid(18, 32.1, () => {
-    solid(drum, -44.6, 18, 32.1, 0, 0, 0, 40);
+  rigid(18, 32, () => {
+    solid(drum, -45.2, 18, 32, 0, 0, 0, 40);
     for (let i = 0; i <= 46; i++) {
-      const t = -0.15 + (Math.PI + 0.3) * i / 46, x = -44.6 + Math.cos(t) * 9.63, z = 32.1 + Math.sin(t) * 4.53;
+      const t = -0.15 + (Math.PI + 0.3) * i / 46, x = -45.2 + Math.cos(t) * 9.63, z = 32 + Math.sin(t) * 4.53;
       seg([x, 15.2, z], [x, 20.8, z]);
     }
   });
   /* record, ISO and exposure buttons, in an arc behind the shutter. Each label is placed with its button */
-  const RY = gripTop(12.2) - 0.4;
-  rigid(RY, 12.2, () => { topButton(-35.1, RY, 12.2, 2.8); engrave(ICON.record, [-35.1, RY + 1.44, 12.2], [-1, 0, 0], [0, 0, 1], 1.5); });
-  rigid(HEAD - 0.2, 7.5, () => { topButton(-55.1, HEAD - 0.2, 7.5, 2.6); engrave(ICON.expo, [-55.1, HEAD + 1.24, 7.5], [-1, 0, 0], [0, 0, 1], 1.35); });
-  rigid(HEAD - 0.2, 8.1, () => { topButton(-45.1, HEAD - 0.2, 8.1, 2.6); word('ISO', [-45.1, HEAD + 1.24, 8.1], [-1, 0, 0], [0, 0, 1], 1.15); });
-  /* OFF and ON, printed on the power-switch collar behind the shutter. The collar tilts forward by TILT */
-  const collarU = [0, -Math.sin(TILT), Math.cos(TILT)];
-  rigid(SY_, SZ_, () => [['OFF', 4.6], ['ON', -2.8]].forEach(([t, dx]) => {
-    const dz = -6.3;
-    word(t, [SX_ + dx, SY_ + 2.4 - Math.tan(TILT) * dz + 0.18, SZ_ + dz], [-1, 0, 0], collarU, 1.0);
+  [[-33.2, 16, 2.8], [-43.6, 12.2, 2.7], [-54.4, 11.6, 2.7]].forEach(([x, z, r], i) => {
+    const y = gripTop(z) - 0.5, O = [x, y + 1.45, z], R = [-1, 0, 0], U = [0, 0, 1];
+    rigid(y, z, () => {
+      topButton(x, y, z, r);
+      if (i === 1) word('ISO', O, R, U, 1.15); else engrave(i ? ICON.expo : ICON.record, O, R, U, i ? 1.35 : 1.5);
+    });
+  });
+  /* the small lamp between the exposure button and the shutter */
+  const lampY = gripTop(17.5) + 0.25;
+  poly(rrect(-52.4, 16.8, -49.4, 18.2, 0.65).getPoints(4).map((p) => [p.x, lampY, p.y]));
+  /* OFF and ON, printed round the power-switch collar on the side away from the lens, their tops towards the button */
+  rigid(SY_, SZ_, () => [['OFF', 222], ['ON', 180]].forEach(([t, deg]) => {
+    const a = deg * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), k = Math.tan(TILT), dz = n * 6.5;
+    word(t, [SX_ + c * 6.5, SY_ + 2.4 - k * dz + 0.18, SZ_ + dz], [n, -k * -c, -c], [-c, k * n, -n], 1.25);
   }));
   /* the model name, on the grip's top surface behind the exposure button */
-  word('Z6III', [-52, DECK + 0.62, -6.6], [-1, 0, 0], [0, 0, 1], 2.6);
+  word('Z6JJJ', [-53, DECK + 0.12, -4], [-1, 0, 0], [0, 0, 1], 2.6);
+  /* the top display's light button, the speaker's holes, and the mark of the focal plane */
+  rigid(DECK, -15.8, () => { topButton(-39.6, DECK, -15.8, 2.7); engrave(ICON.bulb, [-39.6, DECK + 1.44, -15.8], [-1, 0, 0], [0, 0, 1], 1.7); });
+  [[0, 0]].concat([0, 60, 120, 180, 240, 300].map((d) => [Math.cos(d * Math.PI / 180) * 1.75, Math.sin(d * Math.PI / 180) * 1.75])).forEach(([dx, dz]) => circleFlat(-41.2 + dx, DECK + 0.12, -3.6 + dz, 0.45));
+  circleFlat(-35.8, DECK + 0.12, -3, 0.9); seg([-37.4, DECK + 0.12, -3], [-34.2, DECK + 0.12, -3]);
   /* top display, on the deck between the hump and the grip */
-  const LX0 = -34, LX1 = -11.7, LZ0 = -1, LZ1 = -23;
+  const LX0 = -32.6, LX1 = -10.6, LZ0 = 1, LZ1 = -21.4;
   box((LX0 + LX1) / 2, DECK + 0.25, (LZ0 + LZ1) / 2, LX1 - LX0 + 1.2, 0.5, LZ0 - LZ1 + 1.2);
   box((LX0 + LX1) / 2, DECK + 0.55, (LZ0 + LZ1) / 2, LX1 - LX0 - 1, 0.3, LZ0 - LZ1 - 1);
   /* rear main command dial, standing on the shoulder above the thumb */
-  turned(bx(620), SHOULDER - 0.5, -22.5, [[0, 0], [9.5, 0], [9.5, 6], [8.8, 6.5], [0, 6.5]], 'y');
-  ridges(bx(620), SHOULDER - 0.5, -22.5, 9.5, 6, 58, 'y');
+  turned(bx(620), SHOULDER - 0.5, -22, [[0, 0], [9.9, 0], [9.9, 6], [9.2, 6.5], [0, 6.5]], 'y');
+  ridges(bx(620), SHOULDER - 0.5, -22, 9.9, 6, 58, 'y');
 
   /* ---------- top of the right shoulder: mode dial ---------- */
-  const DX = fx(600), DY = DECK, DZ = -9;
-  turned(DX, DY, DZ, [[0, 0], [14.2, 0], [14.2, 0.8], [13, 0.8], [13, 6.4], [12.2, 7], [6.2, 7], [6.2, 7.4], [5.6, 7.8], [0, 7.8]], 'y', false, 72);
-  ridges(DX, DY + 0.8, DZ, 13, 5.6, 80, 'y');
+  const DX = 46.4, DY = DECK, DZ = -9;
+  turned(DX, DY, DZ, [[0, 0], [11.9, 0], [11.9, 0.8], [11, 0.8], [11, 6.4], [10.3, 7], [3.4, 7], [3.4, 7.2], [2.5, 7.2], [2.5, 8], [0, 8]], 'y', false, 72);
+  ridges(DX, DY + 0.8, DZ, 11, 5.6, 72, 'y');
   /* the modes, printed around the dial's top with each label's top pointing outwards */
-  /* angles in degrees around the dial, as in Nikon's top photo: P towards the back on the shoulder side, AUTO towards the hump */
-  rigid(DY, DZ, () => [['P', -45], ['S', -90], ['A', -135], ['M', 180], ['U3', 135], ['U2', 90], ['U1', 45]].forEach(([t, deg]) => {
+  /* angles in degrees around the dial, set as in the photos: AUTO against the index mark beside the hump, then P, S, A round the front */
+  rigid(DY, DZ, () => [['P', 135], ['S', 90], ['A', 45], ['M', 0], ['U3', -45], ['U2', -90], ['U1', -135]].forEach(([t, deg]) => {
     const a = deg * Math.PI / 180, dx = Math.cos(a), dz = Math.sin(a);
-    word(t, [DX + dx * 9.3, DY + 7.04, DZ + dz * 9.3], [-dz, 0, dx], [dx, 0, dz], 1.9);
+    word(t, [DX + dx * 7.6, DY + 7.04, DZ + dz * 7.6], [-dz, 0, dx], [dx, 0, dz], 1.8);
   }));
-  rigid(DY, DZ, () => engrave([[[-0.7, -0.7], [-0.7, 0.7], [0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]], arc(0, 0, 0.35, 0.35, 0, TAU, 10)], [DX + 9.3, DY + 7.04, DZ], [-1, 0, 0], [0, 0, 1], 1.2));   /* the green AUTO mark */
+  rigid(DY, DZ, () => engrave(ICON.camera, [DX - 7.6, DY + 7.04, DZ], [0, 0, -1], [-1, 0, 0], 1.2));   /* the green AUTO mark */
+  circleFlat(DX - 12.9, DECK + 0.1, DZ, 0.5);
 
   /* ---------- back: viewfinder and eyecup ---------- */
   /* the eyecup's outline, as seen from behind: narrow at the top, widest low down */
   function cupOutline(g) {
     const pts = [[268, 178], [398, 178], [404, 200], [420, 245], [420, 285], [398, 308], [268, 308], [245, 285], [245, 245], [262, 200]];
     const s = new Shape();
-    const P = (i) => { const p = pts[i % pts.length], cu = 332, cv = 240; return new Vector2(bx(p[0] + (p[0] - cu) * g), by(p[1] + (p[1] - cv) * g)); };
+    const P = (i) => { const p = pts[i % pts.length], cu = 332, cv = 240; return new Vector2(bx(cu + (p[0] - cu) * (1.12 + g)), by(p[1] + (p[1] - cv) * g)); };
     const mid = (a, b) => new Vector2((a.x + b.x) / 2, (a.y + b.y) / 2);
     const start = mid(P(pts.length - 1), P(0));
     s.moveTo(start.x, start.y);
@@ -586,8 +632,8 @@ export function buildNikon() {
   /* the tab for pulling the screen out */
   slab(rrect(bx(520), by(465), bx(494), by(395), 2.4), -35.5, ZB, 0.6);
   /* the hinge block beside the screen */
-  slab(rrect(bx(160), by(540), bx(123), by(348), 2.2), -33.5, ZB, 0.6);
-  poly([[bx(142), by(346), -33.52], [bx(142), by(542), -33.52]], false);
+  slab(rrect(bx(160), by(547), 64.3, by(320), 2.2), -35.5, ZB, 1.2);
+  [-39, 0.7].forEach((y) => seg([bx(160), y, -35.53], [63.1, y, -35.53]));   /* its joints */
 
   /* ---------- back: controls ---------- */
   /* playback lock and delete, grouped in a shallow pill */
@@ -595,48 +641,61 @@ export function buildNikon() {
   backButton(bx(172), by(283), 2.9, ZB - 0.5, 1.2, 0.2);
   backButton(bx(215), by(283), 2.9, ZB - 0.5, 1.2, 0.2);
   /* DISP, with the photo/video selector around it */
-  turned(bx(475), by(280), ZB, [[0, 0], [5.8, 0], [5.8, 1.6], [5, 2], [0, 2]], 'z', true);
-  backButton(bx(475), by(280), 3.2, ZB - 2, 1, 0.2);
-  box(bx(475) - 6.8, by(291), ZB - 1, 5.5, 3.4, 2, 0, 0, 0.2);
+  turned(bx(475), by(280), ZB, [[0, 0], [5.5, 0], [5.5, 1.6], [4.8, 2], [0, 2]], 'z', true);
+  backButton(bx(475), by(280), 3.1, ZB - 2, 1, 0.2);
+  box(bx(475) - 6.6, by(282), ZB - 1, 4.6, 3, 2);
   /* AF-ON */
-  backButton(bx(555), by(280), 3.4, ZB, 1.8, 1.2);
+  backButton(bx(555), by(280), 3.1, ZB, 1.8, 1.2);
   /* sub-selector joystick */
-  turned(bx(556), by(333), ZB, [[0, 0], [5.8, 0], [5.8, 0.6], [3.6, 0.6], [3.4, 2.4], [2.6, 3.2], [0, 3.4]], 'z', true);
+  turned(bx(556), by(333), ZB, [[0, 0], [5.2, 0], [5.2, 0.6], [3.5, 0.6], [3.3, 2.4], [2.9, 3.2], [0, 3.4]], 'z', true);
   const JX = bx(556), JY = by(333), JZ = ZB - 3.42;
-  rigid(JY, ZB, () => { seg([JX - 2.2, JY, JZ], [JX + 2.2, JY, JZ]); seg([JX, JY - 2.2, JZ], [JX, JY + 2.2, JZ]); });
+  rigid(JY, ZB, () => {
+    /* the cap's crosshatch, and four marks on the ring */
+    [-1.7, 0, 1.7].forEach((o) => { const l = Math.sqrt(2.8 * 2.8 - o * o), k = Math.SQRT1_2; [1, -1].forEach((d) => seg([JX + (o - l) * k, JY + (o + l) * k * d, JZ], [JX + (o + l) * k, JY + (o - l) * k * d, JZ])); });
+    [0, 1, 2, 3].forEach((i) => { const c = Math.cos(i * Math.PI / 2), n = Math.sin(i * Math.PI / 2); seg([JX + c * 3.9, JY + n * 3.9, ZB - 0.63], [JX + c * 4.9, JY + n * 4.9, ZB - 0.63]); });
+  });
   /* info button */
   backButton(bx(550), by(380), 2.9, ZB, 1.5, 0.5);
   /* multi selector, OK in the centre */
-  turned(bx(568), by(436), ZB, [[0, 0], [9.6, 0], [9.6, 1.1], [8.6, 1.6], [4.8, 1.6], [4.8, 0.9], [0, 0.9]], 'z', true, 72);
-  backButton(bx(568), by(436), 4.1, ZB - 0.9, 1.4, 0);
-  rigid(by(436), ZB, () => { for (let i = 0; i < 4; i++) {
-    const t = i * Math.PI / 2, r0 = 7.2, r1 = 8.2, x = bx(568), y = by(436), z = ZB - 1.62;
-    seg([x + Math.cos(t - 0.14) * r0, y + Math.sin(t - 0.14) * r0, z], [x + Math.cos(t) * r1, y + Math.sin(t) * r1, z]);
-    seg([x + Math.cos(t + 0.14) * r0, y + Math.sin(t + 0.14) * r0, z], [x + Math.cos(t) * r1, y + Math.sin(t) * r1, z]);
+  turned(bx(568), by(436), ZB, [[0, 0], [7.8, 0], [7.8, 0.6], [6.9, 0.6], [6.9, 1.6], [6.4, 2], [3.3, 1.5], [3.3, 0.9], [0, 0.9]], 'z', true, 72);
+  backButton(bx(568), by(436), 2.6, ZB - 0.9, 1.4, 0);
+  rigid(by(436), ZB, () => { for (let i = 0; i < 8; i++) {
+    const c = Math.cos(i * Math.PI / 4), n = Math.sin(i * Math.PI / 4), x = bx(568), y = by(436), z = ZB - 2.03;
+    seg([x + c * 5.2, y + n * 5.2, z], [x + c * 6.4, y + n * 6.4, z]);
   } });
   /* zoom, menu and playback */
   backButton(bx(548), by(492), 2.9, ZB, 1.4, 0.5);
   backButton(bx(590), by(492), 3, ZB, 1.4, 0.5);
   backButton(bx(546), by(528), 2.9, ZB, 1.4, 0.5);
   backButton(bx(591), by(528), 3, ZB, 1.4, 0.5);
+  /* the recess the two zoom buttons share */
+  poly(outlinePts(rrect(bx(531), by(546), bx(564), by(475), 3.8), ZB - 0.03));
   /* card access light */
   circle(bx(575), by(382), ZB - 0.01, 0.8, 12);
 
-  /* the rubber thumb rest, wrapping round the grip side, and the plate below it */
-  function thumbOutline(g) {
-    const pts = [[592, 310], [640, 297], [668, 300], [672, 400], [664, 500], [622, 503], [616, 440], [592, 365]];
-    const P = (i) => { const p = pts[i % pts.length]; return new Vector2(bx(p[0] + (p[0] - 630) * g), by(p[1] + (p[1] - 400) * g)); };
-    const mid = (a, b) => new Vector2((a.x + b.x) / 2, (a.y + b.y) / 2);
-    const s = new Shape(), start = mid(P(pts.length - 1), P(0));
-    s.moveTo(start.x, start.y);
-    for (let i = 0; i < pts.length; i++) { const c = P(i), e = mid(c, P(i + 1)); s.quadraticCurveTo(c.x, c.y, e.x, e.y); }
-    return s;
+  /* the thumb rest: leather that swells out of the back below the main dial, wraps round the corner and runs on along the
+     side to the card door, dying away towards the base; and the small pad below it. Built as slices, each
+     [height, x of its inner edge, x of its outer side, how far back it swells] */
+  function thumbRest(rows) {
+    const slices = rows.map(([y, xi, xSide, d]) => {
+      const xo = Math.min(xSide, side(y) - 0.4);   /* always just proud of the body */
+      const pts = [new Vector2(xi, -30.6)], xr = xo + 4.6;
+      for (let i = 1; i <= 9; i++) { const t = i / 9; pts.push(new Vector2(xi + (xr - xi) * t, -31.2 - (d - 31.2) * Math.sin(t * Math.PI / 2))); }
+      for (let i = 1; i <= 6; i++) { const t = i / 6; pts.push(new Vector2(xr + (xo - xr) * (2 * t - t * t), -d + 6 * t * t)); }
+      const n = pts.length;
+      pts.push(new Vector2((xo + side(y)) / 2 - 0.1, (-d + 6 - 17) / 2), new Vector2(side(y) - 0.12, -17));
+      pts.push(new Vector2(side(y) + 5, -17), new Vector2(xi, -24));
+      return { z: y, pts, n: n + 2 };
+    });
+    loft(slices, null, true);
+    const edge = (S, i, dy = 0) => [S.pts[i].x - 0.04, S.z + dy, S.pts[i].y - 0.06], first = slices[0], last = slices[slices.length - 1];
+    [[first, -0.05], [last, 0.05]].forEach(([S, dy]) => poly(S.pts.slice(0, S.n).map((p, i) => edge(S, i, dy)), false));
+    poly(slices.map((S) => edge(S, 1)), false);
+    poly(slices.map((S) => edge(S, S.n - 1)), false);
   }
-  const thumb = (z, g) => ({ z, pts: ordered(thumbOutline(g), 6) });
-  loft([thumb(ZB + 0.2, 0), thumb(-34, -0.02), thumb(-36, -0.1), thumb(-36.8, -0.25)], null);
-  poly(outlinePts(thumbOutline(0), ZB - 0.03));
-  poly(outlinePts(thumbOutline(-0.1), -36.03));
-  slab(rrect(bx(666), by(555), bx(615), by(510), 3), -32.4, ZB, 0.5);
+  thumbRest([[-34, -52.2, -62.8, 32.4], [-28, -52.2, -62.9, 32.4], [-22, -52.1, -63.1, 32.6], [-17, -52, -63.4, 33], [-14, -51.5, -63.6, 33.4], [-10.5, -49.4, -64, 34.2], [-7, -47.2, -64.6, 35.4],
+    [-4, -46.2, -65.3, 36.6], [-1, -46, -65.8, 37.6], [2.5, -46, -66, 38.1], [6, -46, -65.8, 37.8], [9, -46, -65.3, 36.7], [12, -46.1, -64.8, 35], [14.5, -46.6, -64.5, 33.2]]);
+  thumbRest([[-45, -53.6, -61.6, 31.8], [-44, -52.5, -62.5, 32.2], [-42, -52.2, -62.8, 32.5], [-36.8, -52.2, -62.9, 32.5], [-35.4, -52.4, -62.8, 32.2]]);
 
   /* ---------- back: the icons and names printed on the buttons, as on Nikon's photo ----------
      Seen from behind, text reads towards -x. Each mark sits just behind its button's cap. */
@@ -646,44 +705,55 @@ export function buildNikon() {
   engraveB(ICON.frames, [bx(172), by(283), mark(ZB - 2.05)], 1.6);          /* release mode */
   engraveB(ICON.trash, [bx(215), by(283), mark(ZB - 2.05)], 1.6);           /* delete */
   engraveB(ICON.key, [bx(172), by(306), mark(ZB - 0.5)], 1.3);              /* protect, printed below the pair */
-  engraveB(ICON.camera, [bx(444), by(266), mark(ZB)], 1.1);                 /* still / video, either side of DISP's lever */
+  engraveB(ICON.camera, [bx(444), by(279), mark(ZB)], 1.1);                 /* still / video, either side of DISP's lever */
   engraveB(ICON.video, [bx(444), by(298), mark(ZB)], 1.1);
   wordB('DISP', [bx(475), by(280), mark(ZB - 3.35)], 1.5);
   wordB('AF-ON', [bx(555), by(280), mark(ZB - 2.15)], 1.25);
   wordB('i', [bx(550), by(380), mark(ZB - 1.85)], 2.8);
-  wordB('OK', [bx(568), by(436), mark(ZB - 2.65)], 1.9);
+  wordB('OK', [bx(568), by(436), mark(ZB - 2.65)], 1.6);
   engraveB(ICON.zoomIn, [bx(548), by(492), mark(ZB - 1.75)], 1.6);
   wordB('MENU', [bx(590), by(492), mark(ZB - 1.75)], 1.05);
   engraveB(ICON.zoomOut, [bx(546), by(528), mark(ZB - 1.75)], 1.6);
+  wordB('?', [bx(530), by(547), mark(ZB)], 1.8);
   engraveB(ICON.play, [bx(591), by(528), mark(ZB - 1.75)], 1.5);
 
   /* ---------- sides ---------- */
-  /* strap lugs: a post with a ring */
-  [fx(672), fx(133)].forEach((x, i) => {
-    const y = i === 0 ? fy(268) : 19, dir = i === 0 ? 1 : -1;
-    rigid(y, -8, () => {
-      box(x + dir * 0.6, y, -8, 3.2, 5, 5);
-      solid(new TorusGeometry(2.9, 0.65, 8, 26), x + dir * 3.6, y, -8, 0, Math.PI / 2, 0, 48);
-    });
-  });
-  const door = (x, z0, z1, y0, y1, r = 2.2) => poly(rrect(z0, y0, z1, y1, r).getPoints(4).map((p) => [x, p.y, p.x]));
-  /* port covers on the mode-dial side: microphone and headphone, then USB and HDMI */
-  const SX = fx(672) + 0.06;
-  door(SX, 4.7, -9.5, 15.5, -24);
-  door(SX, -11.2, -28.6, 15.5, -24);
-  circleSide(SX, 21, -19, 0.8);     /* charge lamp */
-  /* the memory card door on the grip side, with its hinge line, and the panel below it */
-  const GX = fx(133) - 0.06;
-  door(GX, -16, 1.4, 13, -36);
-  seg([GX, 13, -6.8], [GX, -36, -6.8]);
-  seg([GX, -37.5, ZB], [GX, -37.5, -16]);
-  circleSide(GX, -40, -1.5, 1);     /* a screw */
+  /* strap lugs: a round post with a ring */
+  [[fx(672), 23.5, -2.9, 1], [side(23), 23, -10.7, -1]].forEach(([x, y, z, dir]) => rigid(y, z, () => {
+    turned(x - dir * 0.6, y, z, [[0, 0], [2.9, 0], [2.9, 0.9], [1.6, 1.3], [1.6, 2.6], [2.2, 3.2], [2, 4.2], [0, 4.6]], 'x', dir < 0, 28);
+    solid(new TorusGeometry(3.4, 0.55, 8, 26), x + dir * 2, y - 1.8, z, 0, Math.PI / 2, 0, 48);
+  }));
+  /* a screw head on a side */
+  const screw = (x, y, z) => { circleSide(x, y, z, 1.15); seg([x, y - 0.6, z - 0.6], [x, y + 0.6, z + 0.6]); seg([x, y + 0.6, z - 0.6], [x, y - 0.6, z + 0.6]); };
+  /* the port covers below the mode dial: microphone over headphones, then USB and HDMI over the accessory socket */
+  const PX = fx(672) + 0.06, across = [0, 0, -1], UP = [0, 1, 0];
+  const onPorts = (pts, closed = true) => poly(pts.map(([z, y]) => [PX, y, z]), closed);
+  const cover = (z0, y0, z1, y1) => onPorts(rrect(z0, y0, z1, y1, 2.2).getPoints(4).map((p) => [p.x, p.y]));
+  cover(-7.2, -21.8, 7.4, 13.4); onPorts([[-7.2, -4.4], [7.4, -4.4]], false);
+  onPorts([[-8.4, 15.4], [-18.6, 15.4], [-23, 10], [-23.4, 8], [-23.4, -39.8], [-22.6, -41.4], [-21.2, -41.8], [-10.4, -41.8], [-9, -41.2], [-8.4, -39.8]]);
+  onPorts([[-8.4, -26.7], [-23.4, -26.7]], false);
+  onPorts([[-4.4, -21.8], [-3.8, -23], [2.6, -23], [3.2, -21.8]], false); onPorts([[-20.6, -41.8], [-20, -43], [-13, -43], [-12.4, -41.8]], false);   /* finger tabs */
+  word('MIC', [PX + 0.02, 4.6, 0.2], across, UP, 3);
+  engrave(ICON.phones, [PX + 0.02, -12.6, 0], across, UP, 2.3);
+  engrave(ICON.usb, [PX + 0.02, 4.2, -15.9], [0, 1, 0], [0, 0, -1], 3.2);
+  word('HDMI', [PX + 0.02, -12.4, -15.9], [0, 1, 0], [0, 0, 1], 2.9);
+  engrave(ICON.remote, [PX + 0.02, -34, -15.9], across, UP, 2.8);
+  screw(PX, 22.2, -13.8);
+  /* the memory card door beside the thumb rest: its lettered plate, the ridge the thumb pushes, and the channel it
+     slides along; then the screws, and the seams of the metal above and below */
+  const onGrip = (pts, closed = true, out = 0.08) => poly(pts.map(([z, y]) => [side(y) - out, y, z]), closed);
+  onGrip([[-11.2, 14.6], [-9.2, 14.6], [-9, 6], [-7.6, 2.4], [-6.8, -22], [-5.9, -25.6], [-5.6, -36], [-6.8, -36], [-9, -24.6], [-11.4, -18.8], [-11.6, 2.8], [-10.9, 6]]);
+  onGrip([[-10.3, -2.6], [-10.3, -18.4]], false); onGrip([[-9.1, -2.6], [-9.1, -18.4]], false);
+  onGrip([[-17, 15], [-17, -36.4], [-1.4, -36.4], [-1.4, 15]]);
+  onGrip([[-31, 17], [-1, 17]], false); onGrip([[-17, -36.4], [-17, -45.5]], false);
+  word('CARD', [side(-12) - 0.1, -12, -14.2], [0, 1, 0], [0, 0, -1], 2.1);
+  screw(side(13) - 0.1, 12.6, -4.2); screw(side(-40) - 0.1, -40.2, -3.4); screw(side(21) - 0.1, 21.6, -3.4);
   /* base: battery door, tripod socket, seams */
   const BY = fy(560) - 0.06, BG = fy(563) - 0.06;
   circleFlat(MX, BY, -4, 5.6);
   circleFlat(MX, BY, -4, 3.2);
-  poly([[fx(146), BG, 8], [fx(248), BG, 8], [fx(248), BG, -22], [fx(146), BG, -22]]);
-  circleFlat(fx(168), BG, -18, 1.6);
+  poly([[-57, BG, 16], [-38, BG, 16], [-38, BG, -20], [-57, BG, -20]]);
+  circleFlat(-54, BG, -17, 1.6);
   poly([[fx(420), BY, 7], [fx(560), BY, 7]], false);
   poly([[fx(420), BY, -24], [fx(560), BY, -24]], false);
 
@@ -721,7 +791,13 @@ export function buildNikon() {
   ink.frustumCulled = false;
   const totalLines = lines.length / 3;
 
-  model.add(hull, fill, ink);
+  const bandGeo = new BufferGeometry();
+  bandGeo.setAttribute('position', shifted(band));
+  const bandMat = new MeshBasicMaterial({ color: 0xe3211b, side: DoubleSide, transparent: true });
+  const bandMesh = new Mesh(bandGeo, bandMat);
+  bandMesh.frustumCulled = false;
 
-  return { model, ink, lineGeo, totalLines, hullMat, offsetZ, SQ, ZM, BY, bx, by, MX, MY };
+  model.add(hull, fill, bandMesh, ink);
+
+  return { model, bandMat, ink, lineGeo, totalLines, hullMat, offsetZ, SQ, ZM, BY, bx, by, MX, MY };
 }

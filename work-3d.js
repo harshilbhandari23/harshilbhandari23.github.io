@@ -22,7 +22,7 @@
   /* one hidden WebGL canvas draws every model, which is then copied onto its card */
   var loading = null;
   function load() {
-    if (!loading) loading = Promise.all([import('/vendor/three.module.min.js'), import('/figure-models.js?v=323feef7ab')]).then(function (m) {
+    if (!loading) loading = Promise.all([import('/vendor/three.module.min.js'), import('/figure-models.js?v=b4caa6da2f')]).then(function (m) {
       var T = m[0], lib = m[1], renderer = new T.WebGLRenderer({ antialias: true, alpha: true }), size = '';
       renderer.setClearColor(0x000000, 0);
       return function (id) {

@@ -22,6 +22,7 @@
     'html[data-theme="dark"] video,html[data-theme="dark"] iframe{filter:invert(1) contrast(1.13636)!important}' +
     /* the 3D drawings invert like the rest of the page, with their hues turned back */
     'html[data-theme="dark"] canvas{filter:hue-rotate(180deg)}' +
+    'html[data-theme="dark"] #camera-3d{filter:none}' +   /* sets its own dark colours (camera-3d.js) */
     'html.theme-anim,html.theme-anim body{transition:filter .45s ease,background-color .45s ease}' +
     'html.theme-anim img,html.theme-anim iframe{transition:filter .45s ease}' +
     /* ---- controls ---- */
