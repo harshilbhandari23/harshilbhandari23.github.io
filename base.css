@@ -94,3 +94,20 @@ html body .cs-meta>.cs-page-title{padding:38px 32px 28px;min-height:0}
 html body .cs-page-mark,html body .cs-meta>.cs-page-mark{top:28px;right:20px}
 html body .cs-meta>.cs-page-title{padding:28px calc(var(--mark-h) * .76 + 36px) 12px 20px;min-height:calc(var(--mark-h) + 40px)}
 }
+
+/* project pages with several works: each painting has a label row, then its photographs together in rows of one height */
+.cs-grp{scroll-margin-top:76px}
+.cs-pt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 24px;padding:28px 40px 24px;background:#fff}
+.cs-pt .cs-kicker{grid-column:1/-1;margin:0 0 10px}
+.cs-pt h3{margin:0;font-family:HBSerif,serif;font-weight:300;font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.015em;color:#000}
+.cs-pmeta{margin:0;font-family:FunnelDisplay,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9ca3af;text-align:right}
+.cs-set{display:flex;justify-content:center;background:#fff}
+.cs-line{display:flex;gap:1px;width:100%;background:var(--line,#e5e7eb)}
+.cs-line figure{margin:0;min-width:0;overflow:hidden;background:#fff}
+.cs-line img{display:block;width:100%;height:auto}
+@media (max-width:767px){
+.cs-pt{padding:22px 20px 20px;grid-template-columns:minmax(0,1fr)}
+.cs-pmeta{text-align:left;margin-top:8px}
+.cs-line{flex-direction:column}
+.cs-line figure{flex:none!important}
+}
