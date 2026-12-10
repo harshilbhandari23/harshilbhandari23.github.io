@@ -90,6 +90,7 @@ function start() {
     camera.position.set(0, 0, 96 / Math.min(half, half * camera.aspect));
     camera.updateProjectionMatrix();
     cw = w; ch = h;
+    BASE = w < 600 ? 0.74 : 0.46; SPREAD = w < 600 ? 0.8 : 1;
     dustMat.uniforms.dpr.value = dpr;
     /* the rings of photographs: a twelve-sided drum, sized to stand clear of the camera and the particles, and spaced
        so that the camera shows between one ring and the next */
@@ -154,7 +155,9 @@ function start() {
   const grid = canvas.closest('.pc-grid'), info = grid.querySelector('.pc-info');
   const wide = window.matchMedia ? matchMedia('(min-width:768px)') : { matches: true };
   let cw = 1, ch = 1, tNow = 0, shiftRaf = 0, closeTimer = 0, downX = 0, downY = 0;
-  const BASE = 0.46;   /* how big the camera is in its stage: under half the full fit, leaving room for the particles and rings */
+  /* how big the camera is in its stage: under half the full fit on a wide stage, leaving room for the particles and rings.
+     A phone's stage is narrow, so there the camera is drawn larger, and the ring of particles is drawn tighter around it */
+  let BASE = 0.46, SPREAD = 1;
   let ringR = 300, ringReach = 120, ringPitch = 300, sidePanel = 0;
   const openTarget = () => (grid.classList.contains('is-open') && wide.matches ? 1 : 0);
   /* tNow runs 0 (centred) to 1 (beside the specs). Open, the camera moves left by half the panel's width and,
@@ -485,7 +488,7 @@ function start() {
       clock += dt;
       swirl += dt * (0.09 + energy * 1.5);
       const u = dustMat.uniforms;
-      u.time.value = clock; u.swirl.value = swirl; u.spread.value = 1 + energy * 0.16;
+      u.time.value = clock; u.swirl.value = swirl; u.spread.value = SPREAD * (1 + energy * 0.16);
       u.fade.value = Math.min(1, Math.max(0, (p - 0.3) / 0.6));
       layoutRings();
     }
