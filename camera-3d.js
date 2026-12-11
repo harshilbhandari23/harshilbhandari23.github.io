@@ -313,8 +313,10 @@ function start() {
     let lockY = window.scrollY;
     const hold_ = () => { if (Math.abs(window.scrollY - lockY) > 0.5) window.scrollTo({ top: lockY, behavior: 'instant' }); };
     const rootEl = document.documentElement, prevTouch = rootEl.style.touchAction, prevOverflow = rootEl.style.overflow;
+    /* a hard flick can have carried the stage partly off the screen: keep it where the whole of it shows */
     const stage = pin.getBoundingClientRect(), stageCss = pin.style.cssText;
-    pin.style.cssText = stageCss + ';position:fixed;top:' + stage.top + 'px;left:' + stage.left + 'px;width:' + stage.width + 'px;height:' + stage.height + 'px;margin:0';
+    const stageTop = Math.min(Math.max(stage.top, 0), Math.max(0, window.innerHeight - stage.height));
+    pin.style.cssText = stageCss + ';position:fixed;top:' + stageTop + 'px;left:' + stage.left + 'px;width:' + stage.width + 'px;height:' + stage.height + 'px;margin:0';
     rootEl.style.touchAction = 'none';
     if (matchMedia('(pointer:coarse)').matches) rootEl.style.overflow = 'hidden';
     const freeStage = () => { pin.style.cssText = stageCss; };
@@ -519,6 +521,31 @@ function start() {
   document.addEventListener('visibilitychange', wake);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentElement);
   else window.addEventListener('resize', resize);
+
+  /* phones: a hard flick would carry the page through the whole camera section in a moment, so the turning, the rings and
+     the dive could not play. While a finger is on the screen, or a flick is still coasting, the page may not move faster
+     than MAXV pixels a second while this section is on screen. A tap on a link lifts the limit, so jumps are not slowed. */
+  if (!reduced && window.matchMedia && matchMedia('(pointer:coarse)').matches) {
+    const MAXV = 2000;
+    let flicking = false, idle = 0, lastY = window.scrollY, lastT = performance.now();
+    const touching = () => { flicking = true; clearTimeout(idle); };
+    window.addEventListener('touchstart', touching, { passive: true });
+    window.addEventListener('touchmove', touching, { passive: true });
+    window.addEventListener('touchend', () => { clearTimeout(idle); idle = setTimeout(() => { flicking = false; }, 3500); }, { passive: true });
+    window.addEventListener('click', () => { flicking = false; }, true);
+    window.addEventListener('scroll', () => {
+      const now = performance.now(), dt = Math.min(64, Math.max(1, now - lastT));
+      let y = window.scrollY;
+      if (flicking && !entering) {
+        const r = section.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          const max = MAXV * dt / 1000, dy = y - lastY;
+          if (Math.abs(dy) > max) { y = lastY + Math.sign(dy) * max; window.scrollTo({ top: y, behavior: 'instant' }); }
+        }
+      }
+      lastY = y; lastT = now;
+    }, { passive: true });
+  }
 
   /* wait for the loading animation to open, so the lines don't draw behind it */
   (function holdForLoader() {
