@@ -447,9 +447,10 @@ function start() {
   const carry = !reduced && !(window.CSS && CSS.supports && CSS.supports('overflow-x', 'clip'));
   const END = 0.9;   /* the turning and the rings are done by this far through the scroll; the rest is held for the dive */
   function progress() {
-    const r = section.getBoundingClientRect(), span = r.height - window.innerHeight;
-    if (carry && span > 0) pin.style.transform = 'translateY(' + Math.min(span, Math.max(0, -r.top)).toFixed(1) + 'px)';
-    return span > 0 ? Math.min(1, Math.max(0, -r.top / (span * END))) : 0;
+    /* the stage sticks at pinTop from the top of the window (0 on a wide screen) and is pin.offsetHeight tall */
+    const r = section.getBoundingClientRect(), span = r.height - pin.offsetHeight, pinTop = parseFloat(getComputedStyle(pin).top) || 0;
+    if (carry && span > 0) pin.style.transform = 'translateY(' + Math.min(span, Math.max(0, pinTop - r.top)).toFixed(1) + 'px)';
+    return span > 0 ? Math.min(1, Math.max(0, (pinTop - r.top) / (span * END))) : 0;
   }
   /* the rings: the whole stack rides up through the stage as the page scrolls, from below the bottom edge to above the
      top one, while each ring turns on its own axis, neighbours in opposite directions. Both layers (behind and in front
