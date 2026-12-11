@@ -307,6 +307,12 @@ function start() {
     }
     grid.classList.remove('is-open');
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    /* a phone cannot cancel a flick that is already coasting, so the page would keep scrolling out from under the camera
+       while it plays: hold the page where it is, and refuse new touches, until the photographs are on screen */
+    let lockY = window.scrollY;
+    const hold_ = () => { if (Math.abs(window.scrollY - lockY) > 0.5) window.scrollTo({ top: lockY, behavior: 'instant' }); };
+    const rootEl = document.documentElement, prevTouch = rootEl.style.touchAction;
+    rootEl.style.touchAction = 'none';
     const x0 = model.rotation.x, y0 = model.rotation.y, t0 = tNow, s0 = swirl, f0 = dustMat.uniforms.fade.value;
     let turn = Math.PI - (((y0 % TAU) + TAU) % TAU);
     if (turn > Math.PI) turn -= TAU;
@@ -338,6 +344,7 @@ function start() {
     /* a camera still drawing itself in finishes its lines during the turn */
     const lines0 = lineGeo.drawRange.count === Infinity ? totalLines : Math.min(totalLines, lineGeo.drawRange.count), outline0 = outlineNow;   /* when the screen starts to light: on time, or as soon as the photograph has loaded */
     await tween(DIVE1, (_, ms) => {
+      hold_();
       const kt = ease(Math.min(1, ms / TURN));
       if (lines0 < totalLines || outline0 < 1) {
         const kl = smooth(0, 700, ms);
@@ -377,6 +384,7 @@ function start() {
     /* the window is all screen now: behind it the page moves on to the photos */
     const show = photosIn();
     goToPhotos();
+    lockY = window.scrollY;
     canvas.style.visibility = 'hidden';
     const item = first && first.closest('.ph-item');
     let target = null;
@@ -392,6 +400,7 @@ function start() {
     if (target) {
       /* the screen settles into the photograph's place in the grid, and hands over to it */
       await tween(760, (t) => {
+        hold_();
         const k = ease(t);
         place(veil, { x: lerp(full.x, target.x, k), y: lerp(full.y, target.y, k), w: lerp(full.w, target.w, k), h: lerp(full.h, target.h, k) }, 0);
       });
@@ -404,6 +413,7 @@ function start() {
       await sleep(520);
     }
     veil.remove();
+    rootEl.style.touchAction = prevTouch;
     /* put the camera back as it was, ready for when the visitor scrolls back up */
     rotX = 0; rotY = 0; tNow = 0; pNow = progress();
     started = true; startTime = performance.now() - DRAW_MS;   /* the drawing is complete; it does not draw itself in again */
