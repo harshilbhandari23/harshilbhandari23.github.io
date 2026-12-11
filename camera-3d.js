@@ -316,10 +316,15 @@ function start() {
     /* a hard flick can have carried the stage partly off the screen: keep it where the whole of it shows */
     const stage = pin.getBoundingClientRect(), stageCss = pin.style.cssText;
     const stageTop = Math.min(Math.max(stage.top, 0), Math.max(0, window.innerHeight - stage.height));
-    pin.style.cssText = stageCss + ';position:fixed;top:' + stageTop + 'px;left:' + stage.left + 'px;width:' + stage.width + 'px;height:' + stage.height + 'px;margin:0';
+    pin.style.cssText = stageCss + ';position:fixed;z-index:10002;top:' + stageTop + 'px;left:' + stage.left + 'px;width:' + stage.width + 'px;height:' + stage.height + 'px;margin:0';
+    /* the stage is see-through, so any page that still moves under it (a flick coasting on) would show round the camera:
+       a plain sheet behind it, under the menu bar, hides the page until the photographs are ready */
+    const sheet = document.createElement('div');
+    sheet.style.cssText = 'position:fixed;inset:0;z-index:10001;background:#fff;pointer-events:none';
+    document.body.appendChild(sheet);
     rootEl.style.touchAction = 'none';
     if (matchMedia('(pointer:coarse)').matches) rootEl.style.overflow = 'hidden';
-    const freeStage = () => { pin.style.cssText = stageCss; };
+    const freeStage = () => { pin.style.cssText = stageCss; sheet.remove(); };
     const x0 = model.rotation.x, y0 = model.rotation.y, t0 = tNow, s0 = swirl, f0 = dustMat.uniforms.fade.value;
     let turn = Math.PI - (((y0 % TAU) + TAU) % TAU);
     if (turn > Math.PI) turn -= TAU;
