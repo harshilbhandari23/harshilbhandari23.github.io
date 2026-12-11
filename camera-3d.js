@@ -307,12 +307,17 @@ function start() {
     }
     grid.classList.remove('is-open');
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
-    /* a phone cannot cancel a flick that is already coasting, so the page would keep scrolling out from under the camera
-       while it plays: hold the page where it is, and refuse new touches, until the photographs are on screen */
+    /* a phone cannot cancel a flick that is already coasting, and a script cannot stop it either, so the page keeps
+       scrolling while the dive plays. The camera's stage is therefore fixed to the screen exactly where it stands now,
+       so nothing under it can move it; and the page is told to stop taking touches until the photographs are on screen */
     let lockY = window.scrollY;
     const hold_ = () => { if (Math.abs(window.scrollY - lockY) > 0.5) window.scrollTo({ top: lockY, behavior: 'instant' }); };
-    const rootEl = document.documentElement, prevTouch = rootEl.style.touchAction;
+    const rootEl = document.documentElement, prevTouch = rootEl.style.touchAction, prevOverflow = rootEl.style.overflow;
+    const stage = pin.getBoundingClientRect(), stageCss = pin.style.cssText;
+    pin.style.cssText = stageCss + ';position:fixed;top:' + stage.top + 'px;left:' + stage.left + 'px;width:' + stage.width + 'px;height:' + stage.height + 'px;margin:0';
     rootEl.style.touchAction = 'none';
+    if (matchMedia('(pointer:coarse)').matches) rootEl.style.overflow = 'hidden';
+    const freeStage = () => { pin.style.cssText = stageCss; };
     const x0 = model.rotation.x, y0 = model.rotation.y, t0 = tNow, s0 = swirl, f0 = dustMat.uniforms.fade.value;
     let turn = Math.PI - (((y0 % TAU) + TAU) % TAU);
     if (turn > Math.PI) turn -= TAU;
@@ -383,9 +388,10 @@ function start() {
     await sleep(90);
     /* the window is all screen now: behind it the page moves on to the photos */
     const show = photosIn();
+    canvas.style.visibility = 'hidden';
+    freeStage();
     goToPhotos();
     lockY = window.scrollY;
-    canvas.style.visibility = 'hidden';
     const item = first && first.closest('.ph-item');
     let target = null;
     if (item && picOk) {
@@ -414,6 +420,7 @@ function start() {
     }
     veil.remove();
     rootEl.style.touchAction = prevTouch;
+    rootEl.style.overflow = prevOverflow;
     /* put the camera back as it was, ready for when the visitor scrolls back up */
     rotX = 0; rotY = 0; tNow = 0; pNow = progress();
     started = true; startTime = performance.now() - DRAW_MS;   /* the drawing is complete; it does not draw itself in again */
