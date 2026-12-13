@@ -14,9 +14,9 @@
   var FILTERS = [
     { id: 'all', name: 'All' },
     { id: 'design', name: 'Design', href: '/design/', intro: 'App case studies, brand identity, advertising and motion graphics, and interactive 3D and AR keepsakes.' },
-    { id: 'fine', name: 'Fine Arts', href: '/fine-arts/', intro: 'Painting, illustration, digital art and film, from canvas and watercolour to a short film.' },
-    { id: 'photo', name: 'Photography', href: '/photography/', overviewOnly: true, intro: 'Birds, wildlife, night skies, streets and landscapes, with a profile of the Nikon Z6III I shoot with.' },
-    { id: 'research', name: 'Research', href: '/publications/', intro: 'Papers, conference talks, data visualization and 3D models that give research a visible form.' }
+    { id: 'fine', name: 'Fine Arts', href: '/fine-arts/', intro: 'Painting, illustration, digital art and 3D, from canvas and watercolour to photo restoration.' },
+    { id: 'photo', name: 'Photography', href: '/photography/', intro: 'Birds, wildlife, night skies, streets and landscapes, with a profile of the Nikon Z6III I shoot with.' },
+    { id: 'research', name: 'Research', href: '/publications/', overviewOnly: true, intro: 'Papers, conference talks, data visualization and 3D models that give research a visible form.' }
   ];
 
 
@@ -42,31 +42,31 @@
       text: 'An interactive 3D flip calendar of bird illustrations for the Silver Jubilee. Turn the pages, or view it in your room in AR.' },
     { name: 'Keeper', cat: 'design', year: '2025', slug: 'keeper-subscription-management-app', img: '/images/mine/keeper.webp', pos: '100% 50%',
       text: 'UI/UX design for a subscription management app, designed in Figma.' },
-    { name: 'Railway Accident Data', cat: 'research', year: '2025', slug: 'data-visualization-of-railway-network-with-accidents', img: '/images/mine/railway.webp', pos: '0% 50%',
+    { name: 'Railway Accident Data', cat: 'design', year: '2025', slug: 'data-visualization-of-railway-network-with-accidents', img: '/images/mine/railway.webp', pos: '0% 50%',
       text: 'Data visualization and infographic design that maps a railway network alongside its accident records.' },
-    { name: 'The Plague Story', cat: 'fine', year: '2023', slug: 'the-plague-story-folktale', img: '/images/mine/plague.webp',
+    { name: 'The Plague Story', cat: 'design', year: '2023', slug: 'the-plague-story-folktale', img: '/images/mine/plague.webp',
       text: 'A Bengali folktale retold in Patachitra art blended with Phad, through illustration, character design and motion.' },
     { name: 'Rent The Runway', cat: 'design', year: '2025', slug: 'brand-identity-redesign-rtr', img: cover('217455067'), pos: '0% 50%',
       text: 'Brand identity redesign and brand guidelines for Rent The Runway: logo, typography, colour palette and brand applications.' },
-    { name: 'Data Manifestation Model', cat: 'research', year: '2024', slug: 'data-manifestation-model', img: '/images/mine/data-manifestation.webp',
+    { name: 'Data Manifestation Model', cat: 'design', year: '2024', slug: 'data-manifestation-model', img: '/images/mine/data-manifestation.webp',
       text: 'A 3D data-visualization model that gives a dataset a physical form.' },
-    { name: 'Ethnographic Visualization', cat: 'research', year: '2024', slug: 'ethnographic-visualization', img: '/images/mine/ethnographic.webp',
+    { name: 'Ethnographic Visualization', cat: 'design', year: '2024', slug: 'ethnographic-visualization', img: '/images/mine/ethnographic.webp',
       text: 'An infographic built from ethnographic research at a fruit market.' },
     { name: 'Canvas Painting', cat: 'fine', year: '2024', slug: 'canvas-painting', img: '/images/mine/canvas-painting.jpeg',
       text: 'Paintings on canvas: hands-on fine-art practice away from the screen.' },
-    { name: 'Spotify Album Cover Art', cat: 'fine', year: '2024', slug: 'spotify-album-cover-art', img: '/images/mine/spotify.webp',
+    { name: 'Spotify Album Cover Art', cat: 'design', year: '2024', slug: 'spotify-album-cover-art', img: '/images/mine/spotify.webp',
       text: 'Concept covers and canvas art for albums.' },
     { name: "Intellect's Dilemma", cat: 'fine', year: '2024', slug: 'intellects-dilemma', img: '/images/mine/intellects-dilemma.webp',
       text: 'A 3D-modelled fine-art piece.' },
-    { name: 'A Non-Fiction Short Film', cat: 'fine', year: '2025', slug: 'a-non-fiction-short-film', img: '/images/mine/short-film.webp',
+    { name: 'A Non-Fiction Short Film', cat: 'design', year: '2025', slug: 'a-non-fiction-short-film', img: '/images/mine/short-film.webp',
       text: 'An interview-led short film, shot and edited.' },
     { name: 'Digital Art', cat: 'fine', year: '2024', slug: 'digital-art', img: cover('196615609'),
       text: 'Digital illustration and painting, made in Illustrator, Photoshop and Procreate.' },
     { name: 'Watercolour Birds Series', cat: 'fine', year: '2024', slug: 'watercolour-birds-series', img: cover('196743767'),
       text: 'Hand-painted watercolour birds from the Dhirubhai Ambani University campus, selected for the Birds of DAU Calendar.' },
-    { name: 'Photo Replication', cat: 'fine', year: '2024', slug: 'photo-replication', img: cover('200126039'),
+    { name: 'Photo Replication', cat: 'design', year: '2024', slug: 'photo-replication', img: cover('200126039'),
       text: 'A portrait photography and styling study.' },
-    { name: 'Caricature Calendar', cat: 'fine', year: '2024', slug: 'caricature-calendar', img: cover('200104523'),
+    { name: 'Caricature Calendar', cat: 'design', year: '2024', slug: 'caricature-calendar', img: cover('200104523'),
       text: 'A calendar of caricatures, digitally painted in Photoshop and Procreate.' },
     { name: 'Festival Social Posts', cat: 'design', year: '2024', slug: 'social-media-post-for-festivals', img: cover('200105551'),
       text: 'Illustrated social media posts for festivals, designed in Illustrator.' },
@@ -85,7 +85,17 @@
     { name: 'Instagram Story Video', cat: 'design', year: '2024', slug: 'instagram-story-video', img: cover('200114637'),
       text: 'Instagram story video ads with motion graphics, made in After Effects.' },
     { name: 'Reel Ads', cat: 'design', year: '2024', slug: 'reel-ads', img: cover('200114847'),
-      text: 'Short reel ads with motion graphics, made in After Effects.' }
+      text: 'Short reel ads with motion graphics, made in After Effects.' },
+    { name: 'Bird Photography', cat: 'photo', year: '', href: '/photography/#birds', img: '/images/mine/photography/birds/32-spotted-owlet.jpg',
+      text: 'Owlets, peacocks, sunbirds, kingfishers and more.' },
+    { name: 'Wildlife Photography', cat: 'photo', year: '', href: '/photography/#wildlife', img: '/images/mine/photography/wildlife/12-blackbuck.jpg', pos: '50% 68%',
+      text: 'Langurs, blackbuck, wolf, mongoose and other animals.' },
+    { name: 'Astrophotography', cat: 'photo', year: '', href: '/photography/#astro', img: '/images/mine/photography/astro/01-milky-way.jpg', pos: '50% 60%',
+      text: 'The Milky Way and the night sky.' },
+    { name: 'Street Photography', cat: 'photo', year: '', href: '/photography/#street', img: '/images/mine/photography/street/01-idol-with-a-peacock-feather.jpg',
+      text: 'Festival idols and moments from the street.' },
+    { name: 'Landscape Photography', cat: 'photo', year: '', href: '/photography/#landscape', img: '/images/mine/photography/landscape/01-tree-under-a-blue-sky.jpg',
+      text: 'Trees and open skies.' }
   ];
 
   var ARROW = '<svg xmlns="http://www.w3.org/2000/svg" height="14" width="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M251.77-254.23 210-296l393.62-394H245.77v-60h460v460h-60v-357.85l-394 393.62Z"/></svg>';
@@ -238,7 +248,7 @@
       return '<button type="button" class="wc-f" data-filter="' + f.id + '" aria-pressed="' + (f.id === current ? 'true' : 'false') + '">' + esc(f.name) + '</button>';
     }).join('');
     var slides = PROJECTS.map(function (p, i) {
-      var href = '/works/' + esc(p.slug);
+      var href = p.href ? esc(p.href) : '/works/' + esc(p.slug);
       return '<article class="wc-card" data-i="' + i + '" role="group" aria-roledescription="slide">' +
         '<b class="a" aria-hidden="true">+</b><b class="c" aria-hidden="true">+</b><b class="d" aria-hidden="true">+</b><b class="e" aria-hidden="true">+</b>' +
         '<div class="wc-text"><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.text) + '</p></div>' +

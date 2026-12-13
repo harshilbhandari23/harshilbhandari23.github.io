@@ -27,7 +27,7 @@
   ];
   var WORK = [
     { name: 'Design', logo: 'design', short: 'Apps, brands, motion, 3D', items: [['Explore Design', '/design/']] },
-    { name: 'Fine Arts', logo: 'fine-arts', short: 'Painting, illustration, film', items: [['Explore Fine Arts', '/fine-arts/']] },
+    { name: 'Fine Arts', logo: 'fine-arts', short: 'Painting, illustration, 3D', items: [['Explore Fine Arts', '/fine-arts/']] },
     { name: 'Photography', logo: 'photography', short: 'Birds, wildlife, astro, street', items: [['Explore Photography', '/photography/']] },
     { name: 'Research', logo: 'research', short: 'Papers and visualization', items: [['Explore Research', '/publications/']] },
     { name: 'Sandbox', short: 'Apps on Mac, iPhone, Watch, Quest', items: [['Explore Sandbox', '/sandbox/'], ['Mac', '/sandbox/#mac'], ['iPhone', '/sandbox/#iphone'], ['Apple Watch', '/sandbox/#watch'], ['Meta Quest 3', '/sandbox/#quest']] }
