@@ -136,6 +136,7 @@
     '.hn-chip{all:unset;box-sizing:border-box;padding:7px 11px;border:1px solid var(--line);background:#fafafa;cursor:pointer;font-family:FunnelDisplay,sans-serif;font-size:12px;color:#374151;transition:background-color .2s,color .2s,border-color .2s}' +
     '@media (hover:hover){.hn-chip:not([aria-pressed="true"]):hover{background:#111827;border-color:#111827;color:#fff}}.hn-chip[aria-pressed="true"]{background:#111827;border-color:#111827;color:#fff}' +
     '.hn-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:4px}' +
+    '.hn-btn:disabled{opacity:.6;cursor:default}' +
     '.hn-note{margin:10px 0 0;font-family:FunnelDisplay,sans-serif;font-size:12px;line-height:1.5;color:#6b7280}.hn-note a{color:#111827}' +
     '.hn-err{min-height:0;margin:0 0 8px;font-family:FunnelDisplay,sans-serif;font-size:11px;color:#dc2626}.hn-err:empty{display:none}' +
     /* scrim */
@@ -187,7 +188,7 @@
       return '<li class="hn-reveal" style="--d:' + i + '"><a class="hn-page' + (on ? ' cur' : '') + '" href="' + esc(p.href) + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(p.label) + '</a></li>';
     }).join('');
     var cats = WORK.map(function (w, i) {
-      return '<li class="hn-reveal" style="--d:' + (i + 1) + '"><button type="button" class="hn-cat" data-cat="' + i + '" aria-expanded="false" aria-controls="hn-face-' + i + '"><span><b>' + esc(w.name) + '</b><small>' + esc(w.short) + '</small></span><em aria-hidden="true">→</em></button></li>';
+      return '<li class="hn-reveal" style="--d:' + (i + 1) + '"><a class="hn-cat" href="' + esc(w.items[0][1]) + '" data-cat="' + i + '" aria-expanded="false" aria-controls="hn-face-' + i + '"><span><b>' + esc(w.name) + '</b><small>' + esc(w.short) + '</small></span><em aria-hidden="true">→</em></a></li>';
     }).join('');
     var faces = WORK.map(function (w, i) {
       return '<div class="hn-face" id="hn-face-' + i + '" data-face="' + i + '"><p class="hn-eyebrow">' + esc(w.name) + '</p><ul>' + w.items.map(function (it) {
@@ -220,10 +221,10 @@
       '</div></div>' +
       /* contact view */
       '<div class="hn-view" data-pane="contact"><div class="hn-talkv">' +
-      '<div class="hn-reveal"><h2>Let’s start with your idea.</h2><p class="lede">Fill this in and it opens as an email to me, ready to send. The more you tell me, the more useful my first reply.</p>' +
+      '<div class="hn-reveal"><h2>Let’s start with your idea.</h2><p class="lede">Fill this in and it comes straight to my inbox. The more you tell me, the more useful my first reply.</p>' +
       '<div class="hn-me"><img src="' + esc(PERSON.photo) + '" alt="' + esc(PERSON.name) + '" loading="lazy"><span><b>' + esc(PERSON.name) + '</b><small>' + esc(PERSON.role) + '</small></span></div>' +
       '<div class="hn-soc">' + soc + '<a href="mailto:' + esc(EMAIL) + '" aria-label="Email">' + icon('mail') + '</a></div></div>' +
-      '<form class="hn-steps hn-reveal" style="--d:2" novalidate>' +
+      '<form class="hn-steps hn-reveal" style="--d:2" novalidate><input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
       '<div class="hn-step on" data-step="0"><button type="button" class="hn-step-h"><i>1</i>Your details</button><div class="hn-step-b">' +
       '<input class="hn-field" name="name" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">' +
       '<input class="hn-field" name="email" type="email" placeholder="your@email.com" autocomplete="email" aria-label="Your email">' +
@@ -232,8 +233,8 @@
       '<p class="hn-err" role="alert"></p><div class="hn-actions"><button type="button" class="hn-btn" data-back>Back</button><button type="button" class="hn-btn solid" data-next>Next</button></div></div></div>' +
       '<div class="hn-step" data-step="2"><button type="button" class="hn-step-h"><i>3</i>A little more</button><div class="hn-step-b">' +
       '<textarea class="hn-field" name="message" placeholder="What are you making, and when do you need it?" aria-label="Your message"></textarea>' +
-      '<p class="hn-err" role="alert"></p><div class="hn-actions"><button type="button" class="hn-btn" data-back>Back</button><button type="submit" class="hn-btn solid">Open email <span aria-hidden="true">→</span></button></div>' +
-      '<p class="hn-note" hidden>Your email app should have opened with this filled in. If it didn’t, write to <a href="mailto:' + esc(EMAIL) + '">' + esc(EMAIL) + '</a>.</p></div></div>' +
+      '<p class="hn-err" role="alert"></p><div class="hn-actions"><button type="button" class="hn-btn" data-back>Back</button><button type="submit" class="hn-btn solid">Send <span aria-hidden="true">→</span></button></div>' +
+      '<p class="hn-note" role="status" hidden></p></div></div>' +
       '</form></div></div>' +
       '</div></div></div>';
   }
@@ -302,7 +303,6 @@
     }
     for (var f = 0; f < faces.length; f++) faces[f].classList.toggle('on', +faces[f].getAttribute('data-face') === i);
   }
-  function activeCat() { var a = panel.querySelector('.hn-cat.on'); return a ? +a.getAttribute('data-cat') : -1; }
 
   /* ---------- contact form ---------- */
   function goStep(n) {
@@ -327,16 +327,33 @@
     err.textContent = msg;
     return !msg;
   }
-  function sendMail(form) {
-    var topics = [].map.call(panel.querySelectorAll('.hn-chip[aria-pressed="true"]'), function (b) { return b.textContent; });
-    var name = form.elements.name.value.trim();
-    var body = 'Name: ' + name + '\nEmail: ' + form.elements.email.value.trim() + '\nAbout: ' + topics.join(', ') + '\n\n' + form.elements.message.value.trim();
-    var link = document.createElement('a');
-    link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Project enquiry from ' + name) + '&body=' + encodeURIComponent(body);
-    form.appendChild(link);
-    link.click();
-    form.removeChild(link);
-    panel.querySelector('.hn-note').hidden = false;
+  /* FormSubmit forwards each message to EMAIL. The first one only sends an "Activate Form" link there, which has to be clicked once. */
+  function send(form) {
+    var btn = form.querySelector('[type="submit"]'), note = form.querySelector('.hn-note');
+    if (btn.disabled) return;
+    var topics = [].map.call(panel.querySelectorAll('.hn-chip[aria-pressed="true"]'), function (b) { return b.textContent; }).join(', ');
+    var name = form.elements.name.value.trim(), mail = form.elements.email.value.trim(), message = form.elements.message.value.trim();
+    var subject = 'Project enquiry from ' + name;
+    btn.disabled = true; btn.textContent = 'Sending…'; note.hidden = true;
+    fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name: name, email: mail, about: topics, message: message, _subject: subject, _template: 'table', _honey: form.elements._honey.value }),
+      signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (String(d.success) !== 'true') throw new Error(d.message);
+      btn.textContent = 'Sent ✓';
+      note.textContent = 'Thanks, your message has been sent. I’ll reply to ' + mail + '.';
+      note.hidden = false;
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'Try again';
+      var a = document.createElement('a');
+      a.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + mail + '\nAbout: ' + topics + '\n\n' + message);
+      a.textContent = 'email it to me instead';
+      note.textContent = 'That didn’t send. Try again, or ';
+      note.appendChild(a); note.appendChild(document.createTextNode('.'));
+      note.hidden = false;
+    });
   }
 
   /* ---------- wiring ---------- */
@@ -379,17 +396,12 @@
       if (t.closest('a') && !t.closest('a[target],a[href^="mailto:"]')) close(false);
     });
 
-    /* hover shows a category's projects on desktop; tap toggles it on touch */
-    var lastPointer = 'mouse';
-    panel.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; }, true);
+    /* hover or the right arrow key shows a category's links; a click or tap goes to that category's page */
     var cats = panel.querySelectorAll('.hn-cat');
     for (var i = 0; i < cats.length; i++) (function (cat) {
       var idx = +cat.getAttribute('data-cat');
       cat.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') setActive(idx); });
-      cat.addEventListener('click', function () {
-        if (lastPointer === 'mouse') setActive(idx); else setActive(activeCat() === idx ? -1 : idx);
-      });
-      cat.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'Enter') { setActive(idx); } });
+      cat.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { setActive(idx); } });
     })(cats[i]);
     var cols = panel.querySelector('.hn-cols');
     cols.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') setActive(-1); });
@@ -398,7 +410,11 @@
     var form = panel.querySelector('form');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (checkStep(0) && checkStep(1)) sendMail(form);
+      if (checkStep(0) && checkStep(1)) send(form);
+    });
+    form.addEventListener('input', function () {
+      var btn = form.querySelector('[type="submit"]');
+      if (btn.textContent === 'Sent ✓') { btn.disabled = false; btn.textContent = 'Send →'; form.querySelector('.hn-note').hidden = true; }
     });
     form.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
