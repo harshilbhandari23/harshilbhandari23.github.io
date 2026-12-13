@@ -37,14 +37,14 @@
   function badge(t, s) { return '<rect width="24" height="24" rx="3" fill="currentColor"/><text x="12" y="16.4" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="' + s + '" font-weight="700" fill="#fff">' + t + '</text>'; }
   var ICONS = {
     linkedin: badge('in', 12.5),
-    behance: badge('Bē', 10.5),
+    call: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   var SOCIAL = [
     { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/harshilbhandari/' },
     { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/harshilbhandari' },
-    { key: 'behance', label: 'Behance', href: 'https://www.behance.net/harshilbhandari22' }
+    { key: 'call', label: 'Call', href: 'tel:+919408723066' }
   ];
 
   var CSS = '' +
@@ -107,19 +107,23 @@
     '.hn-soc{display:flex;gap:8px}' +
     '.hn-soc a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);color:#4b5563;transition:color .2s,border-color .2s}' +
     '@media (hover:hover){.hn-soc a:hover{color:#f97316;border-color:#f97316}}.hn-soc svg{width:16px;height:16px;display:block}' +
-    '.hn-theme{display:none;align-items:center;justify-content:space-between;grid-column:1/-1;padding-top:14px;border-top:1px solid var(--line);font-family:FunnelDisplay,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af}' +
     /* card */
     '.hn-card{position:relative;min-height:290px;border:1px solid var(--line);overflow:hidden;background:#fff}' +
     '.hn-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:16px;opacity:0;visibility:hidden;overflow:auto;transition:opacity .22s ease,visibility 0s .22s}' +
     '.hn-face.on{opacity:1;visibility:visible;transition:opacity .28s ease .04s,visibility 0s}' +
-    '.hn-pitch{background:linear-gradient(180deg,#fff 0%,#fff 36%,#fff4ea 58%,#fdba74 86%,#f97316 112%)}' +
-    '.hn-pitch .plus{position:absolute;top:12px;right:14px;font-family:monospace;font-size:18px;line-height:1;color:#f97316}' +
-    '.hn-pitch h3{margin:0;font-family:HBSerif,serif;font-weight:300;font-size:28px;line-height:1.14;color:#111827}' +
+    '.hn-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:auto}.hn-pitch h3{margin:0;font-family:HBSerif,serif;font-weight:300;font-size:34px;line-height:1.08;color:#111827}' +
+    '.hn-pitch .hn-note{margin:12px 0 20px;font-family:FunnelDisplay,sans-serif;font-size:12px;color:#6b7280}' +
+    /* the button is a dark bar running edge to edge along the foot of the card */
+    '.hn-go{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex:none;height:54px;margin:0 -16px -16px;padding:0 16px;cursor:pointer;font-family:FunnelDisplay,sans-serif;font-size:13px;background:#111827;color:#fff;transition:background-color .2s,color .2s}' +
+    '@media (hover:hover){.hn-go:hover{background:#f97316;color:#111827}}' +
+    '.hn-panel .hn-go:focus-visible{outline-offset:-5px}' +
     '.hn-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;cursor:pointer;font-family:FunnelDisplay,sans-serif;font-size:13px;border:1px solid #111827;color:#111827;transition:background-color .2s,color .2s,opacity .2s}' +
     '@media (hover:hover){.hn-btn:hover{background:#111827;color:#fff}}' +
     '.hn-btn.solid{background:#fff;color:#111827}@media (hover:hover){.hn-btn.solid:hover{background:#111827;color:#fff}}' +
-    '.hn-pitch .hn-btn{width:100%;flex:none}' +
     '.hn-face .hn-mark{display:block;flex:none;width:auto;height:96px;margin:auto}' +
+    '.hn-face.hn-pitch .hn-mark{height:60px;margin:3px 0 0}' +
+    /* the card is narrower until the open menu reaches its full width */
+    '@media (min-width:768px) and (max-width:919px){.hn-pitch h3{font-size:26px}.hn-face.hn-pitch .hn-mark{height:46px}}' +
     '.hn-face ul{list-style:none;margin:0;padding:0}' +
     '.hn-svc{display:flex;align-items:center;gap:8px;padding:3px 0;font-family:FunnelDisplay,sans-serif;font-size:13px;line-height:1.3;color:#374151;text-decoration:none;transition:color .2s,transform .3s var(--ease)}' +
     '@media (hover:hover){.hn-svc:hover{color:#f97316;transform:translateX(3px)}}' +
@@ -164,10 +168,10 @@
     '.hn-col.card{grid-column:1/-1}' +
     '.hn-card{min-height:0}' +
     '.hn-face{position:static;display:none;opacity:1;visibility:visible;overflow:visible}.hn-face.on{display:flex}' +
-    '.hn-pitch{gap:16px;padding-bottom:14px}.hn-pitch h3{font-size:24px;padding-right:20px}' +
+    '.hn-head{margin-top:22px}.hn-pitch h3{font-size:30px}.hn-face.hn-pitch .hn-mark{height:53px}' +
     '.hn-face .hn-mark{height:60px;margin:2px auto}.hn-face:not(.hn-pitch) .hn-mark{margin-top:14px}' +
     '.hn-foot{padding-top:12px}' +
-    '.hn-theme{display:flex}' +
+    '.hn-cols .hn-soc{gap:5px}' +
     '.hn-talkv{grid-template-columns:1fr;gap:18px;padding:18px 16px}.hn-talkv h2{font-size:27px}.hn-talkv p.lede{margin-bottom:14px;max-width:none}' +
     '.hn-field{font-size:16px}' +
     '}' +
@@ -205,7 +209,7 @@
         return '<li><a class="hn-svc" href="' + esc(it[1]) + '">' + esc(it[0]) + (it[2] ? '<span class="hn-tag">' + esc(it[2]) + '</span>' : '') + '</a></li>';
       }).join('') + '</ul>' + cardLogo(w.logo || '') + '</div>';
     }).join('');
-    var soc = SOCIAL.map(function (s) { return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + '">' + icon(s.key) + '</a>'; }).join('');
+    var soc = SOCIAL.map(function (s) { return '<a href="' + esc(s.href) + '"' + (/^tel:/.test(s.href) ? '' : ' target="_blank" rel="noopener"') + ' aria-label="' + esc(s.label) + '">' + icon(s.key) + '</a>'; }).join('') + '<a href="mailto:' + esc(EMAIL) + '" aria-label="Email">' + icon('mail') + '</a>';
     var chips = TOPICS.map(function (t) { return '<button type="button" class="hn-chip" aria-pressed="false">' + esc(t) + '</button>'; }).join('');
 
     return '' +
@@ -225,15 +229,15 @@
       '<div class="hn-col"><p class="hn-eyebrow hn-reveal" style="--d:1">Work</p><ul class="hn-list hn-cats">' + cats + '</ul>' +
       '</div>' +
       '<div class="hn-col card hn-reveal" style="--d:3"><div class="hn-card">' +
-      '<div class="hn-face hn-pitch on" data-face="-1"><span class="plus" aria-hidden="true">+</span><p class="hn-eyebrow">Start a project</p><h3>Have a project in mind?</h3>' + cardLogo() + '<button type="button" class="hn-btn solid" data-go="contact">Let’s connect <span aria-hidden="true">→</span></button></div>' +
+      '<div class="hn-face hn-pitch on" data-face="-1"><p class="hn-eyebrow">Start a project</p><div class="hn-head"><h3>Have a project<br>in mind?</h3>' + cardLogo() + '</div><p class="hn-note">Available for freelance work</p><button type="button" class="hn-go" data-go="contact">Let’s connect <span aria-hidden="true">→</span></button></div>' +
       faces + '</div></div>' +
-      '<div class="hn-theme hn-reveal" style="--d:7"><span>Dark mode</span><button type="button" class="tm-switch" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tm-track"><span class="tm-knob"></span></span></button></div>' +
+      
       '</div></div>' +
       /* contact view */
       '<div class="hn-view" data-pane="contact"><div class="hn-talkv">' +
       '<div class="hn-reveal"><h2>Let’s start with your idea.</h2><p class="lede">Fill this in and it comes straight to my inbox. The more you tell me, the more useful my first reply.</p>' +
       '<div class="hn-me"><img src="' + esc(PERSON.photo) + '" alt="' + esc(PERSON.name) + '" loading="lazy"><span><b>' + esc(PERSON.name) + '</b><small>' + esc(PERSON.role) + '</small></span></div>' +
-      '<div class="hn-soc">' + soc + '<a href="mailto:' + esc(EMAIL) + '" aria-label="Email">' + icon('mail') + '</a></div></div>' +
+      '<div class="hn-soc">' + soc + '</div></div>' +
       '<form class="hn-steps hn-reveal" data-clarity-mask="true" style="--d:2" novalidate><input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
       '<div class="hn-step on" data-step="0"><button type="button" class="hn-step-h"><i>1</i>Your details</button><div class="hn-step-b">' +
       '<input class="hn-field" name="name" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">' +
@@ -431,9 +435,7 @@
       if (head) { goStep(+head.parentNode.getAttribute('data-step')); return; }
       var chip = t.closest('.hn-chip');
       if (chip) { chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); return; }
-      var sw = t.closest('.tm-switch');
-      if (sw) { if (window.setTheme) window.setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); return; }
-      if (t.closest('a') && !t.closest('a[target],a[href^="mailto:"]')) close(false);
+      if (t.closest('a') && !t.closest('a[target],a[href^="mailto:"],a[href^="tel:"]')) close(false);
     });
 
     /* hover or the right arrow key shows a category's links; a click or tap goes to that category's page */
@@ -486,8 +488,6 @@
     });
 
     if (window.ResizeObserver) { ro = new ResizeObserver(measure); ro.observe(activeView()); }
-    var sw = panel.querySelector('.tm-switch');
-    sw.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
   }
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap && isOpen()) close(true); });
