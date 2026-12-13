@@ -7,7 +7,8 @@
 
   var css = document.createElement('style');
   css.textContent = '.sg{position:absolute!important;margin:0!important;max-width:none!important;max-height:none!important;' +
-    'transform:none!important;opacity:.01!important;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}';
+    'transform:none!important;opacity:.01!important;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}' +
+    '.ph-item>span{pointer-events:none}';  /* the caption must not block the press */
   document.head.appendChild(css);
 
   function load(src) {
