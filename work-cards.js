@@ -11,7 +11,7 @@
   var FILTERS = [
     { id: 'design', name: 'Design', href: '/design/', img: '/images/mine/ecoverse.webp', intro: 'App case studies, brand identity, advertising and motion graphics, and interactive 3D and AR keepsakes.' },
     { id: 'fine', name: 'Fine Arts', href: '/fine-arts/', img: '/images/mine/canvas-painting.jpeg', intro: 'Painting, illustration, digital art and 3D, from canvas and watercolour to photo restoration.' },
-    { id: 'photo', name: 'Photography', href: '/photography/', img: '/images/mine/photography/birds/32-spotted-owlet.jpg', intro: 'Birds, wildlife, night skies, streets and landscapes.' },
+    { id: 'photo', name: 'Photography', href: '/photography/', img: '/images/mine/photography/birds/32-spotted-owlet.jpg', intro: 'Birds, wildlife, night skies, studio shots and landscapes.' },
     { id: 'research', name: 'Research', href: '/publications/', overviewOnly: true, intro: 'Papers, conference talks, data visualization and 3D models that give research a visible form.' }
   ];
 

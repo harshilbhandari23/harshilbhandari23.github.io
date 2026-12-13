@@ -4,6 +4,8 @@
 (function () {
   var PHOTOS = '/images/mine/photography/';
   var marked = {};   /* photo address -> promise of its watermarked copy's address */
+  /* one transparent pixel: what a save gets until the copy is ready, never the photo */
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
   var css = document.createElement('style');
   css.textContent = '.sg{position:absolute!important;margin:0!important;max-width:none!important;max-height:none!important;' +
@@ -43,7 +45,7 @@
       g.globalAlpha = 0.28;
       for (var y = step * 0.2, row = 0; y < h; y += step * 0.75, row++)
         for (var cx = (row % 2 ? 0.75 : 0.25) * step; cx < w; cx += step) g.drawImage(mark, cx, y, lw, lh);
-      return new Promise(function (done) { canvas.toBlob(function (blob) { done(URL.createObjectURL(blob)); }, 'image/jpeg', 0.82); });
+      return new Promise(function (done) { canvas.toBlob(function (blob) { canvas.width = canvas.height = 0; done(URL.createObjectURL(blob)); }, 'image/jpeg', 0.82); });
     });
   }
 
@@ -71,11 +73,20 @@
       img.after(cover);
     }
     /* the photo viewer reuses one <img>: never leave the previous photo's copy on top of the next */
-    if (cover.dataset.src !== src) { cover.dataset.src = src; cover.removeAttribute('src'); }
+    if (cover.dataset.src !== src) { cover.dataset.src = src; cover.src = BLANK; }
     sizes.observe(img);
     place(img);
-    (marked[src] || (marked[src] = watermark(src))).then(function (url) { if (cover.dataset.src === src) cover.src = url; });
+    if (cover.matches(':hover')) arm(cover);
   }
+  /* the copy is made only for a photo someone is on: making one for every photo ran phones out of memory */
+  function arm(cover) {
+    if (!cover.classList || !cover.classList.contains('sg') || cover.src !== BLANK) return;
+    var src = cover.dataset.src, shown = cover.previousElementSibling.currentSrc || src;
+    (marked[shown] || (marked[shown] = watermark(shown))).then(function (url) { if (cover.dataset.src === src) cover.src = url; });
+  }
+  ['pointerover', 'pointerdown'].forEach(function (type) {   /* a finger landing fires both, before a long press */
+    document.addEventListener(type, function (e) { arm(e.target); }, true);
+  });
 
   /* lazy photos, gallery copies and the viewer all announce themselves by loading */
   document.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') protect(e.target); }, true);
