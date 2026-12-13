@@ -16,13 +16,13 @@
     design: { mid: 32, label: 'a phone screen separating into layers, with a pen-tool curve, a stylus, colour swatches and type' },
     fine: { mid: 45, label: 'a painting on a wooden easel, a paint palette, brushes, a water jar, paint tubes, a pencil and a palette knife' },
     photo: { mid: 52, label: 'a Nikon Z6III camera and its focus frame' },
-    research: { mid: 38, label: 'research pages, a bar chart, a network of linked points, a magnifying glass and a pen' }
+    research: { mid: 38, label: 'research pages, a knowledge graph, an EEG head map with its brain-wave traces, a magnifying glass and a pen' }
   };
 
   /* one hidden WebGL canvas draws every model, which is then copied onto its card */
   var loading = null;
   function load() {
-    if (!loading) loading = Promise.all([import('/vendor/three.module.min.js'), import('/figure-models.js?v=b4caa6da2f')]).then(function (m) {
+    if (!loading) loading = Promise.all([import('/vendor/three.module.min.js'), import('/figure-models.js?v=4d6a5313bf')]).then(function (m) {
       var T = m[0], lib = m[1], renderer = new T.WebGLRenderer({ antialias: true, alpha: true }), size = '';
       renderer.setClearColor(0x000000, 0);
       return function (id) {

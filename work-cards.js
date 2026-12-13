@@ -15,7 +15,7 @@
     { id: 'all', name: 'All' },
     { id: 'design', name: 'Design', href: '/design/', intro: 'App case studies, brand identity, advertising and motion graphics, and interactive 3D and AR keepsakes.' },
     { id: 'fine', name: 'Fine Arts', href: '/fine-arts/', intro: 'Painting, illustration, digital art and 3D, from canvas and watercolour to photo restoration.' },
-    { id: 'photo', name: 'Photography', href: '/photography/', intro: 'Birds, wildlife, night skies, streets and landscapes, with a profile of the Nikon Z6III I shoot with.' },
+    { id: 'photo', name: 'Photography', href: '/photography/', intro: 'Birds, wildlife, night skies, streets and landscapes.' },
     { id: 'research', name: 'Research', href: '/publications/', overviewOnly: true, intro: 'Papers, conference talks, data visualization and 3D models that give research a visible form.' }
   ];
 

@@ -96,7 +96,6 @@ function design() {
     g.line([[a, gy1 + 2.4, 32.2], [b, gy1 + 2.4, 32.2]], ORANGE);
     [a, b].forEach((x) => g.line([[x, gy1 + 1, 32.2], [x, gy1 + 3.8, 32.2]], ORANGE));
   }
-  g.text('8', [gx0 + 19, gy1 + 8.6, 32.2], 3.2, { color: ORANGE, align: 'center' });
 
   /* ---------- layer 2: the content ---------- */
   const c = S.part(-48.5, null, -13);
@@ -104,7 +103,6 @@ function design() {
   const card = (x, y, w, h, r = 4) => c.prism(rrect(x, y, w, h, r, 4), Z, Z + 2, { bevel: 0.5 });
   /* status bar */
   card(X + 7, Y + 18.6, W - 14, 9.4, 3);
-  c.text('9:41', [X + 11, Y + 25.4, T], 4, { weight: 0.55 });
   for (let i = 0; i < 4; i++) c.patch(rect(X + W - 33 + i * 2.2, Y + 25.2 - 1.4 - i * 1.1, 1.4, 1.4 + i * 1.1), T, INK);
   [1.4, 2.9, 4.4].forEach((r) => c.path(arc(X + W - 21, Y + 25.4, r, -PI * 0.76, -PI * 0.24, 10), T));
   box(c, X + W - 16.4, Y + 21.2, 7.6, 4.2, 1.2, T);
@@ -114,7 +112,6 @@ function design() {
   c.prism(oval(X + 14.5, Y + 36, 6, 6, 28), Z, Z + 3);
   circle(c, X + 14.5, Y + 34.2, 2.1, Z + 3.25);
   c.path(arc(X + 14.5, Y + 40.4, 3.7, -PI, 0, 14, 3.4), Z + 3.25);
-  c.text('ECOVERSE', [X + 23, Y + 36.4, T], 4.6, { weight: 0.8 });
   c.ribbon([[X + 23, Y + 40.2], [X + 46, Y + 40.2]], T, 0.9, GUIDE);
   card(X + W - 20, Y + 30.5, 12, 11, 3);
   [33.6, 36, 38.4].forEach((y) => c.ribbon([[X + W - 17.4, Y + y], [X + W - 10.6, Y + y]], T, 0.8, INK));
@@ -146,8 +143,6 @@ function design() {
   circle(c, X + 18.5, ry, 5.6, T, GUIDE);
   circle(c, X + 18.5, ry, 3.7, T, GUIDE);
   c.ribbon(arc(X + 18.5, ry, 4.65, -PI / 2, -PI / 2 + TAU * 0.72, 30), T + 0.1, 1.9, ORANGE);
-  c.text('72', [X + 18.5, ry + 1.3, T + 0.2], 2.6, { align: 'center' });
-  c.text('YOUR IMPACT', [X + 28, ry - 0.6, T], 3.5, { weight: 0.55 });
   c.ribbon([[X + 28, ry + 3.6], [X + 60, ry + 3.6]], T, 0.8, GUIDE);
 
   /* two small cards */
@@ -160,15 +155,11 @@ function design() {
   c.path(leafA, T + 0.15); c.path(leafB, T + 0.15);
   c.path([[X + 11.5, sy + 11], [X + 19.5, sy + 5.4]], T + 0.15);
   [[14.2, 9.1, 14, 6], [16.4, 7.5, 16.6, 4.8], [14.2, 9.1, 18, 9.4], [16.4, 7.5, 19.6, 8]].forEach((v) => c.line([[X + v[0], sy + v[1], T + 0.15], [X + v[2], sy + v[3], T + 0.15]]));
-  c.text('CO2', [X + 25, sy + 9, T], 3.4, { color: SOFT });
-  c.text('2.4', [X + 11.5, sy + 19.5, T], 5, { weight: 0.75 });
   c.path([[X + 25, sy + 19], [X + 27.5, sy + 16.5], [X + 29.5, sy + 17.8], [X + 32, sy + 14], [X + 34.5, sy + 15.4], [X + 37.5, sy + 12.6]], T, ORANGE);
   const drop = bez([X + 51, sy + 3], [X + 54, sy + 7], [X + 55.5, sy + 12.5], [X + 51, sy + 12.5]).concat(bez([X + 51, sy + 12.5], [X + 46.5, sy + 12.5], [X + 48, sy + 7], [X + 51, sy + 3]).slice(1));
   c.patch(drop.slice(0, -1), T, '#dbeafe');
   c.path(drop, T + 0.15);
   c.path(arc(X + 51, sy + 9.4, 1.8, PI * 0.55, PI * 1.05, 8), T + 0.15);
-  c.text('H2O', [X + 58.5, sy + 9, T], 3.4, { color: SOFT });
-  c.text('86%', [X + 47, sy + 19.5, T], 5, { weight: 0.75 });
   [4, 6.5, 5, 8.5, 7].forEach((h, i) => {
     const bar = rect(X + 63 + i * 2.4, sy + 19.5 - h, 1.5, h);
     c.patch(bar, T, i === 3 ? ORANGE : GUIDE);
@@ -179,9 +170,8 @@ function design() {
   const a = S.part(-73.5, null, -22);
   const A = 84;
   a.prism(rrect(X + 11, Y + 121.5, W - 22, 13.6, 6.8, 8), A, A + 4, { fill: '#ffedd5', hull: ORANGE, bevel: 1.1 });
-  a.text('GET STARTED', [X + W / 2 - 4, Y + 130.6, A + 4.3], 4.4, { color: ORANGE, align: 'center', weight: 0.75 });
-  a.path([[X + 60, Y + 128.3], [X + 66, Y + 128.3]], A + 4.3, ORANGE);
-  a.path([[X + 63.6, Y + 125.9], [X + 66.2, Y + 128.3], [X + 63.6, Y + 130.7]], A + 4.3, ORANGE);
+  a.path([[X + W / 2 - 3, Y + 128.3], [X + W / 2 + 3, Y + 128.3]], A + 4.3, ORANGE);
+  a.path([[X + W / 2 + 0.6, Y + 125.9], [X + W / 2 + 3.2, Y + 128.3], [X + W / 2 + 0.6, Y + 130.7]], A + 4.3, ORANGE);
   a.prism(rrect(X + 6.5, Y + 138, W - 13, 16, 7, 6), A, A + 3, { bevel: 0.8 });
   const iy = Y + 145.2, I = A + 3.3, ix = (i) => X + 17 + i * 12.5;
   a.path([[ix(0) - 4, iy], [ix(0), iy - 4], [ix(0) + 4, iy]], I, ORANGE);
@@ -452,13 +442,28 @@ function fine() {
   cv.text('HB', [44, -30, -7.9], 5, { R: [-1, 0, 0], color: SOFT, align: 'center' });
 
   /* ---------- the easel ---------- */
-  const easel = S.grower(0, 0.02, 0.08);
+  /* It travels with the painting, so it is never in front of it: the frame opens out from behind the canvas,
+     the tray slides out under it and the clamp sits on its top edge. */
+  const pose = (M, t) => new M().makeRotationX(TILT * t).setPosition(0, FLAT + (LIFTED - FLAT) * t, HINGE);
+  /* adjust works in the canvas's own frame: x is across the picture, -z is up it */
+  const riding = (adjust) => S.part(0, (p, t) => {
+    const g = p.group, M = g.matrix.constructor;
+    g.visible = t >= 0.08;
+    g.matrixAutoUpdate = false;
+    g.matrix.copy(pose(M, t)).multiply(adjust(new M(), Math.max(0, (t - 0.08) / 0.92))).multiply(pose(M, 1).invert());
+    g.matrixWorldNeedsUpdate = true;
+  });
+  /* scaled about the middle of the picture, 44 across and 38 up */
+  const about = (m, across, up) => m.makeScale(across, 1, up).setPosition(44 * (1 - across), 0, -38 * (1 - up));
+  const easel = riding((m, s) => about(m, 0.5 + s / 2, 0.5 + s / 2));
+  const tray = riding((m, s) => about(m, Math.max(0.01, s), 1));
+  const clamp = riding((m) => m);
   const wood = { fill: '#fbf3e6' };
-  const timber = (a, b, w) => {
-    const f = easel.beam(a, b, w, wood), r = w / 2 + 0.12;
+  const timber = (a, b, w, on = easel) => {
+    const f = on.beam(a, b, w, wood), r = w / 2 + 0.12;
     [[PI / 2, -0.18], [PI / 2, 0.24], [0, 0.1], [PI, -0.14]].forEach(([side, off]) => {
       const q = (s) => { const level = side === 0 || side === PI; return f.point(s, side + (level ? off * 0.7 : -off * 0.7), r * (level ? 1.02 : 1.02), r); };
-      easel.line([q(0.06), q(0.32)], '#d6c6a8'); easel.line([q(0.4), q(0.93)], '#d6c6a8');
+      on.line([q(0.06), q(0.32)], '#d6c6a8'); on.line([q(0.4), q(0.93)], '#d6c6a8');
     });
     return f;
   };
@@ -472,11 +477,11 @@ function fine() {
   [footL, footR, [44, -73, 0]].forEach((q) => easel.prism(oval(q[0], q[1], 3.6, 3.6, 20), 0, 3.4, { bevel: 0.8, fill: '#374151' }));
   [braceL, braceR].forEach((q) => { easel.ball(add(q, [0, 3.2, 0]), 2, { fill: '#e5e7eb' }); easel.line([add(q, [-1.2, 5.4, 0]), add(q, [1.2, 5.4, 0])]); });
   /* the tray under the painting, with its lip */
-  timber(onEasel(-13, -3.4, 0.5), onEasel(109, -3.4, 0.5), 5.4);
-  timber(onEasel(-13, -1.2, 4.2), onEasel(109, -1.2, 4.2), 2.2);
+  timber(onEasel(-13, -3.4, 0.5), onEasel(109, -3.4, 0.5), 5.4, tray);
+  timber(onEasel(-13, -1.2, 4.2), onEasel(109, -1.2, 4.2), 2.2, tray);
   /* the top clamp and its screw */
-  timber(onEasel(41, 79.4, -2), onEasel(63, 79.4, -2), 4.6);
-  timber(onEasel(52, 79.4, -9), onEasel(52, 79.4, -2), 3.6);
+  timber(onEasel(41, 79.4, -2), onEasel(63, 79.4, -2), 4.6, clamp);
+  timber(onEasel(52, 79.4, -9), onEasel(52, 79.4, -2), 3.6, clamp);
   const knob = easel.tube(onEasel(52, 86.5, -13), onEasel(52, 86.5, -21), [[0, 1.4], [0.45, 1.4], [0.46, 3.6], [0.94, 3.6], [1, 2.8]], { segments: 18, fill: '#e5e7eb' });
   for (let i = 0; i < 14; i++) easel.line([knob.point(0.48, TAU * i / 14, 3.7), knob.point(0.93, TAU * i / 14, 3.7)]);
   for (let v = 12; v <= 66; v += 6.5) easel.line([onEasel(50.8, v, -12.3), onEasel(53.2, v, -12.3)]);
@@ -655,9 +660,8 @@ function research() {
   para(second, -87, -55, 69, 2, mz); para(second, -51, -23, 69, 2, mz);
   const Z = sheet(top, 0, 0, 28);
   top.text('RESEARCH NOTES', [-91, -72.4, Z], 2.3, { color: SOFT });
+  top.text('TITLE', [-91, -57.5, Z], 6.6, { weight: 0.95 });
   top.line([[-91, -70.4, Z], [-38, -70.4, Z]], GUIDE);
-  top.text('DATA AS A', [-91, -62, Z], 5.4, { weight: 0.95 });
-  top.text('VISIBLE FORM', [-91, -54.2, Z], 5.4, { weight: 0.95 });
   [[-91, -77], [-73, -62], [-58, -46]].forEach(([a, b]) => { top.ribbon([[a, -49.4], [b - 2, -49.4]], Z, 1.1, SOFT); circle(top, b - 0.4, -50.6, 0.6, Z); });
   top.ribbon([[-91, -45.6], [-76, -45.6]], Z, 1.4, ORANGE);
   top.text('ABSTRACT', [-91, -39.6, Z], 2.7, { weight: 0.45 });
@@ -681,13 +685,14 @@ function research() {
   /* right column */
   top.text('2. METHOD', [-57, -20.6, Z], 2.4, { weight: 0.4 });
   para(top, -57, -27.6, -17, 5, Z);
-  top.text('TABLE 1', [-57, 2.6, Z], 2.2, { weight: 0.35 });
-  const tx = -57, ty = 4.6, cw = 7.35, rh = 4.2;
-  top.patch(rect(tx, ty, cw * 4, rh), Z - 0.05, '#e5e7eb');
-  [[1, 2], [3, 3], [2, 4]].forEach(([c, r]) => top.patch(rect(tx + c * cw, ty + r * rh, cw, rh), Z - 0.04, '#ffedd5'));
-  for (let r = 0; r <= 5; r++) top.line([[tx, ty + r * rh, Z + 0.1], [tx + cw * 4, ty + r * rh, Z + 0.1]], r < 2 || r === 5 ? INK : GUIDE);
-  for (let c = 0; c <= 4; c++) top.line([[tx + c * cw, ty, Z + 0.1], [tx + c * cw, ty + rh * 5, Z + 0.1]], GUIDE);
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) top.ribbon([[tx + c * cw + 1.4, ty + r * rh + 2.1], [tx + c * cw + 3 + rnd() * 2.8, ty + r * rh + 2.1]], Z + 0.15, r ? 0.7 : 1, r ? SOFT : INK);
+  top.patch(rect(-57, 1, 29.4, 21.6), Z - 0.05, '#f6f7f9');
+  top.loop(rect(-57, 1, 29.4, 21.6), Z + 0.1, GUIDE);
+  [6, 11.8, 17.6].forEach((y, row) => {
+    const wave = [];
+    for (let i = 0; i <= 36; i++) wave.push([-55 + i * 0.7, y + Math.sin(i * (0.9 + row * 0.35)) * (1 + (i > 14 && i < 24 ? 1.2 : 0))]);
+    top.path(wave, Z + 0.35, row === 1 ? ORANGE : INK);
+  });
+  top.text('FIG. 2', [-57, 26.2, Z], 2.2, { weight: 0.35 }); words(top, -45, -27.6, 25.4, Z);
   para(top, -57, -27.6, 30, 4, Z);
   top.text('REFERENCES', [-57, 47, Z], 2.4, { weight: 0.4 });
   for (let i = 0; i < 5; i++) { top.text('[' + (i + 1) + ']', [-57, 52 + i * 3.5, Z], 2.1); words(top, -50, -28 - rnd() * 6, 51 + i * 3.5, Z); }
@@ -733,66 +738,55 @@ function research() {
   pen.prism([[-8, -70], [-5, -70], [-5.8, -42], [-7.4, -40.6], [-8.9, -42]], 8, 9.6, { bevel: 0.5, fill: '#f97316' });
   pen.text('NOTES', [...[-5.2, -28], 7.7], 2.5, { R: [-0.026, 1, 0], U: [1, 0.026, 0], color: SOFT });
 
-  /* ---------- the chart: a heat map from above, bars once lifted ---------- */
-  const base = S.part();
-  base.prism(rrect(8, 3, 90, 66, 3, 4), 0, 3, { bevel: 0.8 });
-  for (let i = 0; i < 5; i++) base.line([[13 + i * 20.6, 6, 3.2], [13 + i * 20.6, 66, 3.2]], '#d7dae2');
-  for (let i = 0; i < 4; i++) base.line([[11, 8.4 + i * 19.4, 3.2], [95, 8.4 + i * 19.4, 3.2]], '#d7dae2');
-  ['2022', '2023', '2024', '2025'].forEach((label, i) => { const x = 23.3 + i * 20.6; base.text(label, [x, 77, 0.3], 3.2, { color: SOFT, align: 'center' }); base.line([[x, 69.4, 0.3], [x, 71.6, 0.3]], SOFT); });
-  const values = [[30, 44, 58, 76], [22, 32, 46, 60], [10, 18, 26, 40]];
-  const heat = (v) => ['#fff7ed', '#ffedd5', '#fed7aa', '#fdba74', '#fb923c', '#f97316'][Math.min(5, Math.floor((v - 8) / 12))];
-  const tops = [];
-  values.forEach((row, r) => row.forEach((v, c) => {
-    const x = 16 + c * 20.6, y = 11.6 + r * 19.4, w = 14.6, h = v + 3;
-    const bar = S.grower(3, 0.04);
-    bar.prism(rrect(x, y, w, w, 2, 4), 3, h, { bevel: 0.8 });
-    bar.patch(rrect(x + 1.3, y + 1.3, w - 2.6, w - 2.6, 1.2, 3), h + 0.15, heat(v));
-    bar.loop(rrect(x + 1.3, y + 1.3, w - 2.6, w - 2.6, 1.2, 3), h + 0.3);
-    bar.text(String(v), [x + w / 2, y + w / 2 + 4.6, h + 0.45], 4.2, { align: 'center', weight: 0.6, color: v > 55 ? WHITE : INK });
-    for (let z = 13; z < v - 1; z += 10) bar.line(at(grow(rrect(x, y, w, w, 2, 4), 0.12), z), GUIDE, true);
-    if (r === 0) tops.push([x + w / 2, y + 2, h + 12]);     /* towards the back, clear of the numbers from above */
-  }));
-  const trend = S.grower(3, 0.04);
-  for (let i = 1; i < tops.length; i++) trend.tube(tops[i - 1], tops[i], [[0, 0.7], [1, 0.7]], { segments: 8, fill: '#374151', hull: null, edge: null });
-  tops.forEach((q) => {
-    trend.dash([q[0], q[1], q[2] - 11.4], [q[0], q[1], q[2] - 3], SOFT, 1.4, 1.4);
-    trend.ball(q, 2.6);
-    trend.line([[q[0], q[1], q[2] + 2.6], [q[0], q[1], q[2] + 8]]); trend.line([[q[0] - 2.2, q[1], q[2] + 8], [q[0] + 2.2, q[1], q[2] + 8]]);
+  /* ---------- an EEG recording: a head with its electrodes, and the traces from them ---------- */
+  const eeg = S.part();
+  eeg.prism(rrect(8, 3, 90, 66, 3, 4), 0, 3, { bevel: 0.8 });
+  const hx = 30, hy = 42, R = 18;
+  eeg.loop(oval(hx, hy, R, R, 56), 3.15);
+  eeg.path([[hx - 3.6, hy - R + 0.4], [hx, hy - R - 4.6], [hx + 3.6, hy - R + 0.4]], 3.15);
+  [-1, 1].forEach((side) => eeg.path(arc(hx + side * R, hy, 2.6, side > 0 ? -PI / 2 : PI / 2, side > 0 ? PI / 2 : PI * 1.5, 10, 4.6), 3.15));
+  /* electrodes, named by the 10-20 system: across and down the head, from -1 to 1 */
+  const sites = [[-0.3, -0.92], [0.3, -0.92], [-0.77, -0.57], [-0.4, -0.5], [0, -0.48], [0.4, -0.5], [0.77, -0.57], [-0.95, 0], [-0.48, 0], [0, 0], [0.48, 0], [0.95, 0], [-0.77, 0.57], [-0.4, 0.5], [0, 0.48], [0.4, 0.5], [0.77, 0.57], [-0.3, 0.92], [0.3, 0.92]];
+  const active = [4, 8, 15, 17];
+  active.forEach((i) => disc(eeg, hx + sites[i][0] * 16, hy + sites[i][1] * 16, 4.4, 3.08, '#fed7aa'));
+  /* once lifted the cap rises into the shape of a head */
+  const cap = S.grower(3, 0.04);
+  const dome = (u, v) => [hx + u * 16, hy + v * 16, 5 + 17 * Math.sqrt(Math.max(0, 1 - (u * u + v * v) * 0.92))];
+  const span = (fn, limit) => { const pts = []; for (let i = 0; i <= 24; i++) pts.push(fn(-limit + 2 * limit * i / 24)); cap.line(pts, SOFT); };
+  span((k) => dome(0, k), 1); span((k) => dome(k, 0), 1);
+  [-0.5, 0.5].forEach((q) => { span((k) => dome(q * Math.sqrt(1 - k * k / 1.1), k), 0.92); span((k) => dome(k, q * Math.sqrt(1 - k * k / 1.1)), 0.92); });
+  sites.forEach(([u, v], i) => cap.ball(dome(u, v), 1.6, { fill: active.includes(i) ? ORANGE : WHITE }));
+  /* one trace per named electrode, stepped up in height once lifted */
+  const waves = S.grower(3, 0.04);
+  ['FP1', 'FP2', 'C3', 'C4', 'O1', 'O2'].forEach((name, row) => {
+    const y = 12 + row * 9.8, z = 8 + (5 - row) * 4.5, pts = [], phase = rnd() * TAU, pace = 0.85 + rnd() * 0.5;
+    eeg.text(name, [52.5, y + 1.3, 3.2], 2.7, { color: SOFT });
+    for (let i = 0; i <= 60; i++) {
+      const burst = row === 2 && i > 28 && i < 40 ? 2.4 : 1;
+      const swing = (Math.sin(i * pace + phase) * 1.3 + Math.sin(i * 2.3 * pace) * 0.7 + (rnd() - 0.5) * 1.1) * burst;
+      pts.push([62 + i * 0.54, y + swing, z - swing * 1.6]);
+    }
+    waves.line(pts, row === 2 ? ORANGE : INK);
+    waves.dash([62, y, 3.2], [62, y, z], GUIDE, 1.4, 1.6);
   });
-  const axes = S.grower(3, 0.02, 0.06);
-  axes.beam([11, 6.4, 3], [11, 6.4, 98], 1.2, { fill: '#e5e7eb' });
-  [0, 20, 40, 60, 80].forEach((v) => {
-    axes.line([[8.6, 6.4, v + 3], [11, 6.4, v + 3]]);
-    axes.text(String(v), [7.4, 6.4, v + 1.5], 3, { U: [0, 0, 1], color: SOFT, align: 'right' });
-    if (v) axes.dash([11, 6.4, v + 3], [96, 6.4, v + 3], '#c3c8d4', 2.6, 2.6);
-  });
-  axes.line([[96, 6.4, 3], [96, 6.4, 83]], GUIDE);
 
-  /* ---------- a network of linked ideas, floating above ---------- */
+  /* ---------- a knowledge graph, floating above ---------- */
   const net = S.grower(0, 0.05);
-  const N = [[59, -47, 70, 8.4], [31, -63, 52, 5.2], [88, -67, 46, 5], [86, -28, 58, 4.6], [37, -22, 36, 5.6], [14, -45, 62, 4], [66, -76, 28, 3.6], [96, -46, 82, 3], [45, -71, 92, 3.2], [18, -72, 28, 2.8], [66, -20, 90, 2.8]];
-  const links = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 8], [1, 5], [1, 4], [1, 8], [2, 3], [2, 6], [3, 7], [3, 10], [4, 5], [6, 9], [1, 9], [7, 2], [10, 4], [6, 0], [8, 7]];
+  /* x, y, z, radius: unlabelled entities, the first one at the centre */
+  const nodes = [[55, -42, 68, 11], [27, -68, 50, 6.4], [83, -67, 52, 7], [85, -18, 48, 6.4], [42, -13, 46, 7], [17, -36, 48, 5.6], [56, -74, 58, 3.4], [97, -43, 56, 3.2], [15, -13, 40, 3]];
+  const links = [[0, 1], [0, 2], [0, 3], [0, 4], [5, 0], [5, 1], [2, 3], [4, 3], [5, 4], [6, 1], [6, 2], [2, 7], [7, 3], [8, 5], [8, 4]];
   links.forEach(([i, j]) => {
-    const a = N[i].slice(0, 3), b = N[j].slice(0, 3);
-    if (i === 0 && j < 6) net.tube(a, b, [[0, 0.55], [1, 0.55]], { segments: 8, fill: '#4b5563', hull: null, edge: null });
-    else net.line([a, b], SOFT);
-    if ((i + j) % 3 === 0) net.ball(mix(a, b, 0.55), 1.1, { fill: '#374151' });
+    const a = nodes[i].slice(0, 3), b = nodes[j].slice(0, 3), dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const from = mix(a, b, nodes[i][3] / len), to = mix(a, b, 1 - nodes[j][3] / len), color = i === 0 ? INK : SOFT;
+    net.line([from, to], color);
+    const ux = dx / len, uy = dy / len, back = (side) => [to[0] - ux * 3 - uy * side, to[1] - uy * 3 + ux * side, to[2]];
+    net.line([back(1.5), to, back(-1.5)], color);
   });
-  N.forEach(([x, y, z, r], i) => {
-    net.ball([x, y, z], r, { fill: i === 0 ? ORANGE : i % 4 === 2 ? '#ffedd5' : WHITE });
-    const equator = at(oval(x, y, r * 1.02, r * 1.02, 36), z);
-    net.line(equator, i === 0 ? WHITE : SOFT, true);
-    net.line(oval(x, z, r * 1.02, r * 1.02, 36).map((q) => [q[0], y, q[1]]), i === 0 ? '#fed7aa' : '#c3c8d4', true);
-    if (r > 3.5) { net.dash([x, y, 0], [x, y, z - r - 1], GUIDE, 2, 2.8); circle(net, x, y, r * 0.62, 0.3, GUIDE); }
+  nodes.forEach(([x, y, z, r], i) => {
+    net.prism(oval(x, y, r, r, 40), z - 1.8, z + 1.8, { bevel: 0.6, fill: i === 0 ? ORANGE : i % 2 ? '#ffedd5' : WHITE });
+    circle(net, x, y, r * 0.55, z + 2.1, i === 0 ? WHITE : SOFT);
+    net.dash([x, y, 0], [x, y, z - 2], GUIDE, 2, 2.8);
   });
-  const orbit = (R, lean, color) => {
-    const pts = [];
-    for (let i = 0; i <= 72; i++) { const a = TAU * i / 72; pts.push([N[0][0] + Math.cos(a) * R, N[0][1] + Math.sin(a) * R * Math.cos(lean), N[0][2] + Math.sin(a) * R * Math.sin(lean)]); }
-    net.line(pts, color);
-    return pts;
-  };
-  const o1 = orbit(14, 0.55, ORANGE); orbit(16.4, -0.9, GUIDE);
-  net.ball(o1[11], 1.7, { fill: ORANGE, hull: ORANGE });
 
   return S.done();
 }
