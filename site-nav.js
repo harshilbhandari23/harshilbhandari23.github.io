@@ -453,6 +453,14 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap && isOpen()) close(true); });
   window.addEventListener('resize', function () { if (wrap) measure(); });
   window.addEventListener('pageshow', function (e) { if (wrap && e.persisted) close(false); });
+  /* the page's "Say hello" button opens the connect form; its mailto stays for when the script has not loaded */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.lk[href^="mailto:"]');
+    if (!a || !wrap || a.textContent.indexOf('Say hello') < 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    talk.focus({ preventScroll: true });
+    open('contact');
+  });
 
   function place() {
     if (!wrap) build();

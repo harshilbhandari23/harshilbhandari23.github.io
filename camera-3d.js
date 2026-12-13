@@ -9,7 +9,7 @@
 import {
   Float32BufferAttribute, BufferGeometry, PerspectiveCamera, Points, Scene, ShaderMaterial, Vector3, WebGLRenderer
 } from '/vendor/three.module.min.js';
-import { buildNikon } from '/camera-model.js?v=c43b3ccb46';
+import { buildNikon } from '/camera-model.js?v=57fc19d20f';
 
 const canvas = document.getElementById('camera-3d');
 if (canvas) start();
