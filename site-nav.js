@@ -6,6 +6,15 @@
    accent. Edit PAGES, WORK, SOCIAL, EMAIL and PERSON below to change the content.
    Loaded synchronously from <head> so the old nav is hidden before the first paint. */
 (function () {
+  /* Microsoft Clarity (heatmaps and visit recordings): live site only, and after load so it stays out of the pages' hydration */
+  if (/(^|\.)harshilbhandari\.com$/.test(location.hostname)) window.addEventListener('load', function () {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.clarity.ms/tag/zsapl3suk1';
+    document.head.appendChild(tag);
+  });
+
   var EMAIL = 'harshilbhandari22@gmail.com';
   var PERSON = { name: 'Harshil Bhandari', role: 'Communication Designer & Researcher', photo: '/images/mine/harshil.webp' };
   var PAGES = [
@@ -224,7 +233,7 @@
       '<div class="hn-reveal"><h2>Let’s start with your idea.</h2><p class="lede">Fill this in and it comes straight to my inbox. The more you tell me, the more useful my first reply.</p>' +
       '<div class="hn-me"><img src="' + esc(PERSON.photo) + '" alt="' + esc(PERSON.name) + '" loading="lazy"><span><b>' + esc(PERSON.name) + '</b><small>' + esc(PERSON.role) + '</small></span></div>' +
       '<div class="hn-soc">' + soc + '<a href="mailto:' + esc(EMAIL) + '" aria-label="Email">' + icon('mail') + '</a></div></div>' +
-      '<form class="hn-steps hn-reveal" style="--d:2" novalidate><input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
+      '<form class="hn-steps hn-reveal" data-clarity-mask="true" style="--d:2" novalidate><input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
       '<div class="hn-step on" data-step="0"><button type="button" class="hn-step-h"><i>1</i>Your details</button><div class="hn-step-b">' +
       '<input class="hn-field" name="name" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">' +
       '<input class="hn-field" name="email" type="email" placeholder="your@email.com" autocomplete="email" aria-label="Your email">' +
