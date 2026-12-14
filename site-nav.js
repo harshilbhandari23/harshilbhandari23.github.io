@@ -160,7 +160,7 @@
     /* dark mode inverts the whole page, so the scrim is lightened before the inversion */
     'html[data-theme="dark"] .hn-scrim{background:rgba(255,255,255,.5)}' +
     'html.hn-lock{overflow:hidden}' +
-    '@media (min-width:768px){.hn{--bar:50px;--hn-closed:640px}.hn-bar{padding:0 22px;font-size:17px}.hn-logo img{width:25px;height:32px}.hn-talk{height:34px;line-height:32px}}' +
+    '@media (min-width:768px){.hn{--bar:66px;--hn-closed:1200px;--hn-open:min(1200px,calc(100vw - 24px))}.hn-bar{padding:0 30px;font-size:20px}.hn-logo img{width:33px;height:43px}.hn-talk{height:42px;line-height:40px}.hn-toggle .hn-bars{transform:scale(1.3)}}' +
     '@media (max-width:767px){' +
     '.hn{--hn-closed:calc(100vw - 24px)}' +
     '.hn-bar{padding:0 12px;font-size:13px}' +

@@ -72,6 +72,7 @@
       '.wc-text p{font-size:16px}' +
       '.wc-foot{flex-wrap:wrap}' +
     '}' +
+    '@media (min-width:768px){.wc{--top:90px;--h:min(760px,calc(100svh - 146px),calc(var(--card) * .72))}}' +
     /* phone: image on top */
     '@media (max-width:767px){' +
       '.wc{--card:calc(100vw - 32px);--h:min(600px,calc(100svh - 140px))}' +
