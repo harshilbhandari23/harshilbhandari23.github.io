@@ -34,7 +34,7 @@
     '' +
     /* homepage sections whose projects are on the category pages. Delete this line to bring them back */
     '[data-section="visual-identity"],[data-section="proposals"],[data-section="unplugged"],[data-section="lab"]{display:none!important}' +
-    '.wc{--card:min(944px,calc(100vw - 80px));--line:#e5e7eb;--top:72px;--tab:40px;--h:min(520px,calc(100svh - 150px),calc(var(--card) * .6));position:relative;z-index:1}' +
+    '.wc{--card:min(1320px,calc(100vw - 48px));--line:#e5e7eb;--top:72px;--tab:40px;--h:min(760px,calc(100svh - 128px),calc(var(--card) * .72));position:relative;z-index:1}' +
     /* waiting for its reveal, and the masks that lines of text rise out of */
     '.hb-pre{opacity:0!important}' +
     '.hb-mask{display:block;overflow:hidden;overflow:clip;padding-bottom:.14em;margin-bottom:-.14em}' +
@@ -62,6 +62,16 @@
     '.wc-pic{position:relative;display:block;min-height:0;overflow:hidden;background:#f3f4f6}' +
     '.wc-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}' +
     '.wc-go:focus-visible,.wc-nav:focus-visible,.wc-tab:focus-visible{outline:2px solid #f97316;outline-offset:2px}' +
+    /* a card being covered fades and blurs, so the eye goes to the one arriving (--dim is set in mark) */
+    '.wc-body>*{opacity:calc(1 - var(--dim,0) * .85);filter:blur(calc(var(--dim,0) * 4px))}' +
+    /* desktop: more of the card for the picture, larger text */
+    '@media (min-width:768px){' +
+      '.wc-body{grid-template-columns:minmax(340px,2fr) minmax(0,3fr)}' +
+      '.wc-text{padding:clamp(32px,3.6vw,56px)}' +
+      '.wc-text h3{font-size:clamp(34px,3.4vw,48px)}' +
+      '.wc-text p{font-size:16px}' +
+      '.wc-foot{flex-wrap:wrap}' +
+    '}' +
     /* phone: image on top */
     '@media (max-width:767px){' +
       '.wc{--card:calc(100vw - 32px);--h:min(600px,calc(100svh - 140px))}' +
@@ -201,6 +211,11 @@
     var line = (parseFloat(getComputedStyle(cards[0]).top) || 84) + cards[0].offsetHeight / 2, on = 0;
     cards.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) on = i; });
     cards.forEach(function (c, i) { c.querySelector('button.wc-tab').setAttribute('aria-current', i === on ? 'true' : 'false'); });
+    /* how far the next card has come over this one: 0 untouched, 1 from about 60% covered */
+    cards.map(function (c, i) {
+      var next = cards[i + 1];
+      return next ? Math.max(0, Math.min(1, (c.getBoundingClientRect().bottom - next.getBoundingClientRect().top) / c.offsetHeight * 1.6)) : 0;
+    }).forEach(function (d, i) { cards[i].style.setProperty('--dim', d.toFixed(3)); });
   }
   function queueMark() { if (!marking) { marking = true; requestAnimationFrame(mark); } }
 

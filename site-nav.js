@@ -153,6 +153,7 @@
     '.hn-btn:disabled{opacity:.6;cursor:default}' +
     '.hn-note{margin:10px 0 0;font-family:FunnelDisplay,sans-serif;font-size:12px;line-height:1.5;color:#6b7280}.hn-note a{color:#111827}' +
     '.hn-err{min-height:0;margin:0 0 8px;font-family:FunnelDisplay,sans-serif;font-size:11px;color:#dc2626}.hn-err:empty{display:none}' +
+    '.hn-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ef4444}' +
     /* scrim */
     '.hn-scrim{position:fixed;inset:0;z-index:10003;background:rgba(10,10,14,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}' +
     '.hn-scrim.on{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}' +
@@ -230,7 +231,7 @@
       '<div class="hn-col"><p class="hn-eyebrow hn-reveal" style="--d:1">Work</p><ul class="hn-list hn-cats">' + cats + '</ul>' +
       '</div>' +
       '<div class="hn-col card hn-reveal" style="--d:3"><div class="hn-card">' +
-      '<div class="hn-face hn-pitch on" data-face="-1"><p class="hn-eyebrow">Start a project</p><div class="hn-head"><h3>Have a project<br>in mind?</h3>' + cardLogo() + '</div><p class="hn-note">Available for freelance work</p><button type="button" class="hn-go" data-go="contact">Let’s connect <span aria-hidden="true">→</span></button></div>' +
+      '<div class="hn-face hn-pitch on" data-face="-1"><p class="hn-eyebrow">Start a project</p><div class="hn-head"><h3>Have a project<br>in mind?</h3>' + cardLogo() + '</div><p class="hn-note"><i class="hn-dot" aria-hidden="true"></i>Currently not available for freelancing</p><button type="button" class="hn-go" data-go="contact">Let’s connect <span aria-hidden="true">→</span></button></div>' +
       faces + '</div></div>' +
       
       '</div></div>' +
