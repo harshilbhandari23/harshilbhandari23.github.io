@@ -5,7 +5,7 @@
    tubes: at each change it drains out of the parts that turn grey, pulling back towards where it is needed next, and
    runs into the parts that turn black from the nearest black, splitting to go both ways round a ring and joining up
    on the far side. It never shows outside the pieces. It changes by itself every few seconds; a click or tap moves it
-   on at once; on hover the logo grows a little (in index.html's CSS). While changing into Design the logo turns a
+   on at once, and the word under it ("Explore …") changes with it; on hover the logo grows a little (in index.html's CSS). While changing into Design the logo turns a
    quarter turn, so its black arch reads as a D, and while changing into Research it flips over; both turn back
    for the version after.
 
@@ -17,6 +17,7 @@ import {
 } from '/vendor/three.module.min.js';
 
 const LOGOS = ['hb', 'hb-design', 'hb-fine-arts', 'hb-photography', 'hb-research'];
+const WORDS = ['All Work', 'Design', 'Fine Arts', 'Photography', 'Research'];   /* under the logo, after "Explore" */
 const HOLD = 2.4, CHANGE = 4.2;     /* seconds each version rests, and how long the liquid takes to move into the next */
 const TW = 600, TH = 760, LW = 420; /* each version is drawn LW wide in the middle of a TW x TH picture */
 const GW = 150, GH = 190;           /* the coarser grid the liquid's paths are worked out on */
@@ -271,6 +272,23 @@ async function start() {
     if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) < 8 && phase < HOLD) phase = HOLD;
   });
 
+  /* ---------- the word under the logo ---------- */
+  const word = document.querySelector('.ph-explore b');
+  let shown = 0;
+  function say(text) {
+    if (!word) return;
+    const out = word.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-35%)' }],
+      { duration: 320, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    out.finished.then(() => {
+      const first = document.createElement('i');
+      first.textContent = text[0];
+      word.replaceChildren(first, text.slice(1));
+      word.animate([{ opacity: 0, transform: 'translateY(35%)' }, { opacity: 1, transform: 'none' }],
+        { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      out.cancel();
+    }, () => {});
+  }
+
   /* ---------- running ---------- */
   let inView = true, raf = 0, last = 0;
   new IntersectionObserver((en) => { inView = en[0].isIntersecting; if (inView && !raf) raf = requestAnimationFrame(frame); }).observe(box);
@@ -301,6 +319,8 @@ async function start() {
     }
     const p = Math.max(0, (phase - HOLD) / CHANGE), nb = (at + 1) % vs.length;
     mat.uniforms.uP.value = p;
+    const want = p > 0.45 ? nb : at;   /* the word changes halfway through the liquid's move */
+    if (want !== shown) { shown = want; say(WORDS[want]); }
     /* the turn and the flip ride a soft spring: they gather speed, swing a touch past and settle */
     const goal = p > 0.12 ? nb : at;
     spin = spring(spin, TURN[goal], 7, 0.62, dt);
