@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-  <!-- a selection arrow with a small square: "there is an object under the pointer" -->
-  <path d="M3 2v16.2l4.3-4 2.9 6.6 2.7-1.2-2.8-6.4h6z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
-  <rect x="15.5" y="17" width="5" height="5" fill="#000" stroke="#fff" stroke-width="1.2"/>
-</svg>
