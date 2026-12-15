@@ -15,6 +15,7 @@
   var CSS = '' +
     /* ---- dark theme ---- */
     'html[data-theme="dark"]{filter:invert(1) contrast(.88);background:#fff}' +
+    'html[data-theme="dark"] body{background:transparent}' +   /* so the page grid behind it (site-grid.js) still shows */
     /* put real-colour media back: photos, project art, videos, embeds. This exactly undoes the page filter above.
        (.svg pictures are the one-colour logos, which should invert; coloured ones set their own rule) */
     'html[data-theme="dark"] img:not([src$=".svg"]),' +

@@ -40,6 +40,10 @@ html{--gut:36px;--gut-l:var(--gut)}
 @media (max-width:1099px){html{--gut:24px}}
 @media (max-width:767px){html{--gut:16px}}
 html body .cs-wrap{padding:0 var(--gut) 0 var(--gut-l)}
+/* the background grid (site-grid.js) shows only beside the boxes: the wide wrappers are see-through, the boxes white */
+html body .cs-wrap,html body .wi{background:transparent}
+html body .cs,html body .cs-more,html body .wi-frame{background:#fff}
+html body .ww{background:linear-gradient(#fff,#fff) center/calc(100% - 2 * var(--gut)) 100% no-repeat}   /* full-width strip: white only over its content */
 html body .cs-wrap .cs{max-width:none}
 html body .cs-cta,html body .cs-more{max-width:none;margin-left:var(--gut-l);margin-right:var(--gut)}
 html body .pw-head{max-width:none}
