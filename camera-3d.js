@@ -90,14 +90,14 @@ function start() {
     camera.position.set(0, 0, 96 / Math.min(half, half * camera.aspect));
     camera.updateProjectionMatrix();
     cw = w; ch = h;
-    BASE = w < 600 ? 0.74 : 0.46; SPREAD = w < 600 ? 0.8 : 1;
+    BASE = w < 600 ? 0.74 : 0.7; SPREAD = w < 600 ? 0.8 : 1;
     dustMat.uniforms.dpr.value = dpr;
     /* the rings of photographs: a twelve-sided drum, sized to stand clear of the camera and the particles, and spaced
        so that the camera shows between one ring and the next */
     ringR = Math.round(Math.min(w * (w < 600 ? 0.45 : 0.36), h * 0.42, 340));
     const panelW = 2 * ringR * Math.tan(Math.PI / 12), panelH = panelW * 0.86, band = Math.max(11, panelW * 0.1);
     ringReach = panelH / 2 + band + 6;
-    ringPitch = panelH * 2.5 + band * 2;
+    ringPitch = panelH * 2.8 + band * 2;
     grid.style.setProperty('--R', ringR + 'px');
     grid.style.setProperty('--W', panelW.toFixed(1) + 'px');
     grid.style.setProperty('--H', panelH.toFixed(1) + 'px');
@@ -467,7 +467,7 @@ function start() {
     for (let l = 0; l < stacks.length; l++) {
       stacks[l].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
       for (let i = 0; i < n; i++) {
-        const turn = (i % 2 ? -1 : 1) * (clock * 6 + pNow * 300) + i * 23;
+        const turn = (i % 2 ? -1 : 1) * (clock * 6 + pNow * 540) + i * 23;
         const away = Math.abs(y + i * ringPitch) > ch * 0.72 + ringReach;   /* out of sight: skip it */
         if (rings[l][i].hidden !== away) rings[l][i].hidden = away;
         if (!away) rings[l][i].style.transform = 'translateY(' + (i * ringPitch).toFixed(1) + 'px) rotateY(' + turn.toFixed(2) + 'deg)';
