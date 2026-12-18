@@ -76,14 +76,29 @@
     if (cover.dataset.src !== src) { cover.dataset.src = src; cover.src = BLANK; }
     sizes.observe(img);
     place(img);
-    if (cover.matches(':hover')) arm(cover);
+    if (cover.matches(':hover') || img.closest('.ph-lb')) arm(cover);
+    else if (onscreen && img.closest('.ph-item')) onscreen.observe(img);
   }
   /* the copy is made only for a photo someone is on: making one for every photo ran phones out of memory */
   function arm(cover) {
     if (!cover.classList || !cover.classList.contains('sg') || cover.src !== BLANK) return;
     var src = cover.dataset.src, shown = cover.previousElementSibling.currentSrc || src;
+    cover.dataset.shown = shown;
     (marked[shown] || (marked[shown] = watermark(shown))).then(function (url) { if (cover.dataset.src === src) cover.src = url; });
   }
+  /* a phone has no hover, and the save menu picks its image the instant the finger lands, before a copy could be made:
+     so on touch screens the photos on screen already carry theirs, and give it back when they scroll away */
+  var onscreen = matchMedia('(pointer:coarse)').matches && new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      var cover = coverOf(e.target);
+      if (!cover) return;
+      if (e.isIntersecting) arm(cover);
+      else if (cover.src !== BLANK) {
+        var key = cover.dataset.shown;
+        URL.revokeObjectURL(cover.src); delete marked[key]; cover.src = BLANK;
+      }
+    });
+  }, { threshold: 0.5 });
   ['pointerover', 'pointerdown'].forEach(function (type) {   /* a finger landing fires both, before a long press */
     document.addEventListener(type, function (e) { arm(e.target); }, true);
   });
