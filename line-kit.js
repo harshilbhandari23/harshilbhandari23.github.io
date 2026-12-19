@@ -9,7 +9,7 @@ import {
   LineSegments, Mesh, MeshBasicMaterial, ShaderMaterial, ShapeUtils, SphereGeometry, TorusGeometry, Vector2, Vector3
 } from '/vendor/three.module.min.js';
 
-export const INK = '#111827', ORANGE = '#f97316', GUIDE = '#a5acbd', SOFT = '#6b7280', WHITE = '#ffffff';
+export const INK = '#181818', ORANGE = '#000000', GUIDE = '#acacac', SOFT = '#727272', WHITE = '#ffffff';
 export const PI = Math.PI, TAU = Math.PI * 2;
 
 /* every outline shares its size and thickness, set by the viewer before each frame */

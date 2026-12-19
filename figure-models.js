@@ -5,8 +5,8 @@
 import { Group } from '/vendor/three.module.min.js';
 import {
   Part, INK, ORANGE, GUIDE, SOFT, WHITE, PI, TAU, rect, rrect, oval, arc, smooth, bez, at, grow, add, sub, mul, mix, norm, frame, textWidth, outline, colourOutlines
-} from '/line-kit.js?v=6e632a4e54';
-import { buildNikon } from '/camera-model.js?v=c43b3ccb46';
+} from '/line-kit.js?v=mono1';
+import { buildNikon } from '/camera-model.js?v=mono1';
 
 export { outline };
 
@@ -64,7 +64,7 @@ function design() {
   /* ---------- the phone ---------- */
   const phone = S.part();
   phone.prism(rrect(X, Y, W, H, 15, 10), 0, 8, { bevel: 1.6, edge: 24 });
-  phone.patch(rrect(X + 3.2, Y + 3.2, W - 6.4, H - 6.4, 12), 8.1, '#f8fafc');
+  phone.patch(rrect(X + 3.2, Y + 3.2, W - 6.4, H - 6.4, 12), 8.1, '#fafafa');
   box(phone, X + 3.2, Y + 3.2, W - 6.4, H - 6.4, 12, 8.3);
   box(phone, X + 4.6, Y + 4.6, W - 9.2, H - 9.2, 10.8, 8.3, GUIDE);
   phone.patch(rrect(X + W / 2 - 13, Y + 7.5, 26, 8, 4), 8.35, INK);
@@ -85,11 +85,11 @@ function design() {
 
   /* ---------- layer 1: the layout grid ---------- */
   const g = S.part(-23, null, -5);
-  g.patch(rrect(X + 6, Y + 19, W - 12, H - 25, 4), 32, '#c7d2fe', 0.22);
+  g.patch(rrect(X + 6, Y + 19, W - 12, H - 25, 4), 32, '#d3d3d3', 0.22);
   const gx0 = X + 6, gx1 = X + W - 6, gy0 = Y + 19, gy1 = Y + H - 6;
   [[[gx0, gy0], [gx1, gy0]], [[gx1, gy0], [gx1, gy1]], [[gx1, gy1], [gx0, gy1]], [[gx0, gy1], [gx0, gy0]]].forEach((e) => g.dash([...e[0], 32.2], [...e[1], 32.2], SOFT, 2.4, 1.8));
-  for (let i = 0; i < 4; i++) box(g, gx0 + 4 + i * 17, gy0 + 3, 13, gy1 - gy0 - 6, 0.4, 32.25, '#a5b4fc');
-  for (let y = gy0 + 10; y < gy1 - 4; y += 7.5) g.line([[gx0 + 1.5, y, 32.2], [gx1 - 1.5, y, 32.2]], '#dbe1f6');
+  for (let i = 0; i < 4; i++) box(g, gx0 + 4 + i * 17, gy0 + 3, 13, gy1 - gy0 - 6, 0.4, 32.25, '#b6b6b6');
+  for (let y = gy0 + 10; y < gy1 - 4; y += 7.5) g.line([[gx0 + 1.5, y, 32.2], [gx1 - 1.5, y, 32.2]], '#e1e1e1');
   for (let i = 0; i <= 40; i++) g.line([[gx0 - 0.2, gy0 + i * 3.3, 32.2], [gx0 - (i % 5 ? 1.8 : 3.4), gy0 + i * 3.3, 32.2]], SOFT);
   for (let i = 0; i < 3; i++) {
     const a = gx0 + 17 + i * 17, b = a + 4;
@@ -119,18 +119,18 @@ function design() {
   /* picture card */
   card(X + 8, Y + 45, W - 16, 47, 5);
   const px = X + 11, py = Y + 48, pw = W - 22, base = py + 29;
-  c.patch(rrect(px, py, pw, 29, 3), T - 0.1, '#fff7ed');
-  disc(c, px + 11, py + 8.4, 3.8, T, '#fb923c');
+  c.patch(rrect(px, py, pw, 29, 3), T - 0.1, '#f8f8f8');
+  disc(c, px + 11, py + 8.4, 3.8, T, '#a2a2a2');
   circle(c, px + 11, py + 8.4, 3.8, T + 0.1, ORANGE);
   for (let i = 0; i < 10; i++) { const a = TAU * i / 10; c.line([[px + 11 + Math.cos(a) * 5.2, py + 8.4 + Math.sin(a) * 5.2, T], [px + 11 + Math.cos(a) * 7, py + 8.4 + Math.sin(a) * 7, T]], ORANGE); }
   const ridge = [[px, base - 5], [px + 15, base - 19], [px + 24, base - 11], [px + 40, base - 25], [px + 51, base - 13], [px + 55, base - 16], [px + pw, base - 8]];
-  c.patch(ridge.concat([[px + pw, base], [px, base]]), T + 0.05, '#e2e8f0');
+  c.patch(ridge.concat([[px + pw, base], [px, base]]), T + 0.05, '#e7e7e7');
   c.path(ridge, T + 0.3);
   c.path([[px + 35.4, base - 20.6], [px + 37.6, base - 19.4], [px + 39.6, base - 21.2], [px + 41.8, base - 19], [px + 44.4, base - 20.1]], T + 0.3);
   c.path([[px + 12, base - 16.2], [px + 14, base - 15.2], [px + 15.6, base - 16.6], [px + 18, base - 16.4]], T + 0.3);
   for (let i = 0; i < 4; i++) c.line([[px + 40 + i * 2.6, base - 22.5 + i * 2.9, T + 0.3], [px + 41.5 + i * 2.6, base - 14 + i * 2.4, T + 0.3]], GUIDE);
   const hill = bez([px, base - 3], [px + 18, base - 12], [px + 34, base + 2], [px + pw, base - 6]);
-  c.patch(hill.concat([[px + pw, base], [px, base]]), T + 0.15, '#cbd5e1');
+  c.patch(hill.concat([[px + pw, base], [px, base]]), T + 0.15, '#d4d4d4');
   c.path(hill, T + 0.35);
   [[7, 3.4], [12, 4.2], [17.5, 2.8], [50, 3.8], [55, 3]].forEach(([dx, s]) => {
     const tx = px + dx, ty = base - 3.4;
@@ -151,13 +151,13 @@ function design() {
   card(X + 43.5, sy, 32.5, 24);
   const leafA = bez([X + 11.5, sy + 11], [X + 11, sy + 3], [X + 18, sy + 2.5], [X + 22, sy + 3.5]);
   const leafB = bez([X + 22, sy + 3.5], [X + 21.6, sy + 10], [X + 17, sy + 12.5], [X + 11.5, sy + 11]);
-  c.patch(leafA.concat(leafB.slice(1, -1)), T, '#ffedd5');
+  c.patch(leafA.concat(leafB.slice(1, -1)), T, '#efefef');
   c.path(leafA, T + 0.15); c.path(leafB, T + 0.15);
   c.path([[X + 11.5, sy + 11], [X + 19.5, sy + 5.4]], T + 0.15);
   [[14.2, 9.1, 14, 6], [16.4, 7.5, 16.6, 4.8], [14.2, 9.1, 18, 9.4], [16.4, 7.5, 19.6, 8]].forEach((v) => c.line([[X + v[0], sy + v[1], T + 0.15], [X + v[2], sy + v[3], T + 0.15]]));
   c.path([[X + 25, sy + 19], [X + 27.5, sy + 16.5], [X + 29.5, sy + 17.8], [X + 32, sy + 14], [X + 34.5, sy + 15.4], [X + 37.5, sy + 12.6]], T, ORANGE);
   const drop = bez([X + 51, sy + 3], [X + 54, sy + 7], [X + 55.5, sy + 12.5], [X + 51, sy + 12.5]).concat(bez([X + 51, sy + 12.5], [X + 46.5, sy + 12.5], [X + 48, sy + 7], [X + 51, sy + 3]).slice(1));
-  c.patch(drop.slice(0, -1), T, '#dbeafe');
+  c.patch(drop.slice(0, -1), T, '#e8e8e8');
   c.path(drop, T + 0.15);
   c.path(arc(X + 51, sy + 9.4, 1.8, PI * 0.55, PI * 1.05, 8), T + 0.15);
   [4, 6.5, 5, 8.5, 7].forEach((h, i) => {
@@ -169,7 +169,7 @@ function design() {
   /* ---------- layer 3: the actions ---------- */
   const a = S.part(-73.5, null, -22);
   const A = 84;
-  a.prism(rrect(X + 11, Y + 121.5, W - 22, 13.6, 6.8, 8), A, A + 4, { fill: '#ffedd5', hull: ORANGE, bevel: 1.1 });
+  a.prism(rrect(X + 11, Y + 121.5, W - 22, 13.6, 6.8, 8), A, A + 4, { fill: '#efefef', hull: ORANGE, bevel: 1.1 });
   a.path([[X + W / 2 - 3, Y + 128.3], [X + W / 2 + 3, Y + 128.3]], A + 4.3, ORANGE);
   a.path([[X + W / 2 + 0.6, Y + 125.9], [X + W / 2 + 3.2, Y + 128.3], [X + W / 2 + 0.6, Y + 130.7]], A + 4.3, ORANGE);
   a.prism(rrect(X + 6.5, Y + 138, W - 13, 16, 7, 6), A, A + 3, { bevel: 0.8 });
@@ -200,8 +200,8 @@ function design() {
   pen.ribbon(bez(p0, p1, p2, p3, 36), z, 1.3, INK);
   pen.ribbon(bez(p3, q1, q2, q3, 36), z, 1.3, INK);
   const bx0 = 11, bx1 = 96, by0 = -76, by1 = -14;
-  [[[bx0, by0], [bx1, by0]], [[bx1, by0], [bx1, by1]], [[bx1, by1], [bx0, by1]], [[bx0, by1], [bx0, by0]]].forEach((e) => pen.dash([...e[0], z - 0.3], [...e[1], z - 0.3], '#6366f1', 1.8, 1.6));
-  [[bx0, by0], [(bx0 + bx1) / 2, by0], [bx1, by0], [bx1, (by0 + by1) / 2], [bx1, by1], [bx0, by1], [bx0, (by0 + by1) / 2]].forEach((p) => pen.prism(rect(p[0] - 1.4, p[1] - 1.4, 2.8, 2.8), z - 0.4, z + 0.4, { hull: '#6366f1', line: '#6366f1' }));
+  [[[bx0, by0], [bx1, by0]], [[bx1, by0], [bx1, by1]], [[bx1, by1], [bx0, by1]], [[bx0, by1], [bx0, by0]]].forEach((e) => pen.dash([...e[0], z - 0.3], [...e[1], z - 0.3], '#6f6f6f', 1.8, 1.6));
+  [[bx0, by0], [(bx0 + bx1) / 2, by0], [bx1, by0], [bx1, (by0 + by1) / 2], [bx1, by1], [bx0, by1], [bx0, (by0 + by1) / 2]].forEach((p) => pen.prism(rect(p[0] - 1.4, p[1] - 1.4, 2.8, 2.8), z - 0.4, z + 0.4, { hull: '#6f6f6f', line: '#6f6f6f' }));
   [[p0, p1], [p3, p2], [p3, q1], [q3, q2]].forEach((h) => {
     pen.line([[...h[0], z + 0.5], [...h[1], z + 0.5]], ORANGE);
     pen.prism(oval(h[1][0], h[1][1], 2.2, 2.2, 18), z, z + 1.2, { hull: ORANGE, line: ORANGE });
@@ -210,7 +210,7 @@ function design() {
     pen.prism(rect(p[0] - 2.8, p[1] - 2.8, 5.6, 5.6), z, z + 1.8);
     pen.loop(rect(p[0] - 1.2, p[1] - 1.2, 2.4, 2.4), z + 2.1);
   });
-  pen.prism(rrect(40, -17.4, 28, 8, 2.4), z, z + 1.4, { fill: '#4f46e5', hull: '#4f46e5', line: '#4f46e5' });
+  pen.prism(rrect(40, -17.4, 28, 8, 2.4), z, z + 1.4, { fill: '#535353', hull: '#535353', line: '#535353' });
   pen.text('84 X 62', [54, -11.6, z + 1.7], 3.4, { color: WHITE, align: 'center' });
   const penDrop = S.grower(0, 0, 0.06);
   [p0, p3, q3].forEach((p) => { penDrop.dash([p[0], p[1], 0], [p[0], p[1], z - 17], GUIDE); penDrop.loop(oval(p[0], p[1], 2.4, 2.4, 16), 0.2, GUIDE); });
@@ -220,7 +220,7 @@ function design() {
   const N = (u, v) => [75 + u * ca - v * sa, -42 + u * sa + v * ca];
   const NL = (list) => list.map((q) => N(q[0], q[1]));
   nib.prism(NL([[0, 0], [5.4, 9.5], [6.8, 16], [4.6, 18.4], [-4.6, 18.4], [-6.8, 16], [-5.4, 9.5]]), 68, 71.4, { bevel: 0.7 });
-  nib.prism(NL([[-5, 19.4], [5, 19.4], [5, 25], [-5, 25]]), 68, 71.4, { bevel: 0.7, fill: '#e5e7eb' });
+  nib.prism(NL([[-5, 19.4], [5, 19.4], [5, 25], [-5, 25]]), 68, 71.4, { bevel: 0.7, fill: '#e7e7e7' });
   nib.path(NL([[0, 0.8], [0, 9]]), 71.7);
   nib.loop(NL(oval(0, 11, 2, 2, 20)), 71.7);
   nib.path(NL([[-3.9, 10.4], [-3.4, 16.4], [3.4, 16.4], [3.9, 10.4]]), 71.7, GUIDE);
@@ -230,7 +230,7 @@ function design() {
   const sty = S.part(-19);
   const SA = [13, 3.6, 24], SB = [95, -5, 24];
   const sf = sty.tube(SA, SB, [[0, 0.8], [0.012, 2.6], [0.03, 3.3], [0.84, 3.3], [0.853, 3.05], [0.94, 1.5]], { segments: 24 });
-  sty.tube(SA, SB, [[0.94, 1.5], [0.985, 0.7], [1, 0.2]], { segments: 24, fill: '#374151' });
+  sty.tube(SA, SB, [[0.94, 1.5], [0.985, 0.7], [1, 0.2]], { segments: 24, fill: '#404040' });
   const around = (f, s, r, color = INK, p = sty) => { const ring = []; for (let i = 0; i < 28; i++) ring.push(f.point(s, TAU * i / 28, r)); p.line(ring, color, true); };
   [0.09, 0.115, 0.84].forEach((s) => around(sf, s, 3.4));
   around(sf, 0.875, 2.75, GUIDE);
@@ -240,7 +240,7 @@ function design() {
 
   /* ---------- a fan of colour swatches ---------- */
   const pivot = [29, 75];
-  [['#334155', '#64748b', '#cbd5e1', '07 C'], ['#64748b', '#94a3b8', '#e2e8f0', '12 C'], ['#2563eb', '#93c5fd', '#dbeafe', '28 C'], ['#fb923c', '#fdba74', '#ffedd5', '15 C'], ['#ea580c', '#f97316', '#fed7aa', '21 C']].forEach((sw, i) => {
+  [['#3f3f3f', '#727272', '#d4d4d4', '07 C'], ['#727272', '#a1a1a1', '#e7e7e7', '12 C'], ['#606060', '#bebebe', '#e8e8e8', '28 C'], ['#a2a2a2', '#c3c3c3', '#efefef', '15 C'], ['#727272', '#000000', '#dcdcdc', '21 C']].forEach((sw, i) => {
     const angle = (-101 + i * 21.5) * PI / 180, R = [Math.cos(angle), Math.sin(angle)], V = [-R[1], R[0]];
     const P = (u, v) => [pivot[0] + R[0] * u + V[0] * v, pivot[1] + R[1] * u + V[1] * v];
     const PL = (list) => list.map((q) => P(q[0], q[1]));
@@ -255,7 +255,7 @@ function design() {
     circle(p, ...pivot, 4.6, z0 + 1.85, GUIDE);
   });
   const rivet = S.part(-18);
-  rivet.prism(oval(...pivot, 3.4, 3.4, 24), 26, 31, { bevel: 0.8, fill: '#e5e7eb' });
+  rivet.prism(oval(...pivot, 3.4, 3.4, 24), 26, 31, { bevel: 0.8, fill: '#e7e7e7' });
   circle(rivet, ...pivot, 2.1, 31.3);
   rivet.path([[pivot[0] - 1.8, pivot[1] + 1], [pivot[0] + 1.8, pivot[1] - 1]], 31.3);
 
@@ -263,14 +263,14 @@ function design() {
   const ty = S.part();
   ty.prism(rrect(60, 5, 39, 36, 4, 5), 0, 7, { bevel: 0.9 });
   const F = 7.2;
-  [13, 20.5, 31].forEach((y) => ty.dash([62, y, F], [97, y, F], '#a5b4fc', 1.4, 1.2));
+  [13, 20.5, 31].forEach((y) => ty.dash([62, y, F], [97, y, F], '#b6b6b6', 1.4, 1.2));
   const bigA = [[63.5, 31], [70.6, 13], [74.4, 13], [81.5, 31], [77.6, 31], [75.9, 26.4], [69.1, 26.4], [67.4, 31]];
   const counter = [[70.3, 23.4], [74.7, 23.4], [72.5, 17.2]];
-  ty.patch(bigA, F + 0.05, '#e5e7eb'); ty.patch(counter, F + 0.1, WHITE);
+  ty.patch(bigA, F + 0.05, '#e7e7e7'); ty.patch(counter, F + 0.1, WHITE);
   ty.loop(bigA, F + 0.25); ty.loop(counter, F + 0.25);
-  bigA.forEach((q) => { ty.patch(rect(q[0] - 0.8, q[1] - 0.8, 1.6, 1.6), F + 0.4, WHITE); ty.loop(rect(q[0] - 0.8, q[1] - 0.8, 1.6, 1.6), F + 0.5, '#4f46e5'); });
+  bigA.forEach((q) => { ty.patch(rect(q[0] - 0.8, q[1] - 0.8, 1.6, 1.6), F + 0.4, WHITE); ty.loop(rect(q[0] - 0.8, q[1] - 0.8, 1.6, 1.6), F + 0.5, '#535353'); });
   const smallA = bez([84.4, 23.4], [86, 20], [95, 19.4], [95, 24]).concat([[95, 31], [91.6, 31], [91.6, 29.4]], bez([91.6, 29.4], [89, 32.4], [83.6, 31.6], [83.6, 28.2]), bez([83.6, 28.2], [83.6, 24.8], [88, 24.8], [91.6, 24.8]), bez([91.6, 24.8], [91.8, 22], [88, 22.4], [87.4, 24.4]).slice(1));
-  ty.patch(smallA, F + 0.05, '#e5e7eb'); ty.loop(smallA, F + 0.25);
+  ty.patch(smallA, F + 0.05, '#e7e7e7'); ty.loop(smallA, F + 0.25);
   ty.loop(bez([91.6, 26.8], [88, 26.8], [86.8, 27.2], [87, 28.4], 12).concat(bez([87, 28.4], [87.4, 30], [91.4, 29.4], [91.6, 27.4], 12)), F + 0.25);
   ty.line([[95, 24, F + 0.4], [95, 18.6, F + 0.4]], ORANGE); circle(ty, 95, 18.6, 0.9, F + 0.4, ORANGE);
   ty.text('ABCDEFG 123', [62.6, 37.6, F], 2.9, { color: SOFT });
@@ -278,8 +278,8 @@ function design() {
   /* ---------- a cursor with its name tag ---------- */
   const cur = S.part(-90, null, -24);
   const arrow = [[0, 0], [0, 22], [5.4, 17], [9.4, 25.6], [13.6, 23.6], [9.6, 15.4], [17, 15.4]].map((q) => [q[0] - 16, q[1] + 40]);
-  cur.prism(arrow, 104, 108, { fill: '#1f2937', bevel: 0.8 });
-  cur.loop(grow(arrow, -1.7), 108.3, '#9ca3af');
+  cur.prism(arrow, 104, 108, { fill: '#282828', bevel: 0.8 });
+  cur.loop(grow(arrow, -1.7), 108.3, '#a2a2a2');
   cur.prism(rrect(1, 66, 31, 10.4, 3.4, 5), 104, 107, { fill: ORANGE, hull: ORANGE, line: ORANGE });
   cur.text('HARSHIL', [16.5, 73.4, 107.3], 4.2, { color: WHITE, align: 'center', weight: 0.6 });
 
@@ -300,9 +300,9 @@ function painting(p) {
   const draw = (list, z = 0.75, color = INK) => p.path(L(list), z, color);
   const shape = (list, z, color, a) => p.patch(L(list), z, color, a);
   const rnd = dice(77);
-  shape(rect(4, 4, 96, 68), 0.12, '#fff7ed');
+  shape(rect(4, 4, 96, 68), 0.12, '#f8f8f8');
   /* sun */
-  shape(oval(81, 58, 7.6), 0.25, '#fb923c');
+  shape(oval(81, 58, 7.6), 0.25, '#a2a2a2');
   p.loop(L(oval(81, 58, 7.6)), 0.8, ORANGE);
   for (let i = 0; i < 18; i++) { const a = TAU * i / 18, r1 = i % 2 ? 12.4 : 13.4; draw([[81 + Math.cos(a) * 10, 58 + Math.sin(a) * 10], [81 + Math.cos(a) * r1, 58 + Math.sin(a) * r1]], 0.8, ORANGE); }
   /* clouds */
@@ -312,19 +312,19 @@ function painting(p) {
   });
   /* mountains */
   const far = [[4, 34], [15, 46], [21, 42], [35, 58], [45, 45], [52, 50], [68, 31]];
-  shape(far.concat([[68, 29], [4, 29]]), 0.3, '#e2e8f0'); draw(far);
+  shape(far.concat([[68, 29], [4, 29]]), 0.3, '#e7e7e7'); draw(far);
   draw([[29.4, 51.6], [32, 50], [33.6, 52.2], [35.8, 49.6], [37.6, 51.4], [40.4, 51]]);
   draw([[11.6, 42.4], [13.8, 41.6], [15.2, 43.4], [17.4, 41.8], [19, 43.2]]);
   for (let i = 0; i < 7; i++) draw([[36 + i * 2, 56 - i * 2.7], [37.4 + i * 2, 46 - i * 2]], 0.8, GUIDE);
   const near = [[38, 29], [58, 45], [64, 40], [74, 49], [100, 29]];
-  shape(near, 0.45, '#cbd5e1'); draw(near);
+  shape(near, 0.45, '#d4d4d4'); draw(near);
   draw([[70, 45.6], [72.4, 44.4], [74, 46], [76.4, 44], [78.2, 45.8]]);
   for (let i = 0; i < 8; i++) draw([[75 + i * 2.6, 47 - i * 2], [75.6 + i * 2.6, 36 - i * 0.9]], 0.8, SOFT);
   /* water */
-  shape([[4, 29], [100, 29], [100, 4], [4, 4]], 0.5, '#eff6ff');
+  shape([[4, 29], [100, 29], [100, 4], [4, 4]], 0.5, '#f5f5f5');
   draw([[4, 29], [100, 29]]);
   for (let row = 0; row < 8; row++) {
-    for (let x = 6 + rnd() * 9; x < 96; x += 9 + rnd() * 13) { const len = 2.5 + rnd() * 6; draw([[x, 26 - row * 2.9], [Math.min(99, x + len), 26 - row * 2.9]], 0.75, row % 2 ? GUIDE : '#93a3c4'); }
+    for (let x = 6 + rnd() * 9; x < 96; x += 9 + rnd() * 13) { const len = 2.5 + rnd() * 6; draw([[x, 26 - row * 2.9], [Math.min(99, x + len), 26 - row * 2.9]], 0.75, row % 2 ? GUIDE : '#a2a2a2'); }
   }
   for (let i = 0; i < 6; i++) draw([[76 + i * 0.7 + rnd() * 2, 26.4 - i * 3.1], [86 - i * 0.6 + rnd() * 2, 26.4 - i * 3.1]], 0.9, ORANGE);
   /* pines along the shore */
@@ -332,34 +332,34 @@ function painting(p) {
     const tree = [[x, 29 + h]];
     for (let k = 1; k <= 3; k++) tree.push([x + k * 1.25, 29 + h - k * h * 0.28], [x + k * 0.55, 29 + h - k * h * 0.28 + 0.5]);
     const full = tree.concat([[x + 3, 29.2], [x - 3, 29.2]], tree.slice(1).reverse().map((q) => [2 * x - q[0], q[1]]));
-    shape(full, 0.65, '#94a3b8'); p.loop(L(full), 0.85);
+    shape(full, 0.65, '#a1a1a1'); p.loop(L(full), 0.85);
   });
   /* reeds */
   [[7, 22, -2], [10, 29, 1.5], [13.4, 19, 3], [16, 25, -1], [19, 15, 4], [5.6, 14, -3]].forEach(([x, top, lean], i) => {
     const stem = bez([x, 4], [x, 4 + top * 0.45], [x + lean * 0.3, top * 0.8], [x + lean, top + 4]);
     draw(stem, 0.95);
-    if (i % 2 === 0) { const t = stem[stem.length - 3]; shape(oval(t[0], t[1], 0.95, 3), 0.9, '#475569'); p.loop(L(oval(t[0], t[1], 0.95, 3)), 1); }
+    if (i % 2 === 0) { const t = stem[stem.length - 3]; shape(oval(t[0], t[1], 0.95, 3), 0.9, '#535353'); p.loop(L(oval(t[0], t[1], 0.95, 3)), 1); }
     else draw(bez([x, 6], [x + 3, 10], [x + 6, 11], [x + 8, 9 + i]), 0.95);
   });
   /* a branch, and a kingfisher on it */
   const limb = bez([100, 15], [88, 21], [76, 18], [60, 23]);
-  p.ribbon(L(limb), 1.05, 1.7, '#4b5563');
+  p.ribbon(L(limb), 1.05, 1.7, '#545454');
   draw(bez([84, 19], [80, 15], [76, 14], [72, 11]), 1.15);
   draw(bez([70, 20.4], [66, 24], [64, 27], [60.4, 28]), 1.15);
   [[72, 11, -2.6], [78, 14.4, -1.8], [60.4, 28, 2.5], [60, 23, 3.4], [91, 19.4, 1.1], [94, 15.6, -0.7]].forEach(([x, y, a]) => {
     const R = (d, w) => [x + Math.cos(a) * d - Math.sin(a) * w, y + Math.sin(a) * d + Math.cos(a) * w];
     const leaf = [R(0, 0), R(2, 1.7), R(4.6, 1.7), R(7.4, 0), R(4.6, -1.7), R(2, -1.7)];
-    shape(leaf, 1.2, '#bbf7d0'); p.loop(L(leaf), 1.35); draw([R(0, 0), R(6, 0)], 1.35);
+    shape(leaf, 1.2, '#e7e7e7'); p.loop(L(leaf), 1.35); draw([R(0, 0), R(6, 0)], 1.35);
   });
   const belly = smooth([[70.6, 33.4], [74.6, 33.6], [79.6, 29], [81, 23.4], [75.6, 22.2], [70.6, 26], [69.6, 30.4]], 6);
-  shape(belly, 1.3, '#fb923c'); p.loop(L(belly), 1.55);
+  shape(belly, 1.3, '#a2a2a2'); p.loop(L(belly), 1.55);
   const wing = smooth([[74, 34.4], [79.6, 32], [83.4, 26], [85.6, 20.6], [81, 23], [76.6, 26.4], [73.4, 30.4]], 6);
-  shape(wing, 1.45, '#3b82f6'); p.loop(L(wing), 1.65);
+  shape(wing, 1.45, '#7b7b7b'); p.loop(L(wing), 1.65);
   draw([[76.4, 31], [82, 23.4]], 1.7); draw([[75.4, 28.6], [79.6, 24.4]], 1.7); draw([[78.4, 31], [83, 25]], 1.7);
   const tail = [[81, 23.6], [88.4, 15.6], [86.2, 14], [79.4, 22]];
-  shape(tail, 1.35, '#1d4ed8'); p.loop(L(tail), 1.6); draw([[80.8, 22.4], [87, 15]], 1.65);
-  shape(oval(72.2, 36.2, 4.6, 4.2), 1.5, '#60a5fa'); p.loop(L(oval(72.2, 36.2, 4.6, 4.2)), 1.7);
-  shape([[68.4, 37.6], [57.6, 34.6], [68.4, 34.6]], 1.55, '#334155'); p.loop(L([[68.4, 37.6], [57.6, 34.6], [68.4, 34.6]]), 1.75);
+  shape(tail, 1.35, '#4e4e4e'); p.loop(L(tail), 1.6); draw([[80.8, 22.4], [87, 15]], 1.65);
+  shape(oval(72.2, 36.2, 4.6, 4.2), 1.5, '#9c9c9c'); p.loop(L(oval(72.2, 36.2, 4.6, 4.2)), 1.7);
+  shape([[68.4, 37.6], [57.6, 34.6], [68.4, 34.6]], 1.55, '#3f3f3f'); p.loop(L([[68.4, 37.6], [57.6, 34.6], [68.4, 34.6]]), 1.75);
   draw([[68.4, 36], [60.6, 34.9]], 1.8, WHITE);
   shape(oval(71.2, 37.4, 1.15), 1.75, INK); p.loop(L(oval(70.8, 37.8, 0.36)), 1.95, WHITE);
   draw([[70.4, 34], [75, 33.4], [77, 35]], 1.8, WHITE);
@@ -371,16 +371,16 @@ function painting(p) {
 }
 
 /* a brush from the tail a to the tip b */
-function brush(p, a, b, { type = 'round', handle = '#374151', paint = ORANGE } = {}) {
+function brush(p, a, b, { type = 'round', handle = '#404040', paint = ORANGE } = {}) {
   const f = p.tube(a, b, [[0, 0.5], [0.012, 1.25], [0.05, 1.5], [0.27, 2.5], [0.45, 2.15], [0.66, 1.4]], { segments: 16, fill: handle });
-  p.tube(a, b, [[0.652, 1.75], [0.668, 2], [0.69, 1.75], [0.7, 2], [0.775, 2.15]], { segments: 18, fill: '#e5e7eb' });
+  p.tube(a, b, [[0.652, 1.75], [0.668, 2], [0.69, 1.75], [0.7, 2], [0.775, 2.15]], { segments: 18, fill: '#e7e7e7' });
   const shapes = {
     round: [[0.775, 1.9, 1.9], [0.84, 2.9, 2.9], [0.9, 2.45, 2.45], [0.97, 0.85, 0.85], [1, 0.15, 0.15]],
     flat: [[0.775, 2.2, 2], [0.815, 3.7, 1.5], [0.93, 4.3, 1.15], [0.95, 4, 0.6]],
     fan: [[0.775, 1.8, 1.7], [0.83, 2.6, 0.95], [0.935, 7.6, 0.55], [0.95, 7.4, 0.35]]
   };
   const hair = shapes[type], split = hair.length - (type === 'round' ? 3 : 2);
-  p.tube(a, b, hair.slice(0, split + 1), { segments: 18, fill: '#fef3c7' });
+  p.tube(a, b, hair.slice(0, split + 1), { segments: 18, fill: '#f2f2f2' });
   p.tube(a, b, hair.slice(split), { segments: 18, fill: paint });
   const rAt = (s) => {
     for (let i = 1; i < hair.length; i++) if (s <= hair[i][0]) { const k = (s - hair[i - 1][0]) / (hair[i][0] - hair[i - 1][0]); return [hair[i - 1][1] + (hair[i][1] - hair[i - 1][1]) * k, hair[i - 1][2] + (hair[i][2] - hair[i - 1][2]) * k]; }
@@ -394,14 +394,14 @@ function brush(p, a, b, { type = 'round', handle = '#374151', paint = ORANGE } =
   });
   const hoop = (s, r) => { const pts = []; for (let i = 0; i < 24; i++) pts.push(f.point(s, TAU * i / 24, r)); p.line(pts, INK, true); };
   hoop(0.66, 1.85); hoop(0.676, 2.08); hoop(0.752, 2.24); hoop(0.766, 2.26); hoop(0.1, 1.72);
-  p.line([f.point(0.08, PI * 0.62, 1.75), f.point(0.27, PI * 0.62, 2.58), f.point(0.45, PI * 0.62, 2.25), f.point(0.62, PI * 0.62, 1.62)], handle === WHITE ? GUIDE : '#d1d5db');
+  p.line([f.point(0.08, PI * 0.62, 1.75), f.point(0.27, PI * 0.62, 2.58), f.point(0.45, PI * 0.62, 2.25), f.point(0.62, PI * 0.62, 1.62)], handle === WHITE ? GUIDE : '#d5d5d5');
 }
 
 /* a tube of paint from its crimped end a to its cap b */
 function paintTube(p, a, b, size, color, name) {
   const k = (rows) => rows.map(([s, r, r2 = r]) => [s, r * size, r2 * size]);
   const f = p.tube(a, b, k([[0, 7.6, 0.7], [0.075, 7.6, 0.7], [0.11, 7.3, 1.4], [0.3, 6.7, 3.5], [0.7, 6, 4.5], [0.755, 3.2, 3.2]]), { segments: 24 });
-  p.tube(a, b, k([[0.755, 2.4], [0.8, 2.4]]), { segments: 18, fill: '#e5e7eb' });
+  p.tube(a, b, k([[0.755, 2.4], [0.8, 2.4]]), { segments: 18, fill: '#e7e7e7' });
   p.tube(a, b, k([[0.8, 4], [0.815, 4.3], [0.975, 4.3], [1, 3.7]]), { segments: 20, fill: color });
   [0.018, 0.037, 0.056].forEach((s) => p.line([f.point(s, 0, 7.5 * size, 0), f.point(s, PI / 2, 0, 0.95 * size), f.point(s, PI, 7.5 * size, 0)], INK));
   for (let i = 0; i < 18; i++) { const ang = TAU * i / 18; p.line([f.point(0.822, ang, 4.4 * size), f.point(0.97, ang, 4.4 * size)], INK); }
@@ -431,7 +431,7 @@ function fine() {
     cv.line([[x, 0, -0.7], [x, -4, -4.4]]); cv.line([[x, -76, -0.7], [x, -72, -4.4]]);
   });
   /* the wooden stretcher on the back */
-  const bar = (x, y, w, h) => cv.prism(rect(x, y, w, h), -7.6, -5.1, { fill: '#fbf3e6' });
+  const bar = (x, y, w, h) => cv.prism(rect(x, y, w, h), -7.6, -5.1, { fill: '#f4f4f4' });
   bar(-6, -74, 100, 7); bar(-6, -9, 100, 7); bar(-6, -67, 7, 58); bar(87, -67, 7, 58); bar(40.5, -67, 7, 58);
   [[-6, -74, 1, 1], [94, -74, -1, 1], [-6, -2, 1, -1], [94, -2, -1, -1]].forEach(([x, y, sx, sy]) => {
     cv.line([[x, y, -7.8], [x + 7 * sx, y + 7 * sy, -7.8]]);
@@ -458,12 +458,12 @@ function fine() {
   const easel = riding((m, s) => about(m, 0.5 + s / 2, 0.5 + s / 2));
   const tray = riding((m, s) => about(m, Math.max(0.01, s), 1));
   const clamp = riding((m) => m);
-  const wood = { fill: '#fbf3e6' };
+  const wood = { fill: '#f4f4f4' };
   const timber = (a, b, w, on = easel) => {
     const f = on.beam(a, b, w, wood), r = w / 2 + 0.12;
     [[PI / 2, -0.18], [PI / 2, 0.24], [0, 0.1], [PI, -0.14]].forEach(([side, off]) => {
       const q = (s) => { const level = side === 0 || side === PI; return f.point(s, side + (level ? off * 0.7 : -off * 0.7), r * (level ? 1.02 : 1.02), r); };
-      on.line([q(0.06), q(0.32)], '#d6c6a8'); on.line([q(0.4), q(0.93)], '#d6c6a8');
+      on.line([q(0.06), q(0.32)], '#c7c7c7'); on.line([q(0.4), q(0.93)], '#c7c7c7');
     });
     return f;
   };
@@ -474,15 +474,15 @@ function fine() {
   const braceL = mix(footL, apexL, 0.17), braceR = mix(footR, apexR, 0.17);
   timber(braceL, braceR, 3.4);
   timber(onEasel(29, 86.5, -11), onEasel(75, 86.5, -11), 4);
-  [footL, footR, [44, -73, 0]].forEach((q) => easel.prism(oval(q[0], q[1], 3.6, 3.6, 20), 0, 3.4, { bevel: 0.8, fill: '#374151' }));
-  [braceL, braceR].forEach((q) => { easel.ball(add(q, [0, 3.2, 0]), 2, { fill: '#e5e7eb' }); easel.line([add(q, [-1.2, 5.4, 0]), add(q, [1.2, 5.4, 0])]); });
+  [footL, footR, [44, -73, 0]].forEach((q) => easel.prism(oval(q[0], q[1], 3.6, 3.6, 20), 0, 3.4, { bevel: 0.8, fill: '#404040' }));
+  [braceL, braceR].forEach((q) => { easel.ball(add(q, [0, 3.2, 0]), 2, { fill: '#e7e7e7' }); easel.line([add(q, [-1.2, 5.4, 0]), add(q, [1.2, 5.4, 0])]); });
   /* the tray under the painting, with its lip */
   timber(onEasel(-13, -3.4, 0.5), onEasel(109, -3.4, 0.5), 5.4, tray);
   timber(onEasel(-13, -1.2, 4.2), onEasel(109, -1.2, 4.2), 2.2, tray);
   /* the top clamp and its screw */
   timber(onEasel(41, 79.4, -2), onEasel(63, 79.4, -2), 4.6, clamp);
   timber(onEasel(52, 79.4, -9), onEasel(52, 79.4, -2), 3.6, clamp);
-  const knob = easel.tube(onEasel(52, 86.5, -13), onEasel(52, 86.5, -21), [[0, 1.4], [0.45, 1.4], [0.46, 3.6], [0.94, 3.6], [1, 2.8]], { segments: 18, fill: '#e5e7eb' });
+  const knob = easel.tube(onEasel(52, 86.5, -13), onEasel(52, 86.5, -21), [[0, 1.4], [0.45, 1.4], [0.46, 3.6], [0.94, 3.6], [1, 2.8]], { segments: 18, fill: '#e7e7e7' });
   for (let i = 0; i < 14; i++) easel.line([knob.point(0.48, TAU * i / 14, 3.7), knob.point(0.93, TAU * i / 14, 3.7)]);
   for (let v = 12; v <= 66; v += 6.5) easel.line([onEasel(50.8, v, -12.3), onEasel(53.2, v, -12.3)]);
 
@@ -490,32 +490,32 @@ function fine() {
   const pal = S.part();
   const edge = smooth([[-97, 22], [-77, -5], [-43, -10], [-9, 7], [6, 33], [-5, 53], [-24, 48], [-31, 60], [-18, 76], [-47, 82], [-82, 67], [-99, 44]], 9);
   const thumb = oval(-33, 33, 8.4, 6.4, 40);
-  pal.holed(edge, thumb, 0, 6, { fill: '#fdf6ea', edge: 30 });
-  pal.loop(grow(edge, -2.1), 6.2, '#d6c6a8');
-  pal.loop(oval(-33, 33, 10.4, 8.4, 40), 6.2, '#b9a888');
-  pal.loop(edge, 3, '#d6c6a8');
+  pal.holed(edge, thumb, 0, 6, { fill: '#f7f7f7', edge: 30 });
+  pal.loop(grow(edge, -2.1), 6.2, '#c7c7c7');
+  pal.loop(oval(-33, 33, 10.4, 8.4, 40), 6.2, '#a9a9a9');
+  pal.loop(edge, 3, '#c7c7c7');
   [[[-90, 34], [-70, 22], [-52, 20], [-30, 14]], [[-88, 52], [-66, 44], [-52, 52], [-36, 44]], [[-74, 62], [-56, 60], [-46, 76], [-28, 72]], [[-60, 6], [-44, 16], [-24, 12], [-8, 22]], [[-23, 36], [-14, 32], [-8, 42], [0, 36]], [[-84, 14], [-72, 6], [-60, 14], [-50, 8]]].forEach((w) => {
-    pal.path(bez(...w), 6.2, '#e3d6bd');
-    pal.path(bez(...w.map((q, i) => [q[0] + 1.4, q[1] + 2 + (i % 2)])), 6.2, '#e3d6bd');
+    pal.path(bez(...w), 6.2, '#d7d7d7');
+    pal.path(bez(...w.map((q, i) => [q[0] + 1.4, q[1] + 2 + (i % 2)])), 6.2, '#d7d7d7');
   });
   /* paint being mixed */
-  [[-66, 33, 11, 7, '#fdba74'], [-55, 40, 8, 5, '#f9a8d4'], [-62, 47, 7, 4.4, '#c4b5fd']].forEach(([x, y, rx, ry, col], i) => {
+  [[-66, 33, 11, 7, '#c3c3c3'], [-55, 40, 8, 5, '#bcbcbc'], [-62, 47, 7, 4.4, '#bdbdbd']].forEach(([x, y, rx, ry, col], i) => {
     const blot = oval(x, y, rx, ry, 30).map((q, k) => [q[0] + Math.sin(k * 1.3 + i) * 1.1, q[1] + Math.cos(k * 1.9 + i) * 0.9]);
     pal.patch(blot, 6.15 + i * 0.07, col, 0.62);
-    for (let j = -2; j <= 2; j++) pal.path(bez([x - rx * 0.7, y + j * 1.7], [x - rx * 0.2, y + j * 1.7 - 2.4], [x + rx * 0.2, y + j * 1.7 + 2.2], [x + rx * 0.7, y + j * 1.5], 14), 6.45 + i * 0.07, '#a8a29e');
+    for (let j = -2; j <= 2; j++) pal.path(bez([x - rx * 0.7, y + j * 1.7], [x - rx * 0.2, y + j * 1.7 - 2.4], [x + rx * 0.2, y + j * 1.7 + 2.2], [x + rx * 0.7, y + j * 1.5], 14), 6.45 + i * 0.07, '#a3a3a3');
   });
   const dabs = S.part();
-  [['#f97316', -81, 24, 8], ['#ef4444', -66, 8.6, 7.4], ['#ec4899', -48.5, 3.6, 6.6], ['#8b5cf6', -30.6, 7, 6.6], ['#3b82f6', -14.6, 19, 7.4], ['#22c55e', -83.6, 44, 7.4], ['#facc15', -72, 61, 7.8], ['#334155', -52.6, 69, 6.6]].forEach(([col, x, y, r], i) => {
+  [['#000000', -81, 24, 8], ['#686868', -66, 8.6, 7.4], ['#717171', -48.5, 3.6, 6.6], ['#717171', -30.6, 7, 6.6], ['#7b7b7b', -14.6, 19, 7.4], ['#9b9b9b', -83.6, 44, 7.4], ['#c9c9c9', -72, 61, 7.8], ['#3f3f3f', -52.6, 69, 6.6]].forEach(([col, x, y, r], i) => {
     const blob = (k, dx = 0, dy = 0) => { const out = []; for (let j = 0; j < 30; j++) { const a = TAU * j / 30, q = r * k * (1 + 0.13 * Math.sin(3 * a + i * 2) + 0.07 * Math.sin(5 * a + i * 5)); out.push([x + dx + Math.cos(a) * q, y + dy + Math.sin(a) * q]); } return out; };
     dabs.loft([at(blob(1), 6), at(blob(0.93), 7.7), at(blob(0.7, -0.4, -0.4), 9.2), at(blob(0.34, -0.9, -0.9), 10.1)], { fill: col, edge: 38 });
     const spiral = [];
     for (let j = 0; j <= 40; j++) { const a = j / 40 * TAU * 1.7 + i, q = r * 0.62 * (1 - j / 52); spiral.push([x - 0.4 + Math.cos(a) * q, y - 0.4 + Math.sin(a) * q, 10.4 - q * 0.14]); }
-    dabs.line(spiral, '#4b5563');
+    dabs.line(spiral, '#545454');
     dabs.ribbon(arc(x - 0.6, y - 0.6, r * 0.45, PI * 1.05, PI * 1.55, 10), 10.7, 1.1, WHITE);
   });
 
   /* a brush resting across the palette */
-  brush(S.part(-21), [1, 77, 35], [-73, 33, 35], { type: 'round', handle: '#ea580c', paint: '#f97316' });
+  brush(S.part(-21), [1, 77, 35], [-73, 33, 35], { type: 'round', handle: '#727272', paint: '#000000' });
 
   /* ---------- the water jar, with brushes standing in it ---------- */
   const jar = S.part();
@@ -524,38 +524,38 @@ function fine() {
   jar.loft([ringAt(jr - 1.6, 0), ringAt(jr, 1.8), ringAt(jr, 34), ringAt(jr + 1.4, 35.2), ringAt(jr + 1.4, 36.8), ringAt(jr + 0.4, 37.4)]);
   jar.line(ringAt(jr - 1.7, 37.7), INK, true);
   jar.line(ringAt(jr - 2.6, 37.7), GUIDE, true);
-  jar.patch(oval(jx, jy, jr - 3.6, jr - 3.6, 40), 37.7, '#dbeafe');
-  [[-3, 2, 8], [-3, 2, 4.4], [6, -5, 3.4]].forEach(([dx, dy, r]) => circle(jar, jx + dx, jy + dy, r, 37.95, '#60a5fa'));
+  jar.patch(oval(jx, jy, jr - 3.6, jr - 3.6, 40), 37.7, '#e8e8e8');
+  [[-3, 2, 8], [-3, 2, 4.4], [6, -5, 3.4]].forEach(([dx, dy, r]) => circle(jar, jx + dx, jy + dy, r, 37.95, '#9c9c9c'));
   jar.line(ringAt(jr + 0.15, 4.2), GUIDE, true);
   const onJar = (a, z) => [jx + Math.cos(a) * (jr + 0.25), jy + Math.sin(a) * (jr + 0.25), z];
   for (let i = 0; i <= 12; i++) { const z = 8 + i * 2, len = i % 5 === 0 ? 0.3 : 0.15; jar.line([onJar(1.9, z), onJar(1.9 - len / 2, z), onJar(1.9 - len, z)]); }
   [['100', 8], ['200', 18], ['300', 28]].forEach(([label, z]) => jar.text(label, [jx + 0.5, jy + jr + 0.6, z - 1.4], 3, { U: [0, 0, 1], color: SOFT, align: 'center' }));
-  for (let a = 0.3; a < 2.9; a += 0.14) jar.line([onJar(a, 30.6), onJar(a + 0.08, 30.6)], '#60a5fa');
+  for (let a = 0.3; a < 2.9; a += 0.14) jar.line([onJar(a, 30.6), onJar(a + 0.08, 30.6)], '#9c9c9c');
   jar.line([onJar(0.66, 8), onJar(0.66, 32)], GUIDE); jar.line([onJar(0.74, 12), onJar(0.74, 27)], GUIDE);
   const standing = S.part();
-  brush(standing, [jx - 3, jy + 2, 24], [jx - 31, jy + 7, 98], { type: 'flat', handle: '#2563eb', paint: '#3b82f6' });
-  brush(standing, [jx + 3, jy - 3, 24], [jx + 33, jy - 22, 92], { type: 'fan', handle: '#374151', paint: '#ef4444' });
-  brush(standing, [jx + 1, jy + 4, 24], [jx + 12, jy + 20, 90], { type: 'round', handle: '#fb923c', paint: '#22c55e' });
+  brush(standing, [jx - 3, jy + 2, 24], [jx - 31, jy + 7, 98], { type: 'flat', handle: '#606060', paint: '#7b7b7b' });
+  brush(standing, [jx + 3, jy - 3, 24], [jx + 33, jy - 22, 92], { type: 'fan', handle: '#404040', paint: '#686868' });
+  brush(standing, [jx + 1, jy + 4, 24], [jx + 12, jy + 20, 90], { type: 'round', handle: '#a2a2a2', paint: '#9b9b9b' });
 
   /* ---------- tubes of paint ---------- */
   const tubes = S.part();
   paintTube(tubes, [79, 19, 5], [97.5, 62, 5], 1, ORANGE, 'ORANGE');
-  paintTube(tubes, [4, 77, 3.8], [37, 78, 3.8], 0.74, '#3b82f6', 'COBALT');
+  paintTube(tubes, [4, 77, 3.8], [37, 78, 3.8], 0.74, '#7b7b7b', 'COBALT');
   const squeeze = bez([38, 78], [45, 79], [43, 69], [50, 76]);
   const side = (d) => squeeze.map((q, i) => { const a = squeeze[Math.max(0, i - 1)], b = squeeze[Math.min(squeeze.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [q[0] - (b[1] - a[1]) / l * d, q[1] + (b[0] - a[0]) / l * d]; });
   const worm = side(1.5).concat(side(-1.5).reverse());
-  for (let i = 0; i < squeeze.length - 1; i++) tubes.patch([side(1.5)[i], side(1.5)[i + 1], side(-1.5)[i + 1], side(-1.5)[i]], 1.4, '#3b82f6');
+  for (let i = 0; i < squeeze.length - 1; i++) tubes.patch([side(1.5)[i], side(1.5)[i + 1], side(-1.5)[i + 1], side(-1.5)[i]], 1.4, '#7b7b7b');
   tubes.loop(worm, 1.65);
 
   /* ---------- a pencil ---------- */
   const pc = S.part();
   const pa = [27, 3, 3.2], pb = [13, 67, 3.2], hex = { segments: 6, turn: PI / 6 };
-  pc.tube(pa, pb, [[0, 2.3], [0.012, 2.8], [0.06, 2.8]], { segments: 18, fill: '#fca5a5' });
-  const fer = pc.tube(pa, pb, [[0.06, 2.95], [0.13, 2.95]], { segments: 18, fill: '#e5e7eb' });
+  pc.tube(pa, pb, [[0, 2.3], [0.012, 2.8], [0.06, 2.8]], { segments: 18, fill: '#b7b7b7' });
+  const fer = pc.tube(pa, pb, [[0.06, 2.95], [0.13, 2.95]], { segments: 18, fill: '#e7e7e7' });
   [0.072, 0.086, 0.104, 0.118].forEach((s) => { const pts = []; for (let i = 0; i < 20; i++) pts.push(fer.point(s, TAU * i / 20, 3.05)); pc.line(pts, INK, true); });
-  pc.tube(pa, pb, [[0.13, 3], [0.8, 3]], Object.assign({ fill: '#fdba74' }, hex));
-  const wf = pc.tube(pa, pb, [[0.8, 2.75], [0.93, 1.05]], { segments: 18, fill: '#fef3c7' });
-  pc.tube(pa, pb, [[0.93, 1.05], [1, 0.12]], { segments: 18, fill: '#374151' });
+  pc.tube(pa, pb, [[0.13, 3], [0.8, 3]], Object.assign({ fill: '#c3c3c3' }, hex));
+  const wf = pc.tube(pa, pb, [[0.8, 2.75], [0.93, 1.05]], { segments: 18, fill: '#f2f2f2' });
+  pc.tube(pa, pb, [[0.93, 1.05], [1, 0.12]], { segments: 18, fill: '#404040' });
   const zig = [];
   for (let i = 0; i <= 12; i++) { const s = i % 2 ? 0.822 : 0.8; zig.push(wf.point(s, PI * i / 12, 2.9 - (s - 0.8) * 13)); }
   pc.line(zig, INK);
@@ -565,37 +565,37 @@ function fine() {
   const kn = S.part();
   const ka = [-90, -22, 4.6], kb = [-29, -64, 4.6];
   const grip = [[0, 0.9], [0.012, 2.5], [0.05, 3.1], [0.15, 3.55], [0.28, 2.6], [0.37, 2.8], [0.4, 2.8]];
-  const kf = kn.tube(ka, kb, grip, { segments: 22, fill: '#f3d3a8' });
+  const kf = kn.tube(ka, kb, grip, { segments: 22, fill: '#d7d7d7' });
   const gripAt = (s) => { for (let i = 1; i < grip.length; i++) if (s <= grip[i][0]) return grip[i - 1][1] + (grip[i][1] - grip[i - 1][1]) * (s - grip[i - 1][0]) / (grip[i][0] - grip[i - 1][0]); return 2.8; };
   [0.2, 0.36, 0.52, 0.68, 0.84].forEach((k, i) => {
     const grain = [];
     for (let j = 0; j <= 12; j++) { const s = 0.06 + 0.31 * j / 12; grain.push(kf.point(s, PI * k + Math.sin(j * 0.9 + i) * 0.05, gripAt(s) * 1.025)); }
-    kn.line(grain, '#c79a66');
+    kn.line(grain, '#a0a0a0');
   });
   const hang = kf.point(0.065, PI / 2, 0, 3.4);
   circle(kn, hang[0], hang[1], 1.5, hang[2] + 0.15);
   circle(kn, hang[0], hang[1], 0.8, hang[2] + 0.2, SOFT);
-  kn.tube(ka, kb, [[0.395, 2.95], [0.408, 3.2], [0.47, 2.75], [0.487, 1.5]], { segments: 22, fill: '#fcd34d' });
+  kn.tube(ka, kb, [[0.395, 2.95], [0.408, 3.2], [0.47, 2.75], [0.487, 1.5]], { segments: 22, fill: '#d2d2d2' });
   [0.416, 0.428, 0.452, 0.464].forEach((s) => { const r = 3.22 - (s - 0.408) * 7.3, hoop = []; for (let i = 0; i < 24; i++) hoop.push(kf.point(s, TAU * i / 24, r)); kn.line(hoop, INK, true); });
   /* the neck steps down, so the blade can lie flat while the hand stays clear */
   const stem = (s, z) => { const q = kf.point(s, 0, 0); return [q[0], q[1], z]; };
-  [[stem(0.48, 4.6), stem(0.545, 4.3)], [stem(0.54, 4.35), stem(0.585, 1.8)], [stem(0.58, 1.9), stem(0.655, 1.25)]].forEach(([a, b]) => kn.tube(a, b, [[0, 0.95], [1, 0.95]], { segments: 10, fill: '#d1d5db', edge: 40 }));
+  [[stem(0.48, 4.6), stem(0.545, 4.3)], [stem(0.54, 4.35), stem(0.585, 1.8)], [stem(0.58, 1.9), stem(0.655, 1.25)]].forEach(([a, b]) => kn.tube(a, b, [[0, 0.95], [1, 0.95]], { segments: 10, fill: '#d5d5d5', edge: 40 }));
   const long = Math.hypot(kb[0] - ka[0], kb[1] - ka[1]);
   const onBlade = (s, v) => { const q = kf.point(s, 0, 0); return [q[0] + kf.across[0] * v, q[1] + kf.across[1] * v]; };
   const leaf = smooth([[0.615, 1.1], [0.675, 4.2], [0.755, 6.7], [0.865, 5.1], [0.958, 2.7], [1, 0], [0.958, -2.7], [0.865, -5.1], [0.755, -6.7], [0.675, -4.2], [0.615, -1.1]].map(([s, v]) => [s * long, v]), 6)
     .map(([u, v]) => onBlade(u / long, v));
-  kn.prism(leaf, 0.7, 1.5, { fill: '#eef0f4', edge: 30 });
+  kn.prism(leaf, 0.7, 1.5, { fill: '#f0f0f0', edge: 30 });
   kn.loop(grow(leaf, -1.25), 1.7, GUIDE);
   kn.path([onBlade(0.625, 0), onBlade(0.84, 0)], 1.75, SOFT);
   kn.ribbon([onBlade(0.71, 3.4), onBlade(0.76, 4.4), onBlade(0.83, 3.8)], 1.8, 1, WHITE);
   /* a scoop of paint on the tip, and the streak it left */
-  kn.patch([onBlade(0.73, -1.2), onBlade(0.8, -3.9), onBlade(0.9, -3.4), onBlade(0.86, -0.6), onBlade(0.78, -0.2)], 1.9, '#fca5a5');
+  kn.patch([onBlade(0.73, -1.2), onBlade(0.8, -3.9), onBlade(0.9, -3.4), onBlade(0.86, -0.6), onBlade(0.78, -0.2)], 1.9, '#b7b7b7');
   const heart = onBlade(0.915, -0.4);
   const scoop = (k) => { const out = []; for (let j = 0; j < 26; j++) { const t = TAU * j / 26, r = 4.4 * k * (1 + 0.15 * Math.sin(3 * t + 1) + 0.08 * Math.sin(5 * t)); out.push([heart[0] + Math.cos(t) * r, heart[1] + Math.sin(t) * r]); } return out; };
-  kn.loft([at(scoop(1), 1.55), at(scoop(0.88), 2.9), at(scoop(0.58), 4.1), at(scoop(0.24), 4.7)], { fill: '#ef4444', edge: 38 });
+  kn.loft([at(scoop(1), 1.55), at(scoop(0.88), 2.9), at(scoop(0.58), 4.1), at(scoop(0.24), 4.7)], { fill: '#686868', edge: 38 });
   const curl = [];
   for (let j = 0; j <= 36; j++) { const t = j / 36 * TAU * 1.6, r = 2.6 * (1 - j / 48); curl.push([heart[0] + Math.cos(t) * r, heart[1] + Math.sin(t) * r, 5 - r * 0.2]); }
-  kn.line(curl, '#7f1d1d');
+  kn.line(curl, '#323232');
   kn.ribbon(arc(heart[0] - 0.4, heart[1] - 0.4, 2.1, PI * 1.05, PI * 1.55, 8), 5.2, 0.8, WHITE);
 
   return S.done();
@@ -639,7 +639,7 @@ function research() {
   const S = stage();
   const rnd = dice(4242);
   /* a line of words, as seen from a distance */
-  const words = (p, x0, x1, y, z, color = '#9aa1b1') => {
+  const words = (p, x0, x1, y, z, color = '#a1a1a1') => {
     for (let x = x0; x < x1 - 0.8;) { const w = Math.min(x1 - x, 1.4 + rnd() * 4.6); p.line([[x, y, z], [x + w, y, z]], color); x += w + 1.1; }
   };
   const para = (p, x0, x1, y, n, z, gap = 3) => { for (let i = 0; i < n; i++) words(p, x0, i === n - 1 ? x0 + (x1 - x0) * (0.4 + rnd() * 0.35) : x1, y + i * gap, z); };
@@ -649,7 +649,7 @@ function research() {
     const x0 = -96 + dx, x1 = -23 + dx, y0 = -79 + dy, y1 = 70 + dy;
     p.prism([[x0, y0], [x1 - 11, y0], [x1, y0 + 11], [x1, y1], [x0, y1]], z0, z0 + 1.6);
     const z = z0 + 1.85;
-    p.patch([[x1 - 11, y0], [x1 - 11, y0 + 11], [x1, y0 + 11]], z, '#eceef3');
+    p.patch([[x1 - 11, y0], [x1 - 11, y0 + 11], [x1, y0 + 11]], z, '#eeeeee');
     p.line([[x1 - 11, y0, z + 0.1], [x1 - 11, y0 + 11, z + 0.1], [x1, y0 + 11, z + 0.1]]);
     return z;
   };
@@ -669,11 +669,11 @@ function research() {
   /* left column */
   top.text('1. INTRODUCTION', [-91, -20.6, Z], 2.4, { weight: 0.4 });
   para(top, -91, -61.6, -17, 3, Z);
-  top.patch(rect(-91, -7.4, 29.4, 26.4), Z - 0.05, '#f6f7f9');
+  top.patch(rect(-91, -7.4, 29.4, 26.4), Z - 0.05, '#f7f7f7');
   top.loop(rect(-91, -7.4, 29.4, 26.4), Z + 0.1, GUIDE);
   top.line([[-87.4, -5, Z + 0.2], [-87.4, 15, Z + 0.2], [-63.4, 15, Z + 0.2]]);
   for (let i = 0; i <= 8; i++) top.line([[-87.4 + i * 3, 15, Z + 0.2], [-87.4 + i * 3, 16.2, Z + 0.2]]);
-  for (let i = 1; i <= 5; i++) { top.line([[-88.6, 15 - i * 3.8, Z + 0.2], [-87.4, 15 - i * 3.8, Z + 0.2]]); top.dash([-87.4, 15 - i * 3.8, Z + 0.15], [-63.4, 15 - i * 3.8, Z + 0.15], '#d7dae2', 0.9, 1.1); }
+  for (let i = 1; i <= 5; i++) { top.line([[-88.6, 15 - i * 3.8, Z + 0.2], [-87.4, 15 - i * 3.8, Z + 0.2]]); top.dash([-87.4, 15 - i * 3.8, Z + 0.15], [-63.4, 15 - i * 3.8, Z + 0.15], '#dadada', 0.9, 1.1); }
   const s1 = [[-87.4, 12], [-83, 8.6], [-79, 10], [-74.6, 3.6], [-70, 4.8], [-64, -3]];
   top.path(s1, Z + 0.35, ORANGE);
   s1.forEach((q) => { disc(top, q[0], q[1], 0.95, Z + 0.45, WHITE); circle(top, q[0], q[1], 0.95, Z + 0.55, ORANGE); });
@@ -685,7 +685,7 @@ function research() {
   /* right column */
   top.text('2. METHOD', [-57, -20.6, Z], 2.4, { weight: 0.4 });
   para(top, -57, -27.6, -17, 5, Z);
-  top.patch(rect(-57, 1, 29.4, 21.6), Z - 0.05, '#f6f7f9');
+  top.patch(rect(-57, 1, 29.4, 21.6), Z - 0.05, '#f7f7f7');
   top.loop(rect(-57, 1, 29.4, 21.6), Z + 0.1, GUIDE);
   [6, 11.8, 17.6].forEach((y, row) => {
     const wave = [];
@@ -698,44 +698,44 @@ function research() {
   for (let i = 0; i < 5; i++) { top.text('[' + (i + 1) + ']', [-57, 52 + i * 3.5, Z], 2.1); words(top, -50, -28 - rnd() * 6, 51 + i * 3.5, Z); }
   top.text('1', [-59.5, 68, Z], 2.2, { color: SOFT, align: 'center' });
   /* a staple, and a paperclip over the top edge */
-  top.ribbon([[-94, -73.6], [-89.6, -77.6]], Z + 0.3, 1.1, '#4b5563');
+  top.ribbon([[-94, -73.6], [-89.6, -77.6]], Z + 0.3, 1.1, '#545454');
   const clip = [[-45, -70], [-45, -80.5]].concat(arc(-41.4, -80.5, 3.6, PI, TAU, 12), [[-37.8, -66]], arc(-40.4, -66, 2.6, 0, PI, 10), [[-43, -78]], arc(-41.4, -78, 1.6, PI, TAU, 8), [[-39.8, -69]]);
-  top.ribbon(clip, Z + 1.4, 0.95, '#64748b');
+  top.ribbon(clip, Z + 1.4, 0.95, '#727272');
 
   /* ---------- a sticky note ---------- */
   const note = S.part(-17.4);
-  note.prism([[-39, 36], [-17, 38], [-18.6, 55], [-24, 59.6], [-40.4, 58]], 42, 43.4, { fill: '#fed7aa' });
-  note.patch([[-18.6, 55], [-24, 59.6], [-24.2, 54.4]], 43.65, '#fdba74');
+  note.prism([[-39, 36], [-17, 38], [-18.6, 55], [-24, 59.6], [-40.4, 58]], 42, 43.4, { fill: '#dcdcdc' });
+  note.patch([[-18.6, 55], [-24, 59.6], [-24.2, 54.4]], 43.65, '#c3c3c3');
   note.line([[-18.6, 55, 43.8], [-24.2, 54.4, 43.8], [-24, 59.6, 43.8]]);
   note.text('TO CITE', [-36.6, 43.4, 43.7], 3.4, { weight: 0.55 });
-  [47.4, 50.8, 54.2].forEach((y, i) => words(note, -37, i === 2 ? -28 : -21, y, 43.7, '#7c5c3b'));
-  note.prism(oval(-28, 37.4, 2.4, 2.4, 20), 43.4, 46, { bevel: 0.7, fill: '#ef4444' });
+  [47.4, 50.8, 54.2].forEach((y, i) => words(note, -37, i === 2 ? -28 : -21, y, 43.7, '#606060'));
+  note.prism(oval(-28, 37.4, 2.4, 2.4, 20), 43.4, 46, { bevel: 0.7, fill: '#686868' });
 
   /* ---------- a magnifying glass ---------- */
   const mag = S.part(-17);
   const mx = -74, my = 53, mzz = 49;
-  mag.patch(oval(mx, my, 12.6, 12.6, 48), mzz, '#bfdbfe', 0.34);
-  mag.ring([mx, my, mzz], 13.6, 1.9, { fill: '#e5e7eb' });
+  mag.patch(oval(mx, my, 12.6, 12.6, 48), mzz, '#d8d8d8', 0.34);
+  mag.ring([mx, my, mzz], 13.6, 1.9, { fill: '#e7e7e7' });
   mag.line(at(oval(mx, my, 13.6, 13.6, 56), mzz + 2.1), GUIDE, true);
   mag.ribbon(arc(mx, my, 9.4, PI * 1.08, PI * 1.45, 12), mzz + 0.4, 1.3, WHITE);
   mag.path(arc(mx, my, 9.4, PI * 1.52, PI * 1.62, 6), mzz + 0.4, WHITE);
   const hA = [mx + 10.2, my + 10.2, mzz], hB = [mx + 28.6, my + 28.6, mzz];
-  mag.tube(hA, hB, [[0, 2.2], [0.14, 2.2], [0.15, 3], [0.22, 3]], { segments: 20, fill: '#e5e7eb' });
-  const hf = mag.tube(hA, hB, [[0.22, 3.2], [0.3, 3.6], [0.9, 3.2], [0.96, 3.5], [1, 2.4]], { segments: 22, fill: '#374151' });
-  for (let i = 0; i < 9; i++) { const s = 0.38 + i * 0.055, pts = []; for (let j = 0; j <= 14; j++) pts.push(hf.point(s, PI * j / 14, 3.68 - (s - 0.3) * 0.62)); mag.line(pts, '#9ca3af'); }
+  mag.tube(hA, hB, [[0, 2.2], [0.14, 2.2], [0.15, 3], [0.22, 3]], { segments: 20, fill: '#e7e7e7' });
+  const hf = mag.tube(hA, hB, [[0.22, 3.2], [0.3, 3.6], [0.9, 3.2], [0.96, 3.5], [1, 2.4]], { segments: 22, fill: '#404040' });
+  for (let i = 0; i < 9; i++) { const s = 0.38 + i * 0.055, pts = []; for (let j = 0; j <= 14; j++) pts.push(hf.point(s, PI * j / 14, 3.68 - (s - 0.3) * 0.62)); mag.line(pts, '#a2a2a2'); }
 
   /* ---------- a pen ---------- */
   const pen = S.part();
   const pa = [-6, -76, 4], pb = [-8.4, 18, 4];
-  pen.tube(pa, pb, [[0, 1.6], [0.012, 2.2], [0.05, 2.2]], { segments: 18, fill: '#e5e7eb' });
+  pen.tube(pa, pb, [[0, 1.6], [0.012, 2.2], [0.05, 2.2]], { segments: 18, fill: '#e7e7e7' });
   const body = pen.tube(pa, pb, [[0.05, 3.1], [0.06, 3.4], [0.62, 3.4]], { segments: 22 });
-  const grip = pen.tube(pa, pb, [[0.62, 3.6], [0.84, 3.4]], { segments: 22, fill: '#374151' });
-  pen.tube(pa, pb, [[0.84, 3.2], [0.945, 1.35]], { segments: 22, fill: '#e5e7eb' });
-  pen.tube(pa, pb, [[0.945, 0.8], [0.985, 0.7], [1, 0.18]], { segments: 14, fill: '#374151' });
+  const grip = pen.tube(pa, pb, [[0.62, 3.6], [0.84, 3.4]], { segments: 22, fill: '#404040' });
+  pen.tube(pa, pb, [[0.84, 3.2], [0.945, 1.35]], { segments: 22, fill: '#e7e7e7' });
+  pen.tube(pa, pb, [[0.945, 0.8], [0.985, 0.7], [1, 0.18]], { segments: 14, fill: '#404040' });
   const hoop = (f, s, r, color = INK) => { const pts = []; for (let i = 0; i < 24; i++) pts.push(f.point(s, TAU * i / 24, r)); pen.line(pts, color, true); };
-  for (let i = 0; i < 12; i++) hoop(grip, 0.64 + i * 0.016, 3.72 - i * 0.018, '#9ca3af');
+  for (let i = 0; i < 12; i++) hoop(grip, 0.64 + i * 0.016, 3.72 - i * 0.018, '#a2a2a2');
   hoop(body, 0.33, 3.5); hoop(body, 0.35, 3.5);
-  pen.prism([[-8, -70], [-5, -70], [-5.8, -42], [-7.4, -40.6], [-8.9, -42]], 8, 9.6, { bevel: 0.5, fill: '#f97316' });
+  pen.prism([[-8, -70], [-5, -70], [-5.8, -42], [-7.4, -40.6], [-8.9, -42]], 8, 9.6, { bevel: 0.5, fill: '#000000' });
   pen.text('NOTES', [...[-5.2, -28], 7.7], 2.5, { R: [-0.026, 1, 0], U: [1, 0.026, 0], color: SOFT });
 
   /* ---------- an EEG recording: a head with its electrodes, and the traces from them ---------- */
@@ -748,7 +748,7 @@ function research() {
   /* electrodes, named by the 10-20 system: across and down the head, from -1 to 1 */
   const sites = [[-0.3, -0.92], [0.3, -0.92], [-0.77, -0.57], [-0.4, -0.5], [0, -0.48], [0.4, -0.5], [0.77, -0.57], [-0.95, 0], [-0.48, 0], [0, 0], [0.48, 0], [0.95, 0], [-0.77, 0.57], [-0.4, 0.5], [0, 0.48], [0.4, 0.5], [0.77, 0.57], [-0.3, 0.92], [0.3, 0.92]];
   const active = [4, 8, 15, 17];
-  active.forEach((i) => disc(eeg, hx + sites[i][0] * 16, hy + sites[i][1] * 16, 4.4, 3.08, '#fed7aa'));
+  active.forEach((i) => disc(eeg, hx + sites[i][0] * 16, hy + sites[i][1] * 16, 4.4, 3.08, '#dcdcdc'));
   /* once lifted the cap rises into the shape of a head */
   const cap = S.grower(3, 0.04);
   const dome = (u, v) => [hx + u * 16, hy + v * 16, 5 + 17 * Math.sqrt(Math.max(0, 1 - (u * u + v * v) * 0.92))];
@@ -783,7 +783,7 @@ function research() {
     net.line([back(1.5), to, back(-1.5)], color);
   });
   nodes.forEach(([x, y, z, r], i) => {
-    net.prism(oval(x, y, r, r, 40), z - 1.8, z + 1.8, { bevel: 0.6, fill: i === 0 ? ORANGE : i % 2 ? '#ffedd5' : WHITE });
+    net.prism(oval(x, y, r, r, 40), z - 1.8, z + 1.8, { bevel: 0.6, fill: i === 0 ? ORANGE : i % 2 ? '#efefef' : WHITE });
     circle(net, x, y, r * 0.55, z + 2.1, i === 0 ? WHITE : SOFT);
     net.dash([x, y, 0], [x, y, z - 2], GUIDE, 2, 2.8);
   });

@@ -32,25 +32,25 @@
     '.ww{position:relative;max-width:64rem;margin:96px auto 0;padding:0 16px}' +
     '.ww-head{padding:0 24px 28px;overflow:hidden}' +
     '.ww-head .line{position:relative}' +
-    '.ww-head .line:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #d1d5db}' +
-    '.ww-head h2{position:relative;display:flex;align-items:baseline;justify-content:center;gap:8px;margin:0;font-weight:300;font-size:clamp(24px,3vw,30px);color:#000}' +
-    '.ww-head h2>span{position:relative;background:#fff;white-space:nowrap}' +
+    '.ww-head .line:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #d5d5d5}' +
+    '.ww-head h2{position:relative;display:flex;align-items:baseline;justify-content:center;gap:8px;margin:0;font-weight:300;font-size:clamp(24px,3vw,30px);color:#000000}' +
+    '.ww-head h2>span{position:relative;background:#ffffff;white-space:nowrap}' +
     '.ww-head h2>span:first-child{padding-right:12px}.ww-head h2>span:last-child{padding-left:12px}' +
-    '.ww-cap{margin:-8px 0 26px;text-align:center;font-family:FunnelDisplay,sans-serif;font-size:12px;color:#9ca3af}' +
-    '.ww-box{position:relative;border:1px solid #e5e7eb;overflow:hidden;background:transparent}' +
-    '.ww-plus{position:absolute;z-index:5;font-family:monospace;font-size:13px;line-height:1;color:#9ca3af;pointer-events:none;user-select:none}' +
-    '.ww-mask{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}' +
+    '.ww-cap{margin:-8px 0 26px;text-align:center;font-family:DMSans,sans-serif;font-size:12px;color:#a2a2a2}' +
+    '.ww-box{position:relative;border:1px solid #e7e7e7;overflow:hidden;background:transparent}' +
+    '.ww-plus{position:absolute;z-index:5;font-family:monospace;font-size:13px;line-height:1;color:#a2a2a2;pointer-events:none;user-select:none}' +
+    '.ww-mask{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000000 9%,#000000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000000 9%,#000000 91%,transparent)}' +
     '.ww-mask::-webkit-scrollbar{display:none}' +
     '.ww-mask.is-drag{cursor:grabbing;user-select:none;-webkit-user-select:none}' +
-    '.ww-mask:focus-visible{outline:2px solid #3b82f6;outline-offset:-2px}' +
+    '.ww-mask:focus-visible{outline:2px solid #7b7b7b;outline-offset:-2px}' +
     '.ww-track{display:flex;width:max-content}' +
-    '.ww-item{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:240px;height:156px;border-right:1px solid #f0f1f3;text-decoration:none;color:inherit}' +
+    '.ww-item{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:240px;height:156px;border-right:1px solid #f1f1f1;text-decoration:none;color:inherit}' +
     '.ww-item img{display:block;height:72px;width:auto;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}' +
-    '.ww-item .mark{height:84px;display:flex;align-items:center;justify-content:center;max-width:190px;text-align:center;font-family:HBSerif,serif;font-size:28px;line-height:1.1;color:#374151;transition:color .45s,transform .45s cubic-bezier(.2,.7,.2,1)}' +
-    '.ww-item small{font-family:FunnelDisplay,sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6b7280;transition:color .45s;text-align:center;padding:0 10px}' +
+    '.ww-item .mark{height:84px;display:flex;align-items:center;justify-content:center;max-width:190px;text-align:center;font-family:Fraunces,serif;font-size:28px;line-height:1.1;color:#404040;transition:color .45s,transform .45s cubic-bezier(.2,.7,.2,1)}' +
+    '.ww-item small{font-family:DMSans,sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#727272;transition:color .45s;text-align:center;padding:0 10px}' +
     '.ww-item:hover img{transform:scale(1.08)}' +
-    '.ww-item:hover .mark{color:#111827;transform:scale(1.06)}' +
-    '.ww-item:hover small{color:#111827}' +
+    '.ww-item:hover .mark{color:#181818;transform:scale(1.06)}' +
+    '.ww-item:hover small{color:#181818}' +
     /* dark mode inverts the whole page, so each logo is turned back to its true colours. There is no tile behind it:
        logos with dark lettering have a second picture made for dark backgrounds */
     '.ww-item img.ww-dk{display:none}' +
@@ -100,7 +100,7 @@
   /* the heading: each word starts with a larger capital */
   var HEADING = ['In', 'Association', 'With'];
   function word(w) {
-    return '<span><span style="font-family:HBSerif, sans-serif;font-size:1.5em">' + esc(w.charAt(0)) + '</span><span style="font-family:HBSerif, sans-serif">' + esc(w.slice(1)) + '</span></span>';
+    return '<span><span style="font-family:Fraunces, sans-serif;font-size:1.5em">' + esc(w.charAt(0)) + '</span><span style="font-family:Fraunces, sans-serif">' + esc(w.slice(1)) + '</span></span>';
   }
 
   function build() {

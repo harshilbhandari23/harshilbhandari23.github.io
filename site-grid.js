@@ -59,14 +59,14 @@
       g.stroke();
     };
     g.clearRect(0, 0, w, h);
-    lines('rgba(17,24,39,.02)');
+    lines('rgba(24,24,24,.02)');
     if (on > 0.01) {
       const lit = g.createRadialGradient(px, py, 0, px, py, REACH * 1.4);
-      lit.addColorStop(0, `rgba(17,24,39,${0.035 * on})`);
-      lit.addColorStop(1, 'rgba(17,24,39,0)');
+      lit.addColorStop(0, `rgba(24,24,24,${0.035 * on})`);
+      lit.addColorStop(1, 'rgba(24,24,24,0)');
       lines(lit);
     }
-    g.fillStyle = '#111827';
+    g.fillStyle = '#181818';
     for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
       const x = X(i), y = Y(j), lit = on > 0.01 ? on * Math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * REACH * REACH / 2.2)) : 0;
       const marked = pick(i, j);

@@ -9,7 +9,7 @@
 import {
   Float32BufferAttribute, BufferGeometry, PerspectiveCamera, Points, Scene, ShaderMaterial, Vector3, WebGLRenderer
 } from '/vendor/three.module.min.js';
-import { buildNikon } from '/camera-model.js?v=57fc19d20f';
+import { buildNikon } from '/camera-model.js?v=mono1';
 
 const canvas = document.getElementById('camera-3d');
 if (canvas) start();
@@ -320,7 +320,7 @@ function start() {
     /* the stage is see-through, so any page that still moves under it (a flick coasting on) would show round the camera:
        a plain sheet behind it, under the menu bar, hides the page until the photographs are ready */
     const sheet = document.createElement('div');
-    sheet.style.cssText = 'position:fixed;inset:0;z-index:10001;background:#fff;pointer-events:none';
+    sheet.style.cssText = 'position:fixed;inset:0;z-index:10001;background:#ffffff;pointer-events:none';
     document.body.appendChild(sheet);
     rootEl.style.touchAction = 'none';
     if (matchMedia('(pointer:coarse)').matches) rootEl.style.overflow = 'hidden';

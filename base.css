@@ -1,12 +1,16 @@
+@font-face{font-family:Fraunces;src:url(/fonts/type/fraunces-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fonts/type/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:DMSans;src:url(/fonts/type/dm-sans-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:DMSans;src:url(/fonts/type/dm-sans-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 /* Base styles for every page: fonts, a small reset and the homepage. */
-@font-face{font-family:HBSerif;src:url(/fonts/hb-serif/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:HBSerif;src:url(/fonts/hb-serif/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:HBSerif;src:url(/fonts/hb-serif/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300 400;font-style:italic;font-display:swap}
-@font-face{font-family:FunnelDisplay;src:url(/fonts/FunnelDisplay/FunnelDisplay-Light.ttf) format("truetype");font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:FunnelDisplay;src:url(/fonts/FunnelDisplay/FunnelDisplay-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
-*,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}
+
+
+
+
+
+*,::before,::after{box-sizing:border-box;border:0 solid #e7e7e7}
 html{-webkit-text-size-adjust:100%;tab-size:4}
-body{margin:0;background:#fff;color:#111827;font-family:FunnelDisplay,ui-sans-serif,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#ffffff;color:#181818;font-family:DMSans,ui-sans-serif,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,dl,dd,figure,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 img,svg,video,canvas,iframe{display:block;max-width:100%}img,video{height:auto}
 a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}
@@ -14,24 +18,24 @@ button{background:none;padding:0;cursor:pointer}
 /* homepage */
 .ph-hero{padding:72px 40px 64px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .ph-hero img{width:44px;height:58px;margin-bottom:28px}
-.ph-name{font-family:HBSerif,serif;font-weight:300;font-size:clamp(46px,9vw,104px);line-height:1;letter-spacing:-.03em;color:#000}
-.ph-name i{font-style:italic;font-size:1.25em;margin-right:.02em}
-.ph-role{margin-top:18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9ca3af}
-.ph-intro{max-width:34rem;margin-top:22px;font-size:15px;line-height:1.7;color:#6b7280}
+.ph-name{font-family:Fraunces,serif;font-weight:300;font-size:clamp(46px,9vw,104px);line-height:1;letter-spacing:-.03em;color:#000000}
+.ph-name i{font-style:normal;font-size:1em;margin-right:.02em}
+.ph-role{margin-top:18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a2a2a2}
+.ph-intro{max-width:34rem;margin-top:22px;font-size:15px;line-height:1.7;color:#727272}
 .ph-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:30px}
 .ph-cta .ph-copy{margin-top:0}
-.ph-copy{display:inline-flex;align-items:center;gap:14px;margin-top:30px;border:1px solid #111827;background:#fff;padding:9px 10px 9px 18px;font-size:12px;color:#111827;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.ph-copy:hover{background:#111827;color:#fff}.ph-copy b{font-weight:400;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9ca3af;min-width:44px;text-align:right;transition:color .2s}.ph-copy:hover b{color:#d1d5db}
-.pw-head{margin:72px auto 28px;max-width:64rem;padding:0 24px;font-family:HBSerif,serif;font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;color:#000;text-align:center}
+.ph-copy{display:inline-flex;align-items:center;gap:14px;margin-top:30px;border:1px solid #181818;background:#ffffff;padding:9px 10px 9px 18px;font-size:12px;color:#181818;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ph-copy:hover{background:#181818;color:#ffffff}.ph-copy b{font-weight:400;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a2a2a2;min-width:44px;text-align:right;transition:color .2s}.ph-copy:hover b{color:#d5d5d5}
+.pw-head{margin:72px auto 28px;max-width:64rem;padding:0 24px;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;color:#000000;text-align:center}
 .ph-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
-.ph-actions a{display:inline-flex;align-items:center;gap:8px;border:1px solid #111827;padding:9px 18px;font-size:12px;color:#111827;transition:background .2s,color .2s}
-.ph-actions a:hover{background:#111827;color:#fff}
-.ph-actions a.alt{border-color:#e5e7eb;color:#6b7280}.ph-actions a.alt:hover{background:#f3f4f6;color:#111827}
+.ph-actions a{display:inline-flex;align-items:center;gap:8px;border:1px solid #181818;padding:9px 18px;font-size:12px;color:#181818;transition:background .2s,color .2s}
+.ph-actions a:hover{background:#181818;color:#ffffff}
+.ph-actions a.alt{border-color:#e7e7e7;color:#727272}.ph-actions a.alt:hover{background:#f4f4f4;color:#181818}
 /* footer */
 .pf{max-width:64rem;margin:24px auto 0;padding:0 24px}
-.pf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding:14px 64px 14px 0;border-top:1px solid #f3f4f6;font-size:12px}
-.pf-id{display:flex;align-items:center;gap:12px;color:#9ca3af}.pf-id img{width:15px;height:20px;opacity:.4}
-.pf-bar nav{display:flex;flex-wrap:wrap;gap:6px 18px;color:#6b7280}.pf-bar a{transition:color .2s}.pf-bar a:hover{color:#000}
+.pf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding:14px 64px 14px 0;border-top:1px solid #f4f4f4;font-size:12px}
+.pf-id{display:flex;align-items:center;gap:12px;color:#a2a2a2}.pf-id img{width:15px;height:20px;opacity:.4}
+.pf-bar nav{display:flex;flex-wrap:wrap;gap:6px 18px;color:#727272}.pf-bar a{transition:color .2s}.pf-bar a:hover{color:#000000}
 @media (max-width:640px){.ph-hero{padding:56px 20px 48px}.pf-bar{justify-content:center;text-align:center;padding:12px 44px}.pf-bar nav{justify-content:center}}
 /* ---------- wide layout, every page ----------
    Sections run the width of the screen with the same side margins (--gut; --gut-l on the left). "html body" lets these win over
@@ -42,8 +46,8 @@ html{--gut:36px;--gut-l:var(--gut)}
 html body .cs-wrap{padding:0 var(--gut) 0 var(--gut-l)}
 /* the background grid (site-grid.js) shows only beside the boxes: the wide wrappers are see-through, the boxes white */
 html body .cs-wrap,html body .wi{background:transparent}
-html body .cs,html body .cs-more,html body .wi-frame{background:#fff}
-html body .ww{background:linear-gradient(#fff,#fff) center/calc(100% - 2 * var(--gut)) 100% no-repeat}   /* full-width strip: white only over its content */
+html body .cs,html body .cs-more,html body .wi-frame{background:#ffffff}
+html body .ww{background:linear-gradient(#ffffff,#ffffff) center/calc(100% - 2 * var(--gut)) 100% no-repeat}   /* full-width strip: white only over its content */
 html body .cs-wrap .cs{max-width:none}
 html body .cs-cta,html body .cs-more{max-width:none;margin-left:var(--gut-l);margin-right:var(--gut)}
 html body .pw-head{max-width:none}
@@ -77,7 +81,7 @@ html[data-cat] .pf-id img{opacity:.8}
    Where there is not room beside the text, the logo sits level with the name and the text starts below both */
 html{--mark-h:clamp(124px,11.5vw,184px)}
 @media (max-width:767px){html{--mark-h:88px}}
-html body .cs-page-title{display:flex;align-items:center;min-height:var(--mark-h);margin:0 0 22px;padding-right:calc(var(--mark-h) * .76 + 28px);font-family:HBSerif,serif;font-weight:300;font-size:clamp(36px,4.6vw,62px);line-height:1.1;letter-spacing:-.025em;color:#171717}
+html body .cs-page-title{display:flex;align-items:center;min-height:var(--mark-h);margin:0 0 22px;padding-right:calc(var(--mark-h) * .76 + 28px);font-family:Fraunces,serif;font-weight:300;font-size:clamp(36px,4.6vw,62px);line-height:1.1;letter-spacing:-.025em;color:#171717}
 html body .cs-page-mark{position:absolute;top:40px;right:48px;z-index:1;width:auto;height:var(--mark-h)}
 /* project pages: the name sits above Field, Tools, Year and Team, in the same section */
 html body .cs-meta>.cs-page-title{grid-column:1/-1;margin:0;padding:24px calc(var(--mark-h) * .76 + 72px) 8px 32px;min-height:calc(var(--mark-h) + 48px)}
@@ -98,13 +102,13 @@ html body .cs-meta>.cs-page-title{padding:28px calc(var(--mark-h) * .76 + 36px) 
 
 /* project pages with several works: each painting has a label row, then its photographs together in rows of one height */
 .cs-grp{scroll-margin-top:76px}
-.cs-pt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 24px;padding:28px 40px 24px;background:#fff}
+.cs-pt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 24px;padding:28px 40px 24px;background:#ffffff}
 .cs-pt .cs-kicker{grid-column:1/-1;margin:0 0 10px}
-.cs-pt h3{margin:0;font-family:HBSerif,serif;font-weight:300;font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.015em;color:#000}
-.cs-pmeta{margin:0;font-family:FunnelDisplay,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9ca3af;text-align:right}
-.cs-set{display:flex;justify-content:center;background:#fff}
-.cs-line{display:flex;gap:1px;width:100%;background:var(--line,#e5e7eb)}
-.cs-line figure{margin:0;min-width:0;overflow:hidden;background:#fff}
+.cs-pt h3{margin:0;font-family:Fraunces,serif;font-weight:300;font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.015em;color:#000000}
+.cs-pmeta{margin:0;font-family:DMSans,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a2a2a2;text-align:right}
+.cs-set{display:flex;justify-content:center;background:#ffffff}
+.cs-line{display:flex;gap:1px;width:100%;background:var(--line,#e7e7e7)}
+.cs-line figure{margin:0;min-width:0;overflow:hidden;background:#ffffff}
 .cs-line img{display:block;width:100%;height:auto}
 @media (max-width:767px){
 .cs-pt{padding:22px 20px 20px;grid-template-columns:minmax(0,1fr)}
@@ -116,9 +120,9 @@ html body .cs-meta>.cs-page-title{padding:28px calc(var(--mark-h) * .76 + 36px) 
 /* a painting made of several photographs stacked into one picture, and a grid where every picture carries its own label */
 .cs-line.cs-col{flex-direction:column;gap:0}
 .cs-line.cs-col figure{flex:none!important}
-.cs-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));background:#fff}
-.cs-tile{position:relative;margin:0;min-width:0;background:#fff}
-.cs-tile:after{content:"";position:absolute;inset:0;border-right:1px solid var(--line,#e5e7eb);border-bottom:1px solid var(--line,#e5e7eb);pointer-events:none}
+.cs-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));background:#ffffff}
+.cs-tile{position:relative;margin:0;min-width:0;background:#ffffff}
+.cs-tile:after{content:"";position:absolute;inset:0;border-right:1px solid var(--line,#e7e7e7);border-bottom:1px solid var(--line,#e7e7e7);pointer-events:none}
 .cs-tile img{display:block;width:100%;height:auto}
-.cs-tile figcaption{display:flex;align-items:baseline;gap:12px;padding:14px 20px 16px;font-family:HBSerif,serif;font-weight:300;font-size:20px;line-height:1.2;color:#000}
-.cs-tile figcaption span{font-family:FunnelDisplay,sans-serif;font-size:10px;letter-spacing:.1em;color:#9ca3af}
+.cs-tile figcaption{display:flex;align-items:baseline;gap:12px;padding:14px 20px 16px;font-family:Fraunces,serif;font-weight:300;font-size:20px;line-height:1.2;color:#000000}
+.cs-tile figcaption span{font-family:DMSans,sans-serif;font-size:10px;letter-spacing:.1em;color:#a2a2a2}

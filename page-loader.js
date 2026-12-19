@@ -11,7 +11,12 @@
   var root = document.documentElement;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
 
-  var TIME = { start: 80, hold: 800, scrambleIn: 420, scrambleOut: 200, open: 750, close: 720, maxWait: 1600, safety: 6000 };
+  // Keep the signature intro on first arrival only.
+  try {
+    if (sessionStorage.getItem('portfolio-intro') || location.hash) return;
+    sessionStorage.setItem('portfolio-intro','1');
+  } catch (_) {}
+  var TIME = { start: 20, hold: 350, scrambleIn: 260, scrambleOut: 110, open: 420, close: 220, maxWait: 750, safety: 6000 };
   /* Every screen gets the same loader. The one exception is a browser that cannot animate registered custom
      properties (iOS before 16.4, mostly): it would snap the circle open instead of animating it, so it gets a plain
      fade instead. This is decided by what the browser can do, not by what device it is. */
@@ -54,17 +59,17 @@
        the real height and sets --hbh in pixels; these are only the starting values */
     'html{--hbh:100vh}@supports (height:1dvh){html{--hbh:100dvh}}' +
     /* colours. Dark mode inverts the whole page, so these are the inverse of what shows */
-    'html{--hbb:#000;--hbf:#f6f6f6;--hbl:255,255,255}' +
-    'html[data-theme="dark"]{--hbb:#e8e8ec;--hbf:#111827;--hbl:0,0,0}' +
+    'html{--hbb:#000000;--hbf:#f6f6f6;--hbl:255,255,255}' +
+    'html[data-theme="dark"]{--hbb:#e8e8e8;--hbf:#181818;--hbl:0,0,0}' +
     /* the black screen, with a circular hole of radius --hbr */
     'html[data-hb]::before{content:"";position:fixed;inset:0;z-index:100000;pointer-events:none;background:var(--hbb);--hbr:0px;' +
-      '-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--hbr),#000 calc(var(--hbr) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--hbr),#000 calc(var(--hbr) + 1px));' +
+      '-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--hbr),#000000 calc(var(--hbr) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--hbr),#000000 calc(var(--hbr) + 1px));' +
       'transition:--hbr ' + TIME.close + 'ms ' + EASE_IRIS + '}' +
     'html[data-hb="start"]::before{--hbr:72vmax;transition:none}' +
     'html[data-hb="open"]::before{--hbr:72vmax;transition:--hbr ' + TIME.open + 'ms ' + EASE_IRIS + '}' +
     /* the dot, the lines and the name */
     'html[data-hb]::after{content:attr(data-hb-label);position:fixed;inset:0;z-index:100001;pointer-events:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding-left:22px;' +
-      'color:var(--hbf);font:400 var(--hbfs,13px)/1 FunnelDisplay,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;background:' + LAYERS + ';' +
+      'color:var(--hbf);font:400 var(--hbfs,13px)/1 DMSans,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;background:' + LAYERS + ';' +
       '--v1:12.5vw;--v2:25vw;--v3:75vw;--v4:87.5vw;--h1:calc(var(--hbh) * .125);--h2:calc(var(--hbh) * .875);--hba:0;--hbp:0;--hbd:calc(50vw - 4px);' +
       'transition:--v1 .7s ' + EASE_LINES + ' .1s,--v2 .7s ' + EASE_LINES + ',--v3 .7s ' + EASE_LINES + ',--v4 .7s ' + EASE_LINES + ' .1s,--h1 .7s ' + EASE_LINES + ',--h2 .7s ' + EASE_LINES + ',--hba .4s ease,--hbp .4s ease,--hbd .55s cubic-bezier(.2,.7,.2,1)}' +
     'html[data-hb="label"]::after{--v1:max(8px,calc(50vw - var(--hbw)/2 - 66px));--v2:calc(50vw - var(--hbw)/2);--v3:calc(50vw + var(--hbw)/2);--v4:min(calc(100vw - 8px),calc(50vw + var(--hbw)/2 + 66px));--h1:calc(var(--hbh) / 2 - 29px);--h2:calc(var(--hbh) / 2 + 29px);--hba:.16;--hbp:.55;--hbd:calc(50vw - var(--hbw)/2 + 24px)}' +
@@ -117,7 +122,7 @@
     var pad = 26, dot = 22, width = text.length * fs * 0.77;
     try {
       var c = document.createElement('canvas').getContext('2d');
-      c.font = '400 ' + fs + 'px FunnelDisplay,sans-serif';
+      c.font = '400 ' + fs + 'px DMSans,sans-serif';
       width = c.measureText(text.toUpperCase()).width + text.length * fs * 0.12;
     } catch (e) {}
     return Math.ceil(width + dot + pad * 2);
@@ -186,7 +191,7 @@
   }
   setTimeout(function () {
     /* give the label font up to 300ms to arrive; measuring with a stand-in font would misplace the lines */
-    var fontReady = (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('400 13px FunnelDisplay'), new Promise(function (r) { setTimeout(r, 300); })]) : Promise.resolve();
+    var fontReady = (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('400 13px DMSans'), new Promise(function (r) { setTimeout(r, 300); })]) : Promise.resolve();
     fontReady.then(begin, begin);
   }, TIME.start);
 

@@ -23,7 +23,7 @@
     });
   }
   var logo = fetch('/images/mine/hb-filled.svg').then(function (r) { return r.text(); }).then(function (svg) {
-    return load('data:image/svg+xml,' + encodeURIComponent(svg.replace('<svg ', '<svg fill="#fff" ')));
+    return load('data:image/svg+xml,' + encodeURIComponent(svg.replace('<svg ', '<svg fill="#ffffff" ')));
   });
 
   /* the logo repeated over crossing lines, on a copy no larger than 1200px */

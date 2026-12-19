@@ -4,8 +4,7 @@
    stays flat and its outline stays still. The black behaves like a liquid inside the logo's pieces, as if they were
    tubes: at each change it drains out of the parts that turn grey, pulling back towards where it is needed next, and
    runs into the parts that turn black from the nearest black, splitting to go both ways round a ring and joining up
-   on the far side. It never shows outside the pieces. It changes by itself every few seconds; a click or tap moves it
-   on at once, and the word under it ("Explore …") changes with it; on hover the logo grows a little (in index.html's CSS). While changing into Design the logo turns a
+   on the far side. It never shows outside the pieces. It changes by itself every few seconds; a click or tap opens the displayed section, and the word under it ("Explore …") changes with it; on hover the logo grows a little (in index.html's CSS). While changing into Design the logo turns a
    quarter turn, so its black arch reads as a D, and while changing into Research it flips over; both turn back
    for the version after.
 
@@ -18,8 +17,8 @@ import {
 
 const LOGOS = ['hb', 'hb-design', 'hb-fine-arts', 'hb-photography', 'hb-research'];
 const WORDS = ['All Work', 'Design', 'Fine Arts', 'Photography', 'Research'];   /* under the logo, after "Explore" */
-const HOLD = 2.4, CHANGE = 4.2;     /* seconds each version rests, and how long the liquid takes to move into the next */
-const TW = 600, TH = 760, LW = 420; /* each version is drawn LW wide in the middle of a TW x TH picture */
+const HOLD = 2.4, CHANGE = 3.5;     /* seconds each version rests, and how long the liquid takes to move into the next */
+const TW = 1200, TH = 1520, LW = 840; /* each version is drawn LW wide in the middle of a TW x TH picture */
 const GW = 150, GH = 190;           /* the coarser grid the liquid's paths are worked out on */
 const FILL = 1.18;                  /* the picture's height against the box's, so the logo itself fills 86% of it */
 /* how each version is turned: Design a quarter turn clockwise, so its black arch stands up as a D; Research flipped */
@@ -179,7 +178,9 @@ function paths(a, b) {
     data[o] = p >= 0 && maxGo[p] ? Math.min(255, (toB[i] / maxGo[p]) * 255) : 255;
     data[o + 1] = p >= 0 && maxCome[p] ? Math.min(255, (fromA[i] / maxCome[p]) * 255) : 255;
     data[o + 2] = p >= 0 ? Math.min(255, (wall[i] / maxWall[p]) * 255) : 0;
-    data[o + 3] = 255;
+    // Interpolate travel distances only within the silhouette.
+    if (p < 0) data[o] = data[o + 1] = 0;
+    data[o + 3] = p < 0 ? 0 : 255;
   }
   const t = new DataTexture(data, GW, GH, RGBAFormat);
   t.magFilter = t.minFilter = LinearFilter;
@@ -189,14 +190,15 @@ function paths(a, b) {
 
 const vertex = /* glsl */`
   uniform vec2 uFit;
-  uniform float uTurn, uFlip;
+  uniform float uTurn, uFlip, uScale;
   varying vec2 vUv;
   void main() {
     vUv = uv;
     vec2 p = position.xy * vec2(${(TW / TH).toFixed(5)}, 1.0);   /* the picture, 1 high, centred */
-    p.x *= uFlip;
+    float depth = p.x * sin(uFlip);
+    p.x *= cos(uFlip);
     p = mat2(cos(uTurn), sin(uTurn), -sin(uTurn), cos(uTurn)) * p;
-    gl_Position = vec4(p * uFit, 0.0, 1.0);
+    gl_Position = vec4(p * uFit * uScale, 0.0, 1.0 + depth * 0.42);
   }`;
 
 const fragment = /* glsl */`
@@ -205,7 +207,7 @@ const fragment = /* glsl */`
   varying vec2 vUv;
 
   /* how black a point is: the pictures hold black and grey (#c4c4c4) with their alpha multiplied in */
-  float ink(vec4 c) { return smoothstep(0.35, 0.65, c.a - c.r / 0.7686); }
+  float ink(vec4 c) { return step(0.001,c.a) * smoothstep(0.35, 0.65, 1.0 - c.r / max(c.a * 0.7686, 0.001)); }
   float smootherstep(float a, float b, float x) { x = clamp((x - a) / (b - a), 0.0, 1.0); return x * x * x * (x * (x * 6.0 - 15.0) + 10.0); }
 
   void main() {
@@ -213,23 +215,23 @@ const fragment = /* glsl */`
 
     vec4 ca = texture2D(uA, uv), cb = texture2D(uB, uv);
     float a = ink(ca), b = ink(cb);
-    vec3 path = texture2D(uPath, uv).rgb;
+    vec4 field = texture2D(uPath, uv);
+    vec3 path = field.rgb / max(field.a, 0.001);
 
     /* like liquid in a tube, the front leads in the middle and drags at the walls */
     float drag = 0.07 * (1.0 - path.b * (2.0 - path.b));
     /* the leaving black pulls back first, the arriving black runs in a little later; both speed up and settle */
-    float go = mix(1.15, -0.15, smootherstep(0.0, 0.8, uP));
-    float come = mix(-0.15, 1.15, smootherstep(0.2, 1.0, uP));
+    float go = mix(1.15, -0.15, smootherstep(0.0, 0.86, uP));
+    float come = mix(-0.15, 1.15, smootherstep(0.14, 1.0, uP));
     float lv = go - (path.r + 0.07 - drag),   /* leaving runs the other way, so its middle leads the other way too */
           av = come - (path.g + drag);
     float stays = a * b;
-    float leaving = a * (1.0 - b) * smoothstep(-1.0, 1.0, lv / max(fwidth(lv), 0.002));
-    float arriving = b * (1.0 - a) * smoothstep(-1.0, 1.0, av / max(fwidth(av), 0.002));
+    float leaving = a * (1.0 - b) * smoothstep(-1.0, 1.0, lv / max(fwidth(lv), 0.011));
+    float arriving = b * (1.0 - a) * smoothstep(-1.0, 1.0, av / max(fwidth(av), 0.011));
     float k = max(stays, max(leaving, arriving));
 
     /* only inside the pieces, which themselves stay where they are */
-    float shape = max(ca.a * (1.0 - smoothstep(0.4, 0.6, uP)), cb.a * smoothstep(0.4, 0.6, uP));
-    shape = max(shape, max(a, b) * k);
+    float shape = mix(ca.a, cb.a, smootherstep(0.18, 0.82, uP));
     vec3 rgb = mix(vec3(0.7686), vec3(0.0), k);
     gl_FragColor = vec4(rgb * shape, shape);
   }`;
@@ -246,7 +248,7 @@ async function start() {
     vertexShader: vertex, fragmentShader: fragment,
     uniforms: {
       uA: { value: vs[0].tex }, uB: { value: vs[1].tex }, uPath: { value: ready(0) }, uP: { value: 0 },
-      uFit: { value: fit }, uTurn: { value: 0 }, uFlip: { value: 1 }
+      uScale: { value: 1 }, uFit: { value: fit }, uTurn: { value: 0 }, uFlip: { value: 1 }
     },
     side: DoubleSide,   /* flipped, the picture shows its back */
     extensions: { derivatives: true }
@@ -256,7 +258,7 @@ async function start() {
   const eye = new OrthographicCamera();   /* unused by the shader, which places the picture itself */
 
   function size() {
-    const w = box.clientWidth, h = box.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
@@ -265,26 +267,30 @@ async function start() {
   new ResizeObserver(size).observe(box);
   size();
 
-  /* ---------- a click or tap: change now ---------- */
-  let phase = 0, at = 0, downX = 0, downY = 0;
-  canvas.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
-  canvas.addEventListener('pointerup', (e) => {
-    if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) < 8 && phase < HOLD) phase = HOLD;
-  });
+  let phase = 0, at = 0;
+  const destinations = ['#work','/design/','/fine-arts/','/photography/','/publications/'];
 
   /* ---------- the word under the logo ---------- */
   const word = document.querySelector('.ph-explore b');
   let shown = 0;
   function say(text) {
-    if (!word) return;
-    const out = word.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-35%)' }],
-      { duration: 320, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    if (!word) {
+      box.href = destinations[WORDS.indexOf(text)] === '#work' ? '/#work' : destinations[WORDS.indexOf(text)];
+      box.setAttribute('aria-label', 'Explore ' + text);
+      return;
+    }
+    const out = word.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-20%)' }],
+      { duration: 180, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
     out.finished.then(() => {
       const first = document.createElement('i');
       first.textContent = text[0];
       word.replaceChildren(first, text.slice(1));
-      word.animate([{ opacity: 0, transform: 'translateY(35%)' }, { opacity: 1, transform: 'none' }],
-        { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      const href = destinations[WORDS.indexOf(text)];
+      box.setAttribute('href', href);
+      box.setAttribute('aria-label', 'Explore ' + text);
+      word.closest('a').setAttribute('href', href);
+      word.animate([{ opacity: 0, transform: 'translateY(20%)' }, { opacity: 1, transform: 'none' }],
+        { duration: 410, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
       out.cancel();
     }, () => {});
   }
@@ -293,13 +299,11 @@ async function start() {
   let inView = true, raf = 0, last = 0;
   new IntersectionObserver((en) => { inView = en[0].isIntersecting; if (inView && !raf) raf = requestAnimationFrame(frame); }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf) raf = requestAnimationFrame(frame); });
-  /* a damped spring: w is how quick it is (radians a second), z how much it is held back (1 = no swing past) */
-  const spring = (s, goal, w, z, dt) => {
-    const a = -w * w * (s.x - goal) - 2 * z * w * s.v;
-    const v = s.v + a * dt;
-    return { x: s.x + v * dt, v };
-  };
-  let spin = { x: 0, v: 0 }, flip = { x: 1, v: 0 };
+  // A shared clock keeps rotation and ink in sync across refresh rates.
+  function ease(t) {
+    t = Math.min(1, Math.max(0, t));
+    return t*t*t*(10 + t*(-15 + t*6));
+  }
 
   function frame(now) {
     raf = 0;
@@ -321,12 +325,13 @@ async function start() {
     mat.uniforms.uP.value = p;
     const want = p > 0.45 ? nb : at;   /* the word changes halfway through the liquid's move */
     if (want !== shown) { shown = want; say(WORDS[want]); }
-    /* the turn and the flip ride a soft spring: they gather speed, swing a touch past and settle */
-    const goal = p > 0.12 ? nb : at;
-    spin = spring(spin, TURN[goal], 7, 0.62, dt);
-    flip = spring(flip, FLIP[goal], 6, 0.72, dt);
-    mat.uniforms.uTurn.value = spin.x;
-    mat.uniforms.uFlip.value = flip.x;
+    const turn = ease((p - 0.16) / 0.68);
+    const flip = ease((p - 0.21) / 0.58);
+    mat.uniforms.uTurn.value = TURN[at] + (TURN[nb] - TURN[at]) * turn;
+    mat.uniforms.uFlip.value = Math.PI * (1 - FLIP[at] + (FLIP[at] - FLIP[nb]) * flip) / 2;
+    // Leave space for the corners at the widest point of the turn.
+    const scale = 1 - 0.165 * Math.abs(Math.sin(2 * mat.uniforms.uTurn.value));
+    mat.uniforms.uScale.value = scale;
 
     renderer.render(scene, eye);
     if (!box.classList.contains('is-live')) box.classList.add('is-live');
