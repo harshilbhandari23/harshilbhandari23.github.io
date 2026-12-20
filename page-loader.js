@@ -113,6 +113,7 @@
 
   /* the page's name, from its title */
   function pageName() {
+    if (location.pathname === '/' || location.pathname === '/index.html') return 'Harshil Bhandari';
     var t = (document.title || '').split(' - ');
     var name = t[0].trim() || 'Harshil Bhandari';
     return name.length > 30 ? name.slice(0, 29).trim() + '…' : name;
