@@ -9,7 +9,7 @@ body .cs-card p{font-size:clamp(19px,1.6vw,26px);text-align:left;margin:16px 0 4
 body .cs-card span{font-size:13px;text-align:left;line-height:1.45}
 body .cs-cards{row-gap:34px}
 body .cs-card .pic{background:#f4f4f4;border-color:#0001}
-body .cs-card p:after{content:"↗";display:inline-block;font:14px DMSans,sans-serif;margin-left:8px;transition:transform .3s var(--ease-out)}
+
 body .cs-card:is(:hover,:focus-visible) p:after{transform:translate(3px,-3px)}
 body .cs-side button{min-height:32px}
 body .cs-side b{font-size:10px;letter-spacing:.1em}

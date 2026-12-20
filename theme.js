@@ -124,7 +124,13 @@
 
   function sync() {
     var b = document.querySelector('.tm-btn');
-    if (b) b.setAttribute('aria-label', current() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    if (b) {
+      var dark = current() === 'dark';
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-checked', dark ? 'true' : 'false');
+      var label = b.querySelector('.tm-label');
+      if (label && label.textContent !== (dark ? 'Dark mode' : 'Light mode')) label.textContent = dark ? 'Dark mode' : 'Light mode';
+    }
   }
 
   function apply(t, animate) {
@@ -152,20 +158,20 @@
   // 2) the button (added after the page has hydrated, and put back if the page re-renders)
   function button() {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'tm-btn'; b.innerHTML = '<span class="moon">' + MOON + '</span><span class="sun">' + SUN + '</span>';
+    b.type = 'button'; b.className = 'tm-btn'; b.setAttribute('role', 'switch'); b.innerHTML = '<span class="tm-label">Dark mode</span><span class="tm-track" aria-hidden="true"><span class="tm-track-sun">☀</span><span class="tm-track-moon">☾</span><span class="tm-knob"></span></span>';
     b.addEventListener('click', toggle);
     return b;
   }
   function place() {
-    if (!document.querySelector('.tm-btn')) document.body.appendChild(button());
+    if (!document.querySelector('.tm-btn')) (document.querySelector('.hn-theme-slot') || document.body).appendChild(button());
     sync();
   }
   function start() {
     place();
     new MutationObserver(place).observe(document.body, { childList: true, subtree: true });
   }
-  if (document.readyState === 'complete') setTimeout(start, 1200);
-  else window.addEventListener('load', function () { setTimeout(start, 1200); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 
   // keep several open tabs in step
   window.addEventListener('storage', function (e) { if (e.key === KEY) apply(e.newValue === 'dark' ? 'dark' : 'light', true); });

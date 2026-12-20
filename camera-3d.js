@@ -290,7 +290,7 @@ function start() {
     clearTimeout(closeTimer);
     canvas.classList.remove('is-drag');
     /* the photograph the screen will show: the first one of the page. It is loaded now, while the camera turns */
-    const first = document.querySelector('.ph-sub:not(#camera) .ph-item img');
+    const first = document.querySelector('#birds img[src*="32-spotted-owlet.jpg"]');
     const pic = document.createElement('img');
     let picOk = false;
     if (first) {

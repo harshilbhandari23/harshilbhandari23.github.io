@@ -30,13 +30,13 @@
     { name: 'Fine Arts', logo: 'fine-arts', short: 'Painting, illustration, 3D', items: [['Explore Fine Arts', '/fine-arts/']] },
     { name: 'Photography', logo: 'photography', short: 'Birds, wildlife, astro, studio', items: [['Explore Photography', '/photography/']] },
     { name: 'Research', logo: 'research', short: 'Papers and visualization', items: [['Explore Research', '/publications/']] },
-    { name: 'Sandbox', short: 'Apps on Mac, iPhone, Watch, Quest', items: [['Explore Sandbox', '/sandbox/'], ['Mac', '/sandbox/#mac'], ['iPhone', '/sandbox/#iphone'], ['Apple Watch', '/sandbox/#watch'], ['Meta Quest 3', '/sandbox/#quest']] }
   ];
   var TOPICS = ['UI/UX & product', 'Brand identity', 'Research', 'Illustration', 'Motion & film', 'Something else'];
 
   function badge(t, s) { return '<rect width="24" height="24" rx="3" fill="currentColor"/><text x="12" y="16.4" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="' + s + '" font-weight="700" fill="#ffffff">' + t + '</text>'; }
   var ICONS = {
     linkedin: badge('in', 12.5),
+    whatsapp: '<path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 7.5c.3-.5.7-.5 1-.2l1 1.5c.2.3.1.6-.3 1 .6 1.3 1.8 2.4 3.1 3 .4-.4.7-.5 1-.3l1.5.9c.4.2.4.6.2 1-.4.8-1.2 1.1-2 1-2.7-.4-5.9-3.5-6.4-6.2-.2-.8.2-1.5.9-1.9Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>',
     call: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -44,7 +44,8 @@
   var SOCIAL = [
     { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/harshilbhandari/' },
     { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/harshilbhandari' },
-    { key: 'call', label: 'Call', href: 'tel:+919408723066' }
+    { key: 'call', label: 'Call', href: 'tel:+919408723066' },
+    { key: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/919408723066' }
   ];
 
   var CSS = '' +
@@ -70,16 +71,24 @@
     '.hn.is-mini:not(.is-open) .hn-bar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:0}' +
     '.hn.is-mini:not(.is-open) .hn-toggle,.hn.is-mini:not(.is-open) .hn-talk{opacity:0;visibility:hidden;transition:opacity .12s ease,visibility 0s .12s}' +
     '.hn.is-mini:not(.is-open) .hn-logo:after{left:-14px;right:-14px}' +
-    '.hn-start{display:flex;align-items:center;justify-self:start;gap:12px}' +
-    '.hn .hn-back{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:46px;height:46px;font:450 16px DMSans,sans-serif;cursor:pointer}' +
-    '.hn-back svg{width:21px;height:21px;transition:transform .2s ease}' +
-    '@media(hover:hover) and (prefers-reduced-motion:no-preference){.hn-back:hover svg{transform:translateX(-3px)}}' +
-    '@media(max-width:767px){.hn-start{gap:0}.hn-back span{display:none}}' +
-    '.hn.is-mini:not(.is-open) .hn-box{width:calc(var(--bar) + 58px)}' +
-    '.hn.is-mini:not(.is-open) .hn-bar{grid-template-columns:52px 1fr 0}' +
-    '.hn.is-mini:not(.is-open) .hn-toggle,.hn.is-mini:not(.is-open) .hn-back span{display:none}' +
-    '.hn.is-mini:not(.is-open) .hn-start{justify-self:center}' +
-    '.hn.is-mini:not(.is-open) .hn-logo:after{left:0;right:0}' +
+    'body .hb-return{visibility:hidden;pointer-events:none;opacity:0;position:fixed;z-index:10004;top:82px;left:16px;display:flex;align-items:center;justify-content:center;width:50px;height:50px;padding:0;margin:0;background-color:rgba(255,255,255,.34);background-image:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.08) 42%,rgba(255,255,255,.28) 70%,rgba(255,255,255,.6));-webkit-backdrop-filter:blur(24px) saturate(200%) brightness(1.06);backdrop-filter:blur(24px) saturate(200%) brightness(1.06);border:2px solid rgba(144,144,144,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.4),0 10px 34px rgba(69,69,69,.14),0 1px 3px rgba(0,0,0,.06);color:#171717;cursor:pointer}' +
+    'body .hb-return:before,body .hb-return:after{content:"";position:absolute;width:9px;height:9px;border:0 solid #aaa;pointer-events:none}' +
+    'body .hb-return:before{top:-5px;left:-5px;border-top-width:1px;border-left-width:1px}body .hb-return:after{bottom:-5px;right:-5px;border-bottom-width:1px;border-right-width:1px}' +
+    'body:has(.hn.is-mini:not(.is-open)) .hb-return{visibility:visible;pointer-events:auto;opacity:1;top:16px}' +
+    'body:has(.hb-return):has(.hn.is-mini:not(.is-open)) .hn{justify-content:flex-end}' +
+    'body .hb-return svg{width:21px;height:21px}' +
+    '@media(max-width:767px){body .hb-return{top:70px;width:50px;height:50px}body:has(.hn.is-mini:not(.is-open)) .hb-return{top:10px}}' +
+    '.hn-theme-slot{margin-top:auto;padding-top:20px;display:flex;align-items:center;min-height:54px}' +
+    '.hn-theme-slot .tm-btn{position:static;right:auto;bottom:auto;width:auto;height:44px;min-width:44px;padding:0 12px;border-radius:0;gap:9px;box-shadow:none;transform:none;font:500 14px DMSans,sans-serif}' +
+    '.hn-theme-slot .tm-btn:hover{transform:none;box-shadow:none}' +
+    '@media(max-width:767px){.hn-theme-slot{padding-top:20px}.hn-col:has(.hn-theme-slot){min-height:100%}}' +
+    '.hn-theme-slot .tm-btn{border:0;background:transparent;box-shadow:none;padding:0;gap:12px;color:#181818;min-height:44px}' +
+    '.hn-theme-slot .tm-btn:hover{background:transparent;color:#181818}' +
+    '.tm-track{position:relative;width:52px;height:28px;border:1px solid #888;border-radius:0;background:transparent;display:flex;align-items:center;padding:2px;transition:background .2s}' +
+    '.tm-track-sun,.tm-track-moon{position:absolute;top:50%;transform:translateY(-50%);font:14px/1 DMSans,sans-serif;z-index:2}.tm-track-sun{left:6px;color:#333}.tm-track-moon{right:6px;color:#555}.tm-btn[aria-checked="true"] .tm-track-sun{color:#fff}.tm-btn[aria-checked="true"] .tm-track-moon{color:#222}' +
+    '.tm-knob{position:relative;z-index:1;display:block;width:22px;height:22px;border-radius:0;background:#fff;box-shadow:0 0 0 1px #999;transition:transform .2s}' +
+    '.tm-btn[aria-checked="true"] .tm-track{background:#333;border-color:#333}.tm-btn[aria-checked="true"] .tm-knob{transform:translateX(24px)}' +
+    '@media(prefers-reduced-motion:reduce){.tm-track,.tm-knob{transition:none}}' +
     '.hn-bars{position:relative;display:block;width:20px;height:9px}' +
     '.hn-bars i{position:absolute;left:0;width:20px;height:1.6px;background:currentColor;transition:transform .45s var(--ease),top .45s var(--ease)}' +
     '.hn-bars i:first-child{top:0}.hn-bars i:last-child{top:7.4px}' +
@@ -177,7 +186,7 @@
     '@media (max-width:767px){' +
     '.hn{--bar:50px;--hn-closed:calc(100vw - 24px);padding-block:10px}' +
     '.hn-bar{padding:0 10px;font-size:15px}.hn-toggle,.hn-logo{width:46px;height:48px;justify-content:center}.hn-toggle{margin-left:-7px}.hn-toggle .hn-bars{transform:scale(1.15)}.hn-logo img{width:23px;height:30px}.hn-talk{height:46px;line-height:44px}.hn.is-open .hn-talk{padding:0 6px}.hn .hn-bar :is(.hn-logo,.hn-talk,.hn-toggle):after{display:none}.hn .hn-page{min-height:44px}' +
-    'html.hn-lock .tm-btn{opacity:0;pointer-events:none}' +
+
     '.hn-cols{grid-template-columns:1fr 1fr;gap:20px 14px;padding:18px 16px 18px}' +
     '.hn-page{font-size:26px}.hn-cat{padding-bottom:11px}.hn-cat b{font-size:18px}.hn-cat small{font-size:8.5px;letter-spacing:.05em}.hn-cat em{display:none}' +
     '.hn-col.card{grid-column:1/-1}' +
@@ -231,7 +240,7 @@
       '<div class="hn-box">' +
       '<span class="hn-c hn-tl"></span><span class="hn-c hn-tr"></span><span class="hn-c hn-bl"></span><span class="hn-c hn-br"></span>' +
       '<nav class="hn-bar" aria-label="Site">' +
-      '<div class="hn-start"><button type="button" class="hn-toggle" aria-expanded="false" aria-controls="hn-panel" aria-label="Open menu"><span class="hn-bars" aria-hidden="true"><i></i><i></i></span></button><button type="button" class="hn-back" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span>Back</span></button></div>' +
+      '<button type="button" class="hn-toggle" aria-expanded="false" aria-controls="hn-panel" aria-label="Open menu"><span class="hn-bars" aria-hidden="true"><i></i><i></i></span></button>' +
       '<a class="hn-logo" href="/" aria-label="Home"><img src="' + logo() + '" alt="" width="17" height="22"></a>' +
       '<button type="button" class="hn-talk" aria-haspopup="dialog">Let’s Connect</button>' +
       '</nav>' +
@@ -242,11 +251,11 @@
       '<nav class="hn-col" aria-label="Pages"><p class="hn-eyebrow hn-reveal">Pages</p><ul class="hn-list">' + pages + '</ul>' +
       '<div class="hn-foot hn-reveal" style="--d:6"><div class="hn-soc">' + soc + '</div></div></nav>' +
       '<div class="hn-col"><p class="hn-eyebrow hn-reveal" style="--d:1">Work</p><ul class="hn-list hn-cats">' + cats + '</ul>' +
-      '</div>' +
+      '<div class="hn-theme-slot hn-reveal" style="--d:6"></div></div>' +
       '<div class="hn-col card hn-reveal" style="--d:3"><div class="hn-card">' +
       '<div class="hn-face hn-pitch on" data-face="-1"><p class="hn-eyebrow">Start a project</p><div class="hn-head"><h3>Have a project<br>in mind?</h3>' + cardLogo() + '</div><p class="hn-note"><i class="hn-dot" aria-hidden="true"></i>Currently not available for freelancing</p><button type="button" class="hn-go" data-go="contact">Let’s connect <span aria-hidden="true">→</span></button></div>' +
       faces + '</div></div>' +
-      
+
       '</div></div>' +
       /* contact view */
       '<div class="hn-view" data-pane="contact"><div class="hn-talkv">' +
@@ -417,28 +426,6 @@
     toggle = wrap.querySelector('.hn-toggle');
     talk = wrap.querySelector('.hn-talk');
     home = wrap.querySelector('.hn-logo');
-    wrap.querySelector('.hn-back').addEventListener('click', function () {
-      if (isOpen()) { close(true); return; }
-      var path = location.pathname.replace(/index[.]html$/, '');
-      var nav = window.navigation;
-      if (nav && nav.currentEntry) {
-        var entries = nav.entries();
-        for (var i = nav.currentEntry.index - 1; i >= 0; i--) {
-          if (!entries[i].url) break;
-          var url = new URL(entries[i].url);
-          if (url.origin !== location.origin) break;
-          if (url.pathname !== location.pathname) { nav.traverseTo(entries[i].key); return; }
-        }
-      } else if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin && !location.hash) {
-        history.back(); return;
-      }
-      var slug = path.split('/')[2];
-      var fine = ["canvas-painting", "watercolour-birds-series", "caricature-portraits", "digital-art", "sculpture-and-carving", "murals-and-objects", "painting-studies", "intellects-dilemma", "digital-studies", "digital-recreation", "material-experiments"];
-      if (path.indexOf('/works/') === 0) location.assign(fine.includes(slug) ? '/fine-arts/' : '/design/');
-      else if (path !== '/') location.assign('/');
-      else if (history.length > 1) history.back();
-      else location.assign('#work');
-    });
     viewsEl = wrap.querySelector('.hn-views');
 
     toggle.addEventListener('click', function () { isOpen() ? close(true) : open('menu'); });
@@ -448,9 +435,9 @@
     });
     window.addEventListener('scroll', shrink, { passive: true });
     /* mouse only: a finger tap has to reach the square while it is still a square, to open the menu */
-    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(true); });
-    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(false); });
-    box.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) hold(true); });
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !document.querySelector('.hb-return')) hold(true); });
+    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !document.querySelector('.hb-return')) hold(false); });
+    box.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible') && !document.querySelector('.hb-return')) hold(true); });
     box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) hold(false); });
     talk.addEventListener('click', function () {
       if (isOpen() && pane() === 'contact') setView('menu'); else open('contact');
@@ -539,9 +526,45 @@
     open('contact');
   });
 
+  function addBack() {
+    if (location.pathname === "/" || location.pathname === "/index.html") return;
+    var title = document.querySelector('main h1');
+    if (!title || document.querySelector('.hb-return')) return;
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'hb-return';
+    back.innerHTML = '<svg width="19" height="16" viewBox="0 0 19 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M18 8H1.5M8 1.5 1.5 8 8 14.5"/></svg>';
+    back.setAttribute("aria-label", "Back");
+    title.before(back);
+    back.addEventListener('click', function () {
+      if (isOpen()) { close(true); return; }
+      var path = location.pathname.replace(/index[.]html$/, '');
+      var nav = window.navigation;
+      if (nav && nav.currentEntry) {
+        var entries = nav.entries();
+        for (var i = nav.currentEntry.index - 1; i >= 0; i--) {
+          if (!entries[i].url) break;
+          var url = new URL(entries[i].url);
+          if (url.origin !== location.origin) break;
+          if (url.pathname !== location.pathname) { nav.traverseTo(entries[i].key); return; }
+        }
+      } else if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin && !location.hash) {
+        history.back(); return;
+      }
+      var slug = path.split('/')[2];
+      var fine = ["stir-and-strokes", "ganesha-workshop", "coffee-workshop", "flame-painting", "sand-art", "painting-with-nails", "fine-art-flame-dove", "fine-art-flame-horse", "fine-art-sand-buddha", "fine-art-sand-yoda", "fine-art-balloon", "coffee-painting", "fine-art-save-ocean", "fine-art-ganesh-chaturthi", "fine-art-peacock-feather", "fine-art-oreo", "fine-art-zakir", "fine-art-wall", "fine-art-metal", "fine-art-pefi", "fine-art-soap", "fine-art-feather", "fine-art-cloud", "fine-art-car", "fine-art-live", "fine-art-clay", "fine-art-egg", "fine-art-walnut", "fine-art-paste", "fine-art-cover", "fine-art-foam", "fine-art-gayle", "fine-art-fish"] .concat(["canvas-painting", "watercolour-birds-series", "caricature-portraits", "digital-art", "sculpture-and-carving", "murals-and-objects", "painting-studies", "intellects-dilemma", "digital-studies", "digital-recreation", "material-experiments"]);
+      if (path.indexOf('/works/') === 0) location.assign(fine.includes(slug) ? '/fine-arts/' : '/design/');
+      else if (path !== '/') location.assign('/');
+      else if (history.length > 1) history.back();
+      else location.assign('#work');
+    });
+  }
   function place() {
+    addBack();
     if (!wrap) build();
     if (!wrap.parentNode) document.body.appendChild(wrap);
+    var themeButton = document.querySelector('.tm-btn'), slot = wrap.querySelector('.hn-theme-slot');
+    if (themeButton && slot && themeButton.parentNode !== slot) slot.appendChild(themeButton);
     shrink(); /* the page may already be scrolled: a reload, or a link to a section */
     if (!scrim.parentNode) document.body.appendChild(scrim);
   }
