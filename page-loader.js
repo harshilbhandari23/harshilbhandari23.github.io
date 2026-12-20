@@ -11,12 +11,7 @@
   var root = document.documentElement;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
 
-  // Keep the signature intro on first arrival only.
-  try {
-    if (sessionStorage.getItem('portfolio-intro') || location.hash) return;
-    sessionStorage.setItem('portfolio-intro','1');
-  } catch (_) {}
-  var TIME = { start: 20, hold: 350, scrambleIn: 260, scrambleOut: 110, open: 420, close: 220, maxWait: 750, safety: 6000 };
+  var TIME = { start: 80, hold: 800, scrambleIn: 420, scrambleOut: 200, open: 750, close: 720, maxWait: 1600, safety: 6000 };
   /* Every screen gets the same loader. The one exception is a browser that cannot animate registered custom
      properties (iOS before 16.4, mostly): it would snap the circle open instead of animating it, so it gets a plain
      fade instead. This is decided by what the browser can do, not by what device it is. */
