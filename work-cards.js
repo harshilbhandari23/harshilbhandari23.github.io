@@ -102,7 +102,7 @@
     '.wi-side{display:flex;flex-direction:column}' +
     '.wi-side p{margin:0;padding:32px 28px;font-family:DMSans,sans-serif;font-size:15px;line-height:1.65;color:#404040;flex:1}' +
     '.wi-side .wi-link{padding:24px 28px;border-top:1px solid var(--line)}' +
-    '.wi-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto 1fr}' +
+    '.wi-cols{scroll-margin-top:110px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto 1fr}' +
     '.wi-col{display:grid;grid-template-rows:subgrid;grid-row:span 3;border-right:1px solid var(--line);min-width:0}' +
     '.wi-col:last-child{border-right:0}' +
     /* the interactive drawing at the top of each column (work-3d.js) */
@@ -258,7 +258,7 @@
     return '<div class="wi-in"><div class="wi-frame">' +
       '<div class="wi-intro"><div class="wi-state"><h2>' + esc(INTRO.statement) + '</h2></div>' +
         '<div class="wi-side"><p>' + esc(INTRO.text) + '</p>' + linkHTML(INTRO.about) + '</div></div>' +
-      '<div class="wi-cols">' + cols + '</div>' +
+      '<div class="wi-cols" id="work-illustrations">' + cols + '</div>' +
     '</div></div>';
   }
   function buildOverview() {
@@ -355,7 +355,9 @@
       var rows = [].slice.call(col.querySelectorAll('.wi-row span'));
       hide([n, h3, p].concat(rows));
       whenSeen(col, function () {
-        var offset = 120 * [].indexOf.call(col.parentNode.children, col);
+        var across = Math.round(col.parentNode.clientWidth / col.offsetWidth) || 1;
+        var offset = 95 * ([].indexOf.call(col.parentNode.children, col) % across);
+        n.dispatchEvent(new CustomEvent('wi-reveal', {detail: offset}));
         riseIn(n, offset);
         var d = riseLines(h3, offset + 60);
         d = riseLines(p, d + 40);

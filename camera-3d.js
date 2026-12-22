@@ -111,10 +111,10 @@ function start() {
   function draw() { renderer.render(scene, camera); }
   /* dark mode inverts the whole page, so there the lines and the red band are drawn in the colours that invert to theirs */
   function paint() {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark', line = dark ? [30, 23, 8] : [17, 24, 39];
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     bandMat.color.setHex(dark ? 0x0eebf2 : 0xe3211b);
-    ink.material.color.setHex(line[0] << 16 | line[1] << 8 | line[2]);
-    hullMat.uniforms.ink.value.set(line[0] / 255, line[1] / 255, line[2] / 255);
+    ink.material.color.setHex(0x181818);
+    hullMat.uniforms.ink.value.setScalar(24 / 255);
     draw();
   }
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

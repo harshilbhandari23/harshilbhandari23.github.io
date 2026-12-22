@@ -98,7 +98,7 @@ body details[open]>summary,body .hn-step.on .hn-step-h{
 }
 body :is(a,button,summary):is(:active,[data-press],.on,.cur,[aria-current="page"],[aria-expanded="true"]) :is(b,p,span,small,em,i,.ico),
 body details[open]>summary :is(b,span,small){color:inherit!important;transition-delay:0s!important}
-html:root body :is(.cs-btn,.cs-chip,.ph-copy,.cv-btn,.cs-filters button,.hn-chip,.hn-btn,.hn-go,.wc-go,.wc-nav,.lk,.ph-actions a,.ph-lb button,.pc-close,.sb-fs,.sb-back,.tm-btn,.ph-gal-back,.hl-nav button,.ph-seemore button,.hn-soc a):is(:active,[data-press],[aria-pressed="true"],[aria-expanded="true"],[aria-selected="true"],.on,:target),
+html:root body :is(.cs-btn,.cs-chip,.ph-copy,.cv-btn,.cs-filters button,.hn-chip,.hn-btn,.hn-go,.wc-go,.wc-nav,.lk,.ph-actions a,.ph-lb button,.pc-close,.sb-fs,.sb-back,.ph-gal-back,.hl-nav button,.ph-seemore button,.hn-soc a):is(:active,[data-press],[aria-pressed="true"],[aria-expanded="true"],[aria-selected="true"],.on,:target),
 body .hn-step.on .hn-step-h i,body .cs-side button:is(.on,:active,[data-press]) .mk i{
  background:var(--action)!important;border-color:transparent!important;color:var(--action-ink)!important;transition-duration:0s!important
 }
@@ -114,7 +114,7 @@ body .hn-page.cur,body .wc-tab[aria-current="true"],body .hn-cat.on b,body .hn-t
 body :is(a,button):is([aria-current]:not([aria-current="false"]),[aria-pressed="true"],[aria-selected="true"],[aria-expanded="true"],.cur,.on),
 body details[open]>summary,body .hn-step.on .hn-step-h{font-weight:700!important;text-decoration:none!important}
 body .wi-link:hover,body .hn-svc:hover,body .hn-page:not(.cur):hover,body .hn-talk:not([aria-pressed="true"]):hover{text-decoration:none}
-body .wi-view canvas,body .pc-model canvas,body .sb-device .sb-screen:before{filter:grayscale(1)}
+body .sb-device .sb-screen:before{filter:grayscale(1)}
 body .lk:hover .ico{color:inherit}
 
 body :is(a,button,summary):hover,body :is(a,button,summary):hover :is(b,span,em){text-decoration:none!important}

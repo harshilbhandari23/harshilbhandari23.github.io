@@ -5,7 +5,7 @@
    - A plain inversion would also swap interface colours (blue-greys would turn cream, orange
      would turn blue), so while dark mode is on, those colours are rewritten in the style rules
      ("retint" below). Black, white and plain grey need no change.
-   - One control: a round sun/moon button in the corner.
+   - The menu switch displays the current mode and both icons.
    - The choice is remembered (localStorage "hb-theme"). Default is light.
    Loaded synchronously from <head> so the saved theme is applied before the first paint. */
 (function () {
@@ -26,13 +26,15 @@
     'html.theme-anim,html.theme-anim body{transition:filter .45s ease,background-color .45s ease}' +
     'html.theme-anim img,html.theme-anim iframe{transition:filter .45s ease}' +
     /* ---- controls ---- */
-    '.tm-btn{position:fixed;right:20px;bottom:20px;z-index:10010;width:44px;height:44px;border-radius:50%;border:1px solid #e7e7e7;background:#ffffff;color:#181818;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s;padding:0}' +
-    '.tm-btn:hover{transform:translateY(-2px) rotate(12deg);box-shadow:0 10px 26px rgba(0,0,0,.16);background:#181818;color:#ffffff;border-color:#181818}' +
-    '.tm-btn:focus-visible{outline:2px solid #7b7b7b;outline-offset:3px}' +
-    '.tm-btn svg{width:20px;height:20px;display:block}' +
-    '.tm-btn .sun{display:none}html[data-theme="dark"] .tm-btn .sun{display:block}html[data-theme="dark"] .tm-btn .moon{display:none}' +
-    '@media (max-width:767px){.tm-btn{right:14px;bottom:14px;width:40px;height:40px}}' +
-    '@media (prefers-reduced-motion:reduce){.tm-btn{transition:none}html.theme-anim,html.theme-anim body,html.theme-anim img,html.theme-anim iframe{transition:none}}';
+    '.tm-btn{display:none}' +
+    '.hn-theme-slot .tm-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;max-width:156px;min-height:44px;padding:0;border:0;background:transparent;color:#181818;font:500 clamp(12px,3.4vw,14px)/1.3 DMSans,sans-serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.tm-track{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:none;width:min(66px,44%);height:34px;border:1px solid #a2a2a2;background:#fff}' +
+    '.tm-track svg{width:17px;height:17px;place-self:center;position:relative;color:#666;transition:color .2s}' +
+    '.tm-knob{position:absolute;inset:0 50% 0 0;background:#181818;transition:transform .24s cubic-bezier(.22,.8,.2,1)}' +
+    '.tm-btn[aria-checked=true] .tm-knob{transform:translateX(100%)}' +
+    '.tm-btn[aria-checked=false] svg:first-of-type,.tm-btn[aria-checked=true] svg:last-of-type{color:#fff}' +
+    '.tm-btn:is(:hover,:focus-visible) .tm-track{border-color:#181818}' +
+    '@media (prefers-reduced-motion:reduce){.tm-knob,.tm-track svg,html.theme-anim,html.theme-anim body,html.theme-anim img,html.theme-anim iframe{transition:none}}';
 
   var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>';
   var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>';
@@ -126,7 +128,7 @@
     var b = document.querySelector('.tm-btn');
     if (b) {
       var dark = current() === 'dark';
-      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
       b.setAttribute('aria-checked', dark ? 'true' : 'false');
       var label = b.querySelector('.tm-label');
       if (label && label.textContent !== (dark ? 'Dark mode' : 'Light mode')) label.textContent = dark ? 'Dark mode' : 'Light mode';
@@ -158,7 +160,11 @@
   // 2) the button (added after the page has hydrated, and put back if the page re-renders)
   function button() {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'tm-btn'; b.setAttribute('role', 'switch'); b.innerHTML = '<span class="tm-label">Dark mode</span><span class="tm-track" aria-hidden="true"><span class="tm-track-sun">☀</span><span class="tm-track-moon">☾</span><span class="tm-knob"></span></span>';
+    b.type = 'button';
+    b.className = 'tm-btn';
+    b.setAttribute('role', 'switch');
+    b.setAttribute('aria-label', 'Dark mode');
+    b.innerHTML = '<span class="tm-label"></span><span class="tm-track" aria-hidden="true"><span class="tm-knob"></span>' + SUN + MOON + '</span>';
     b.addEventListener('click', toggle);
     return b;
   }

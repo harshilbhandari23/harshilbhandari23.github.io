@@ -17,7 +17,7 @@ import {
 
 const LOGOS = ['hb', 'hb-design', 'hb-fine-arts', 'hb-photography', 'hb-research'];
 const WORDS = ['All Work', 'Design', 'Fine Arts', 'Photography', 'Research'];   /* under the logo, after "Explore" */
-const HOLD = 2.4, CHANGE = 3.5;     /* seconds each version rests, and how long the liquid takes to move into the next */
+const HOLD = 0.9, CHANGE = 3.5;     /* seconds each version rests, and how long the liquid takes to move into the next */
 const TW = 1200, TH = 1520, LW = 840; /* each version is drawn LW wide in the middle of a TW x TH picture */
 const GW = 150, GH = 190;           /* the coarser grid the liquid's paths are worked out on */
 const FILL = 1.18;                  /* the picture's height against the box's, so the logo itself fills 86% of it */
