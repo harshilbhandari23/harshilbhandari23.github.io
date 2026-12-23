@@ -15,7 +15,13 @@ body .cs-side button{min-height:32px}
 body .cs-side b{font-size:10px;letter-spacing:.1em}
 body .cs-side .mk{transition:transform .3s var(--ease-out)}
 body .cs-side button.on .mk{transform:rotate(45deg)}
-body .cs-filters button,body .cs-chip,body .cs-btn,body .cv-btn,body .ph-copy{min-height:42px;box-sizing:border-box;transition:background-color .25s,color .25s,border-color .25s,translate .25s}
+body .cs-filters button,body .cs-chip,body .cs-btn,body .cv-btn,body .ph-copy{min-height:44px;box-sizing:border-box;transition:background-color .25s,color .25s,border-color .25s,translate .25s}
+/* Give text controls a consistent touch target without changing illustrated device controls. */
+body :is(.wc-tab,.wc-go,.wc-nav,.lk,.hb-top,.ph-seemore button,.art-heading .explore,.sb-fs,.sb-back){min-height:44px;box-sizing:border-box}
+body button:is([aria-label="Previous cards"],[aria-label="Next cards"]){min-width:44px;min-height:44px}
+body :is(.wc-go,.ph-seemore button,.art-heading .explore){display:inline-flex;align-items:center;justify-content:center;padding:10px 16px}
+body .lk{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px}
+body .pf-bar a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;box-sizing:border-box}
 body .cs-filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 body .cs-filters button:active,body .cs-btn:active,body .cv-btn:active{translate:0 2px}
 body :is(a,button,[tabindex]):focus-visible{outline:2px solid #555555!important;outline-offset:4px}
