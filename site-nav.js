@@ -19,7 +19,6 @@
   var PERSON = { name: 'Harshil Bhandari', role: 'Communication Designer & Researcher', photo: '/images/mine/harshil.webp' };
   var PAGES = [
     { label: 'Home', href: '/', match: function (p) { return p === '/'; } },
-    { label: 'Work', href: '/#work', match: function (p) { return p.indexOf('/works/') === 0; } },
     { label: 'Photography', href: '/photography', match: function (p) { return p === '/photography'; } },
     { label: 'Research', href: '/publications', match: function (p) { return p === '/publications'; } },
     { label: 'Sandbox', href: '/sandbox', match: function (p) { return p === '/sandbox'; } },
@@ -209,7 +208,7 @@
   function icon(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + '</svg>'; }
   function currentPath() { return location.pathname.replace(/\/+$/, '') || '/'; }
 
-  /* category pages (and their projects) carry that category's version of the logo: <html data-cat="..."> */
+  /* The navbar always uses the full mark. Menu cards can use category variants. */
   function logo(cat) {
     if (cat === undefined) cat = document.documentElement.getAttribute('data-cat');
     return '/images/mine/hb-' + (cat || 'filled') + '.svg';
@@ -239,7 +238,7 @@
       '<span class="hn-c hn-tl"></span><span class="hn-c hn-tr"></span><span class="hn-c hn-bl"></span><span class="hn-c hn-br"></span>' +
       '<nav class="hn-bar" aria-label="Site">' +
       '<button type="button" class="hn-toggle" aria-expanded="false" aria-controls="hn-panel" aria-label="Open menu"><span class="hn-bars" aria-hidden="true"><i></i><i></i></span></button>' +
-      '<a class="hn-logo" href="/" aria-label="Home"><img src="' + logo() + '" alt="" width="17" height="22"></a>' +
+      '<a class="hn-logo" href="/" aria-label="Home"><img src="' + logo('filled') + '" alt="" width="17" height="22"></a>' +
       '<button type="button" class="hn-talk" aria-haspopup="dialog">Let’s Connect</button>' +
       '</nav>' +
       '<div class="hn-panel" id="hn-panel" role="dialog" aria-modal="true" aria-label="Menu" inert>' +

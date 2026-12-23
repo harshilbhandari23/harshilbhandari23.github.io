@@ -289,13 +289,15 @@ function start() {
     grid.classList.add('is-entering');
     clearTimeout(closeTimer);
     canvas.classList.remove('is-drag');
-    /* the photograph the screen will show: the first one of the page. It is loaded now, while the camera turns */
-    const first = document.querySelector('#birds img[src*="32-spotted-owlet.jpg"]');
+    /* Use the same responsive image on the camera and in the first gallery slot. */
+    const first = document.querySelector('#birds .ph-item:first-child img');
     const pic = document.createElement('img');
     let picOk = false;
     if (first) {
       first.loading = 'eager';
       pic.alt = '';
+      pic.sizes = first.sizes;
+      pic.srcset = first.srcset;
       pic.src = first.currentSrc || first.src;
       (pic.decode ? pic.decode() : Promise.resolve()).then(() => { picOk = true; }, () => {});
     }
@@ -386,6 +388,9 @@ function start() {
       const x1 = Math.max(r.x, full.x), y1 = Math.max(r.y, full.y);
       r = { x: x1, y: y1, w: Math.min(r.x + r.w, full.x + full.w) - x1, h: Math.min(r.y + r.h, full.y + full.h) - y1 };
       const m = smooth(FILL0, DIVE1, ms);
+      /* The iPhone toolbar can change the viewport during a flick. */
+      full.w = window.innerWidth + 4;
+      full.h = window.innerHeight + 4;
       place(veil, { x: lerp(r.x, full.x, m), y: lerp(r.y, full.y, m), w: lerp(r.w, full.w, m), h: lerp(r.h, full.h, m) }, 4 * (1 - m));
       if (picOk && litFrom < 0) litFrom = ms;
       pic.style.opacity = litFrom < 0 ? '0' : smooth(litFrom, litFrom + Math.max(220, LIT1 - litFrom), ms).toFixed(3);
@@ -393,41 +398,47 @@ function start() {
     });
     swirl = s0 + 0.8;
     await sleep(90);
-    /* the window is all screen now: behind it the page moves on to the photos */
+    /* Cover the page even if the photograph hasn't finished loading. Restore the
+       scrolling viewport before measuring, while the full-screen image hides reflow. */
+    veil.style.backgroundColor = '#fff';
+    veil.style.boxShadow = 'none';
+    if (picOk) pic.style.opacity = '1';
     const show = photosIn();
     canvas.style.visibility = 'hidden';
     freeStage();
+    rootEl.style.overflow = prevOverflow;
     goToPhotos();
     lockY = window.scrollY;
     const item = first && first.closest('.ph-item');
-    let target = null;
-    if (item && picOk) {
-      /* the first photograph is shown at once, so it is there to land on */
+    if (item) {
       item.style.transition = 'none';
       item.classList.add('in');
-      void item.offsetWidth;
-      const t = first.getBoundingClientRect();
-      if (t.width > 20 && t.bottom > 0 && t.top < vh) target = { x: t.left, y: t.top, w: t.width, h: t.height };
     }
     show();
-    if (target) {
-      /* the screen settles into the photograph's place in the grid, and hands over to it */
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    hold_();
+    const target = first && first.getBoundingClientRect();
+    if (target && picOk && target.width > 20 && target.bottom > 0 && target.top < window.innerHeight) {
+      /* Keep just one owl visible until both frames coincide. Follow layout
+         changes during the landing rather than snapping to a stale rectangle. */
+      item.style.visibility = 'hidden';
+      pic.style.opacity = '1';
       await tween(760, (t) => {
         hold_();
+        const rect = first.getBoundingClientRect();
         const k = ease(t);
-        place(veil, { x: lerp(full.x, target.x, k), y: lerp(full.y, target.y, k), w: lerp(full.w, target.w, k), h: lerp(full.h, target.h, k) }, 0);
+        place(veil, { x: lerp(full.x, rect.left, k), y: lerp(full.y, rect.top, k), w: lerp(full.w, rect.width, k), h: lerp(full.h, rect.height, k) }, 0);
       });
-      item.style.transition = '';
+      item.style.visibility = '';
     } else {
       /* without the photograph, the screen simply fades away */
-      if (item) item.style.transition = '';
       veil.style.transition = 'opacity .5s ease';
       veil.style.opacity = '0';
       await sleep(520);
     }
+    if (item) item.style.transition = '';
     veil.remove();
     rootEl.style.touchAction = prevTouch;
-    rootEl.style.overflow = prevOverflow;
     /* put the camera back as it was, ready for when the visitor scrolls back up */
     rotX = 0; rotY = 0; tNow = 0; pNow = progress();
     started = true; startTime = performance.now() - DRAW_MS;   /* the drawing is complete; it does not draw itself in again */
@@ -504,6 +515,7 @@ function start() {
       /* follow the scroll a little behind it, so the turning feels weighted */
       const target = progress();
       checkEnd(target);
+      if (entering) return;
       pNow += (target - pNow) * 0.1;
       if (Math.abs(target - pNow) < 0.0003) pNow = target;
       /* scrolling stirs the particles */
