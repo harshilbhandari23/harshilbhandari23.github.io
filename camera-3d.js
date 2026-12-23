@@ -238,28 +238,6 @@ function start() {
     return [(v.x + 1) / 2 * cw, (1 - v.y) / 2 * ch];
   }
   const SCREEN = [[bx(175), by(345)], [bx(478), by(345)], [bx(478), by(523)], [bx(175), by(523)]];
-  function photosIn() {
-    /* the photo sections after the camera, each one revealed a beat after the one before */
-    const secs = [].slice.call(document.querySelectorAll('.ph-sub')).filter((el) => el.id !== 'camera');
-    const marks = [];
-    secs.forEach((sec, i) => [].slice.call(sec.querySelectorAll('.cs-reveal')).forEach((el, j) => {
-      el.classList.remove('in');
-      el.style.transitionDelay = (i * 0.32 + Math.min(j, 8) * 0.07).toFixed(2) + 's';
-      marks.push(el);
-    }));
-    return () => {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const lim = window.innerHeight * 1.05, later = [];
-        marks.forEach((el) => { if (el.getBoundingClientRect().top < lim) el.classList.add('in'); else { el.style.transitionDelay = ''; later.push(el); } });
-        /* the rest come up as they are scrolled to */
-        if (later.length && window.IntersectionObserver) {
-          const io = new IntersectionObserver((list) => list.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
-          later.forEach((el) => io.observe(el));
-        } else later.forEach((el) => el.classList.add('in'));
-        setTimeout(() => marks.forEach((el) => { el.style.transitionDelay = ''; }), 2600);
-      }));
-    };
-  }
   function goToPhotos() {
     const first = document.querySelector('.ph-sub:not(#camera)');
     if (!first) return;
@@ -282,9 +260,27 @@ function start() {
     el.style.height = r.h.toFixed(2) + 'px';
     el.style.borderRadius = radius.toFixed(2) + 'px';
   }
+  /* Animate one fixed-size photo on the compositor. The starting crop matches
+     object-fit:cover on the camera screen. Both edges open as the image settles.
+     No per-frame gallery measurements or resizes during image decoding. */
+  async function landPhoto(veil, target) {
+    const full = veil.getBoundingClientRect();
+    const zoom = Math.max(full.width / target.width, full.height / target.height);
+    const w = target.width * zoom, h = target.height * zoom;
+    const dx = Math.max(0, (w - full.width) / 2), dy = Math.max(0, (h - full.height) / 2);
+    Object.assign(veil.style, {
+      width:w+'px', height:h+'px', transformOrigin:'0 0', willChange:'transform,clip-path',
+      transform:'translate3d('+target.left+'px,'+target.top+'px,0) scale('+(1/zoom)+')'
+    });
+    const flight = veil.animate([
+      { transform:'translate3d('+(full.left-dx)+'px,'+(full.top-dy)+'px,0) scale(1)', clipPath:'inset('+dy+'px '+dx+'px)' },
+      { transform:veil.style.transform, clipPath:'inset(0px 0px)' }
+    ], {duration:740, easing:'cubic-bezier(.3,.05,.25,1)'});
+    try { await flight.finished; } catch { /* A cancelled flight still releases the gallery. */ }
+  }
   async function enterPhotos(auto) {
     if (entering) return;
-    if (reduced) { const show = photosIn(); goToPhotos(); show(); return; }
+    if (reduced) { goToPhotos(); return; }
     entering = true;
     grid.classList.add('is-entering');
     clearTimeout(closeTimer);
@@ -294,38 +290,33 @@ function start() {
     const pic = document.createElement('img');
     let picOk = false;
     if (first) {
-      first.loading = 'eager';
+      /* Decode the visible previews during the turn, without blocking the animation. */
+      document.querySelectorAll('#birds .ph-item:not(.ph-more) img:first-child').forEach(img => {
+        img.loading = 'eager';
+        if (img.decode) img.decode().catch(() => {});
+      });
       pic.alt = '';
       pic.sizes = first.sizes;
       pic.srcset = first.srcset;
       pic.src = first.currentSrc || first.src;
       (pic.decode ? pic.decode() : Promise.resolve()).then(() => { picOk = true; }, () => {});
     }
-    /* bring the camera to the middle of the window first */
-    const r0 = canvas.getBoundingClientRect(), off = r0.top + r0.height / 2 - window.innerHeight / 2;
-    if (Math.abs(off) > 30) {
-      const from = window.scrollY;
-      await tween(420, (t) => window.scrollTo({ top: from + off * ease(t), behavior: 'instant' }));
-    }
     grid.classList.remove('is-open');
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
-    /* a phone cannot cancel a flick that is already coasting, and a script cannot stop it either, so the page keeps
-       scrolling while the dive plays. The camera's stage is therefore fixed to the screen exactly where it stands now,
-       so nothing under it can move it; and the page is told to stop taking touches until the photographs are on screen */
-    let lockY = window.scrollY;
-    const hold_ = () => { if (Math.abs(window.scrollY - lockY) > 0.5) window.scrollTo({ top: lockY, behavior: 'instant' }); };
-    const rootEl = document.documentElement, prevTouch = rootEl.style.touchAction, prevOverflow = rootEl.style.overflow;
-    /* a hard flick can have carried the stage partly off the screen: keep it where the whole of it shows */
+    /* Freeze the stage itself. Rewriting scrollY on every frame fights iOS momentum
+       and makes the navigation detect a series of changes in scroll direction. */
+    const rootEl = document.documentElement;
     const stage = pin.getBoundingClientRect(), stageCss = pin.style.cssText;
-    const stageTop = Math.min(Math.max(stage.top, 0), Math.max(0, window.innerHeight - stage.height));
-    pin.style.cssText = stageCss + ';position:fixed;z-index:10002;top:' + stageTop + 'px;left:' + stage.left + 'px;width:' + stage.width + 'px;height:' + stage.height + 'px;margin:0';
-    /* the stage is see-through, so any page that still moves under it (a flick coasting on) would show round the camera:
-       a plain sheet behind it, under the menu bar, hides the page until the photographs are ready */
+    const centeredTop = (window.innerHeight - stage.height) / 2;
+    const shift = stage.top - centeredTop;
     const sheet = document.createElement('div');
-    sheet.style.cssText = 'position:fixed;inset:0;z-index:10001;background:#ffffff;pointer-events:none';
+    sheet.style.cssText = 'position:fixed;inset:0;z-index:10001;background:#fff;touch-action:none';
     document.body.appendChild(sheet);
-    rootEl.style.touchAction = 'none';
-    if (matchMedia('(pointer:coarse)').matches) rootEl.style.overflow = 'hidden';
+    rootEl.classList.add('pc-transition');
+    Object.assign(pin.style, {
+      position:'fixed', zIndex:'10002', top:centeredTop+'px', left:stage.left+'px',
+      width:stage.width+'px', height:stage.height+'px', margin:'0', transform:'none'
+    });
     const freeStage = () => { pin.style.cssText = stageCss; sheet.remove(); };
     const x0 = model.rotation.x, y0 = model.rotation.y, t0 = tNow, s0 = swirl, f0 = dustMat.uniforms.fade.value;
     let turn = Math.PI - (((y0 % TAU) + TAU) % TAU);
@@ -358,7 +349,8 @@ function start() {
     /* a camera still drawing itself in finishes its lines during the turn */
     const lines0 = lineGeo.drawRange.count === Infinity ? totalLines : Math.min(totalLines, lineGeo.drawRange.count), outline0 = outlineNow;   /* when the screen starts to light: on time, or as soon as the photograph has loaded */
     await tween(DIVE1, (_, ms) => {
-      hold_();
+      if (ms < 450) pin.style.transform = 'translate3d(0,' + shift * (1 - smooth(0, 450, ms)) + 'px,0)';
+      else if (pin.style.transform !== 'none') pin.style.transform = 'none';
       const kt = ease(Math.min(1, ms / TURN));
       if (lines0 < totalLines || outline0 < 1) {
         const kl = smooth(0, 700, ms);
@@ -397,38 +389,27 @@ function start() {
       veil.style.setProperty('--glare', (1 - m).toFixed(3));
     });
     swirl = s0 + 0.8;
-    await sleep(90);
-    /* Cover the page even if the photograph hasn't finished loading. Restore the
-       scrolling viewport before measuring, while the full-screen image hides reflow. */
+    /* Move the page exactly once, behind the opaque photograph. The camera
+       controls stay out of the gallery until the stage scrolls back into view. */
     veil.style.backgroundColor = '#fff';
     veil.style.boxShadow = 'none';
     if (picOk) pic.style.opacity = '1';
-    const show = photosIn();
-    canvas.style.visibility = 'hidden';
+    grid.classList.add('is-past');
     freeStage();
-    rootEl.style.overflow = prevOverflow;
     goToPhotos();
-    lockY = window.scrollY;
+    armed = false;
     const item = first && first.closest('.ph-item');
-    if (item) {
-      item.style.transition = 'none';
-      item.classList.add('in');
-    }
-    show();
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    hold_();
+    /* Reveal this viewport under the photo. The page's normal scroll handler
+       handles everything below it, including when the camera is replayed. */
+    const incoming = document.querySelectorAll('#birds .cs-reveal:not(.in)');
+    const visible = Array.from(incoming).filter(el => el.getBoundingClientRect().top < window.innerHeight + 40);
+    visible.forEach(el => el.classList.add('in'));
+    await new Promise(resolve => requestAnimationFrame(resolve));
     const target = first && first.getBoundingClientRect();
-    if (target && picOk && target.width > 20 && target.bottom > 0 && target.top < window.innerHeight) {
-      /* Keep just one owl visible until both frames coincide. Follow layout
-         changes during the landing rather than snapping to a stale rectangle. */
+    if (target && picOk && veil.animate && target.width > 20 && target.bottom > 0 && target.top < window.innerHeight) {
       item.style.visibility = 'hidden';
       pic.style.opacity = '1';
-      await tween(760, (t) => {
-        hold_();
-        const rect = first.getBoundingClientRect();
-        const k = ease(t);
-        place(veil, { x: lerp(full.x, rect.left, k), y: lerp(full.y, rect.top, k), w: lerp(full.w, rect.width, k), h: lerp(full.h, rect.height, k) }, 0);
-      });
+      await landPhoto(veil, target);
       item.style.visibility = '';
     } else {
       /* without the photograph, the screen simply fades away */
@@ -436,9 +417,8 @@ function start() {
       veil.style.opacity = '0';
       await sleep(520);
     }
-    if (item) item.style.transition = '';
     veil.remove();
-    rootEl.style.touchAction = prevTouch;
+    rootEl.classList.remove('pc-transition');
     /* put the camera back as it was, ready for when the visitor scrolls back up */
     rotX = 0; rotY = 0; tNow = 0; pNow = progress();
     started = true; startTime = performance.now() - DRAW_MS;   /* the drawing is complete; it does not draw itself in again */
@@ -446,8 +426,8 @@ function start() {
     setOffset();
     layoutRings();
     pose(performance.now()); draw();
-    canvas.style.visibility = '';
     entering = false;
+    updateStage();
     wake();
   }
 
@@ -540,30 +520,13 @@ function start() {
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentElement);
   else window.addEventListener('resize', resize);
 
-  /* phones: a hard flick would carry the page through the whole camera section in a moment, so the turning, the rings and
-     the dive could not play. While a finger is on the screen, or a flick is still coasting, the page may not move faster
-     than MAXV pixels a second while this section is on screen. A tap on a link lifts the limit, so jumps are not slowed. */
-  if (!reduced && window.matchMedia && matchMedia('(pointer:coarse)').matches) {
-    const MAXV = 2000;
-    let flicking = false, idle = 0, lastY = window.scrollY, lastT = performance.now();
-    const touching = () => { flicking = true; clearTimeout(idle); };
-    window.addEventListener('touchstart', touching, { passive: true });
-    window.addEventListener('touchmove', touching, { passive: true });
-    window.addEventListener('touchend', () => { clearTimeout(idle); idle = setTimeout(() => { flicking = false; }, 3500); }, { passive: true });
-    window.addEventListener('click', () => { flicking = false; }, true);
-    window.addEventListener('scroll', () => {
-      const now = performance.now(), dt = Math.min(64, Math.max(1, now - lastT));
-      let y = window.scrollY;
-      if (flicking && !entering) {
-        const r = section.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
-          const max = MAXV * dt / 1000, dy = y - lastY;
-          if (Math.abs(dy) > max) { y = lastY + Math.sign(dy) * max; window.scrollTo({ top: y, behavior: 'instant' }); }
-        }
-      }
-      lastY = y; lastT = now;
-    }, { passive: true });
-  }
+  /* Keep native scrolling on touch screens. Only show the Nikon controls when
+     enough of the stage is visible, including after a second trip to the gallery. */
+  const updateStage = () => {
+    if (!entering) grid.classList.toggle('is-past', section.getBoundingClientRect().bottom < 140);
+  };
+  window.addEventListener('scroll', updateStage, { passive:true });
+  updateStage();
 
   /* wait for the loading animation to open, so the lines don't draw behind it */
   (function holdForLoader() {

@@ -308,6 +308,11 @@
   }
   function shrink() {
     var y = window.pageYOffset;
+    if (root.classList.contains('pc-transition')) {
+      lastY = y;
+      if (!tucked) { tucked = true; dress(); }
+      return;
+    }
     if (y <= 60) { tucked = false; lastY = y; }
     else if (Math.abs(y - lastY) > 4) { tucked = y > lastY; lastY = y; }
     dress();
